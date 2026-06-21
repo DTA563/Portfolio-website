@@ -1,0 +1,140 @@
+import { useState } from 'react';
+
+// Layout components
+import Sidebar   from './components/Sidebar.jsx';
+import MobileNav from './components/MobileNav.jsx';
+import TabBar    from './components/TabBar.jsx';
+import Terminal  from './components/Terminal.jsx';
+
+// Content views
+import ReadmeView      from './views/ReadmeView.jsx';
+import SmartBallotView from './views/SmartBallotView.jsx';
+import SiwesView       from './views/SiwesView.jsx';
+import LandscaleView   from './views/LandscaleView.jsx';
+import ExperienceView  from './views/ExperienceView.jsx';
+import ContactView     from './views/ContactView.jsx';
+
+// Shared constants & logic
+import { INITIAL_HISTORY, resolveCommand } from './constants.js';
+import { useTypingAnimation } from './hooks/useTypingAnimation.js';
+
+const VIEW_MAP = {
+  readme:      ReadmeView,
+  smartballot: SmartBallotView,
+  siwes:       SiwesView,
+  landscale:   LandscaleView,
+  experience:  ExperienceView,
+  contact:     ContactView,
+};
+
+export default function App() {
+  const [active,      setActive]      = useState('readme');
+  const [openTabs,    setOpenTabs]    = useState(['readme']);
+  const [folderOpen,  setFolderOpen]  = useState(true);
+  const [userHistory, setUserHistory] = useState([]);
+  const [cmd,         setCmd]         = useState('');
+
+  const { displayHistory, isDone: bootDone } = useTypingAnimation(INITIAL_HISTORY);
+  const history = [...displayHistory, ...userHistory];
+
+  /* ── Tab helpers ─────────────────────────── */
+  const openTab = (id) => {
+    setActive(id);
+    setOpenTabs(prev => prev.includes(id) ? prev : [...prev, id]);
+  };
+
+  const closeTab = (id, e) => {
+    e.stopPropagation();
+    const remaining = openTabs.filter(t => t !== id);
+    const fallback  = remaining.length ? remaining[remaining.length - 1] : 'readme';
+    setOpenTabs(remaining.length ? remaining : ['readme']);
+    if (active === id) setActive(fallback);
+  };
+
+  /* ── Terminal command runner ─────────────── */
+  const runCmd = (raw) => {
+    if (!bootDone || !raw) return;
+    const lower = raw.toLowerCase();
+    if (lower === 'clear') { setUserHistory([]); return; }
+    const { out, err, nav } = resolveCommand(lower);
+    const lines = [{ type: 'in', text: `david@portfolio:~$ ${raw}` }];
+    if (out) lines.push({ type: 'out', text: out });
+    if (err) lines.push({ type: 'err', text: err });
+    setUserHistory(prev => [...prev, ...lines]);
+    if (nav) openTab(nav);
+  };
+
+  const ActiveView = VIEW_MAP[active] ?? VIEW_MAP.readme;
+
+  return (
+    /*
+     * h-[100dvh] — fills the exact viewport height on mobile (accounts for
+     *              browser chrome/address bar) and desktop equally.
+     * overflow-hidden — prevents any child from making the page scrollable;
+     *                   each zone scrolls internally instead.
+     */
+    <div
+      className="bg-[#0d1117] text-[#c9d1d9] flex flex-col md:flex-row select-none overflow-hidden"
+      style={{ height: '100dvh' }}
+    >
+
+      {/* ── Desktop sidebar (hidden on mobile) ── */}
+      <Sidebar
+        active={active}
+        folderOpen={folderOpen}
+        setFolderOpen={setFolderOpen}
+        openTab={openTab}
+      />
+
+      {/* ── Main panel ───────────────────────── */}
+      {/*
+       * min-h-0 is critical: without it flex children won't shrink below their
+       * natural size, breaking the internal scroll on content + terminal.
+       */}
+      <main className="flex-1 flex flex-col overflow-hidden min-h-0">
+
+        {/* Mobile nav — replaces sidebar on small screens */}
+        <MobileNav active={active} openTab={openTab} />
+
+        {/* VS Code–style editor tab bar */}
+        <TabBar
+          openTabs={openTabs}
+          active={active}
+          setActive={setActive}
+          closeTab={closeTab}
+        />
+
+        {/* Scrollable content area */}
+        <div className="flex-1 overflow-y-auto min-h-0 p-4 sm:p-6 md:p-8 lg:p-10 select-text">
+          <div className="max-w-2xl mx-auto">
+            <ActiveView />
+          </div>
+        </div>
+
+        {/* Terminal — scroll is internal, never moves the outer page */}
+        <Terminal
+          history={history}
+          cmd={cmd}
+          setCmd={setCmd}
+          runCmd={runCmd}
+          inputDisabled={!bootDone}
+        />
+
+        {/* VS Code status bar — desktop only (too small to be useful on mobile) */}
+        <div
+          className="hidden md:flex bg-[#1f6feb] items-center justify-between px-3 shrink-0"
+          style={{ height: '20px' }}
+        >
+          <div className="flex items-center gap-3 text-white font-mono" style={{ fontSize: '9px' }}>
+            <span>⎇ main</span>
+            <span>TypeScript · React</span>
+          </div>
+          <span className="text-white font-mono" style={{ fontSize: '9px' }}>
+            FCT Abuja, Nigeria · 2026
+          </span>
+        </div>
+
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,106 @@
+import { FolderGit2, ChevronRight } from 'lucide-react';
+import Chip from '../ui/Chip.jsx';
+
+const STACK = [
+  ['Nest.js',      'green'],
+  ['TypeScript',   'blue'],
+  ['PostgreSQL',   'blue'],
+  ['Unit Testing', 'default'],
+];
+
+const CONTRIBUTIONS = [
+  {
+    title:  'Nest.js Dependency Injection',
+    color:  '#58a6ff',
+    detail: "Implemented scalable backend modules using Nest.js's DI container, decoupling business logic from controllers and enabling clean, isolated unit testing per feature.",
+  },
+  {
+    title:  'PostgreSQL Data Layer',
+    color:  '#ffa657',
+    detail: 'Managed complex relational data operations and contributed to query optimisation for core platform features running against a live PostgreSQL database.',
+  },
+  {
+    title:  'Test-First Sprint Delivery',
+    color:  '#3fb950',
+    detail: 'Wrote isolated unit tests before every peer-review submission — 15+ tests across the engagement — ensuring zero-regression deployments to the production branch.',
+  },
+];
+
+export default function LandscaleView() {
+  return (
+    <div className="space-y-7">
+
+      {/* Header */}
+      <div>
+        <div className="flex items-center gap-2.5 mb-1">
+          <FolderGit2 size={20} className="text-[#3fb950]" />
+          <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">LandScale Backend</h1>
+          <Chip label="production" variant="green" />
+        </div>
+        <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
+          Nov 2025 – Jan 2026 · Backend Developer Intern · Agile
+        </p>
+      </div>
+
+      {/* Summary card */}
+      <div className="bg-[#161b22] border border-[#2ea043]/30 rounded-lg p-5">
+        <p className="text-[#c9d1d9] leading-relaxed">
+          Contributed to a{' '}
+          <span className="text-[#3fb950] font-mono">production Nest.js / PostgreSQL codebase</span>
+          {' '}in a real Agile team environment. Delivered sprint features weekly and wrote{' '}
+          <span className="text-[#3fb950] font-mono font-semibold">15+ unit tests</span>{' '}
+          with zero regressions merged to main.
+        </p>
+        <p className="font-mono text-[#6e7681] mt-2" style={{ fontSize: '11px' }}>
+          Note: Repository is private — proprietary company codebase.
+        </p>
+      </div>
+
+      {/* Contributions */}
+      <div>
+        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+          ## Engineering Contributions
+        </p>
+        <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-5">
+          {CONTRIBUTIONS.map(({ title, color, detail }) => (
+            <div key={title} className="flex items-start gap-3">
+              <ChevronRight size={14} className="text-[#3fb950] mt-0.5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold font-mono" style={{ color }}>{title}</p>
+                <p className="text-[#8b949e] text-sm mt-0.5 leading-relaxed">{detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* What Agile meant in practice */}
+      <div>
+        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+          ## Agile Workflow
+        </p>
+        <div className="bg-[#010409] border border-[#30363d] rounded-lg p-4 font-mono overflow-x-auto" style={{ fontSize: '12px' }}>
+          <p className="text-[#6e7681] mb-2">// Sprint cycle — repeated weekly</p>
+          {[
+            ['1', '#58a6ff',  'Pull sprint ticket from backlog'],
+            ['2', '#bc8cff',  'Implement Nest.js module / feature'],
+            ['3', '#3fb950',  'Write isolated unit test(s)'],
+            ['4', '#ffa657',  'Submit pull request → peer review'],
+            ['5', '#e6edf3',  'Merge to main on approval (zero regressions)'],
+          ].map(([step, color, text]) => (
+            <p key={step} className="text-[#8b949e]">
+              <span style={{ color }}>step {step}:</span> {text}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      {/* Stack chips */}
+      <div className="flex flex-wrap gap-2">
+        {STACK.map(([label, variant]) => (
+          <Chip key={label} label={label} variant={variant} />
+        ))}
+      </div>
+    </div>
+  );
+}

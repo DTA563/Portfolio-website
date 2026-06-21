@@ -1,0 +1,49 @@
+import { FileText, FolderGit2, Briefcase, Mail } from 'lucide-react';
+import { TABS } from '../constants.js';
+
+/* Map each tab id to its icon component */
+const ICONS = {
+  readme:      FileText,
+  smartballot: FolderGit2,
+  siwes:       FolderGit2,
+  landscale:   FolderGit2,
+  experience:  Briefcase,
+  contact:     Mail,
+};
+
+export default function TabBar({ openTabs, active, setActive, closeTab }) {
+  return (
+    <div
+      className="bg-[#161b22] border-b border-[#30363d] flex overflow-x-auto shrink-0"
+      style={{ minHeight: '36px' }}
+    >
+      {openTabs.map(id => {
+        const { label, activeColor } = TABS[id];
+        const Icon = ICONS[id];
+        const isActive = id === active;
+
+        return (
+          <button
+            key={id}
+            onClick={() => setActive(id)}
+            style={{ fontSize: '11px' }}
+            className={`flex items-center gap-1.5 px-4 py-2 border-r border-[#30363d] whitespace-nowrap font-mono transition-colors shrink-0 ${
+              isActive
+                ? 'bg-[#0d1117] text-[#c9d1d9] border-t-2 border-t-[#1f6feb]'
+                : 'text-[#6e7681] hover:text-[#c9d1d9] hover:bg-[#21262d]/50'
+            }`}
+          >
+            <Icon size={12} style={{ color: isActive ? activeColor : '#6e7681' }} />
+            {label}
+            <span
+              onClick={(e) => closeTab(id, e)}
+              className="ml-1 cursor-pointer px-0.5 rounded hover:text-[#ff7b72] hover:bg-[#30363d]"
+            >
+              ×
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
