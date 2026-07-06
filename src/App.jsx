@@ -16,6 +16,7 @@ import SiwesView       from './views/SiwesView.jsx';
 import LandscaleView   from './views/LandscaleView.jsx';
 import ExperienceView  from './views/ExperienceView.jsx';
 import ContactView     from './views/ContactView.jsx';
+import SettingsView    from './views/SettingsView.jsx';
 
 // Shared constants & logic
 import { INITIAL_HISTORY, resolveCommand } from './constants.js';
@@ -28,6 +29,7 @@ const VIEW_MAP = {
   landscale:   LandscaleView,
   experience:  ExperienceView,
   contact:     ContactView,
+  settings:    SettingsView,
 };
 
 export default function App() {
@@ -38,6 +40,9 @@ export default function App() {
   const [cmd,             setCmd]             = useState('');
   const [terminalOpen,    setTerminalOpen]    = useState(false);
   const [mobileMenuOpen,  setMobileMenuOpen]  = useState(false);
+  const [theme,           setTheme]           = useState('github-dark');
+  const [fontSize,        setFontSize]        = useState('14px');
+  const [wordWrap,        setWordWrap]        = useState(true);
 
   const contentRef = useRef(null);
 
@@ -68,17 +73,37 @@ export default function App() {
   /* ── Terminal command runner ─────────────── */
   const runCmd = (raw) => {
     if (!bootDone || !raw) return;
-    const lower = raw.toLowerCase();
+    const lower = raw.toLowerCase().trim();
     if (lower === 'clear') { setUserHistory([]); return; }
-    const { out, err, nav } = resolveCommand(lower);
+    const { out, err, nav, action } = resolveCommand(lower);
     const lines = [{ type: 'in', text: `david@portfolio:~$ ${raw}` }];
     if (out) lines.push({ type: 'out', text: out });
     if (err) lines.push({ type: 'err', text: err });
     setUserHistory(prev => [...prev, ...lines]);
+
     if (nav) openTab(nav);
+
+    if (action) {
+      if (action.type === 'theme') {
+        setTheme(action.value);
+      } else if (action.type === 'crash') {
+        // Reboot animation sequence
+        setUserHistory(prev => [...prev, { type: 'err', text: 'CONNECTION TERMINATED...' }]);
+        setTimeout(() => {
+          setUserHistory([]);
+          setTerminalOpen(false);
+          window.location.reload();
+        }, 3000);
+      }
+    }
   };
 
   const ActiveView = VIEW_MAP[active] ?? VIEW_MAP.readme;
+
+  // Render props conditionally for SettingsView
+  const viewProps = active === 'settings' 
+    ? { theme, setTheme, fontSize, setFontSize, wordWrap, setWordWrap }
+    : {};
 
   return (
     /*
@@ -88,7 +113,9 @@ export default function App() {
      *                   each zone scrolls internally instead.
      */
     <div
-      className="bg-[#0d1117] text-[#c9d1d9] flex flex-col md:flex-row select-none overflow-hidden"
+      className={`bg-[#0d1117] text-[#c9d1d9] flex flex-col md:flex-row select-none overflow-hidden theme-${theme} ${
+        wordWrap ? 'word-wrap-enabled' : ''
+      }`}
       style={{ height: '100dvh' }}
     >
 
@@ -122,9 +149,10 @@ export default function App() {
         <div
           ref={contentRef}
           className="flex-1 overflow-y-auto min-h-0 p-4 sm:p-6 md:p-8 lg:p-10 select-text"
+          style={{ fontSize: fontSize === '12px' ? '12px' : fontSize === '16px' ? '16px' : '14px' }}
         >
           <div className="max-w-2xl mx-auto">
-            <ActiveView />
+            <ActiveView {...viewProps} />
           </div>
         </div>
 
