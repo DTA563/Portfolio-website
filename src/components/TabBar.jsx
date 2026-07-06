@@ -14,7 +14,7 @@ const ICONS = {
 export default function TabBar({ openTabs, active, setActive, closeTab }) {
   return (
     <div
-      className="bg-[#161b22] border-b border-[#30363d] flex overflow-x-auto shrink-0"
+      className="hidden md:flex bg-[#161b22] border-b border-[#30363d] overflow-x-auto shrink-0 hide-scrollbar"
       style={{ minHeight: '36px' }}
     >
       {openTabs.map(id => {

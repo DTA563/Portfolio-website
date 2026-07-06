@@ -22,10 +22,7 @@ export default function MobileNav({ active, openTab }) {
     <div className="md:hidden bg-[#161b22] border-b border-[#30363d] shrink-0">
 
       {/* File navigation — horizontally scrollable */}
-      <div
-          className="flex overflow-x-auto border-b border-[#30363d]/50"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
+      <div className="flex overflow-x-auto border-b border-[#30363d]/50 hide-scrollbar">
         {NAV_ITEMS.map(({ id, label, Icon }) => {
           const isActive = active === id;
           return (
@@ -46,8 +43,8 @@ export default function MobileNav({ active, openTab }) {
         })}
       </div>
 
-      {/* Contact icon strip */}
-      <div className="flex items-center gap-1 px-3 py-1.5">
+      {/* Contact icon strip — text labels hidden on very narrow screens */}
+      <div className="flex items-center gap-1 px-3 py-1.5 flex-wrap">
         {CONTACT_ICONS.map(({ href, Icon, label, download }) => (
           <a
             key={label}
@@ -55,11 +52,12 @@ export default function MobileNav({ active, openTab }) {
             target={href.startsWith('http') ? '_blank' : undefined}
             rel="noopener noreferrer"
             download={download ?? undefined}
+            aria-label={label}
             style={{ fontSize: '10px' }}
             className="flex items-center gap-1 px-2 py-1 font-mono text-[#6e7681] hover:text-[#c9d1d9] rounded hover:bg-[#21262d] transition-colors"
           >
             <Icon size={11} className="shrink-0" />
-            {label}
+            <span className="hidden sm:inline">{label}</span>
           </a>
         ))}
       </div>
