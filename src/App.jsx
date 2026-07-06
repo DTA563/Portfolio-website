@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Analytics }      from '@vercel/analytics/react';
 import { SpeedInsights }  from '@vercel/speed-insights/react';
 
@@ -38,6 +38,15 @@ export default function App() {
   const [cmd,             setCmd]             = useState('');
   const [terminalOpen,    setTerminalOpen]    = useState(false);
   const [mobileMenuOpen,  setMobileMenuOpen]  = useState(false);
+
+  const contentRef = useRef(null);
+
+  // Reset scroll position to top whenever active tab changes
+  useEffect(() => {
+    if (contentRef.current) {
+      contentRef.current.scrollTop = 0;
+    }
+  }, [active]);
 
   const { displayHistory, isDone: bootDone } = useTypingAnimation(INITIAL_HISTORY);
   const history = [...displayHistory, ...userHistory];
@@ -110,7 +119,10 @@ export default function App() {
         />
 
         {/* Scrollable content area */}
-        <div className="flex-1 overflow-y-auto min-h-0 p-4 sm:p-6 md:p-8 lg:p-10 select-text">
+        <div
+          ref={contentRef}
+          className="flex-1 overflow-y-auto min-h-0 p-4 sm:p-6 md:p-8 lg:p-10 select-text"
+        >
           <div className="max-w-2xl mx-auto">
             <ActiveView />
           </div>
