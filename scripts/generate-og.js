@@ -85,7 +85,7 @@ const svg = `
 
   <!-- Location + University -->
   <text x="64"  y="480" font-family="monospace" font-size="20" fill="#6e7681">📍 FCT Abuja, Nigeria</text>
-  <text x="64"  y="516" font-family="monospace" font-size="20" fill="#6e7681">🎓 Babcock University · B.Sc CS (4.35/5.0)</text>
+  <text x="64"  y="516" font-family="monospace" font-size="20" fill="#6e7681">🎓 Babcock University · B.Sc CS</text>
 
   <!-- Right side — GitHub -->
   <text x="1136" y="480" text-anchor="end" font-family="monospace" font-size="20" fill="#6e7681">github.com/DTA563</text>
