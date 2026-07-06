@@ -1,4 +1,4 @@
-import { FileText, FolderGit2, Briefcase, Mail, Linkedin, Github, ChevronRight } from 'lucide-react';
+import { FileText, FolderGit2, Briefcase, Mail, Linkedin, Github, ChevronRight, Settings } from 'lucide-react';
 import { LINKS } from '../constants.js';
 import SidebarBtn from '../ui/SidebarBtn.jsx';
 
@@ -52,6 +52,7 @@ export default function Sidebar({ active, folderOpen, setFolderOpen, openTab }) 
 
         <SidebarBtn id="experience" label="experience.json" Icon={Briefcase} active={active} onClick={openTab} />
         <SidebarBtn id="contact"    label="contact.json"    Icon={Mail}      active={active} onClick={openTab} />
+        <SidebarBtn id="settings"   label="settings.json"   Icon={Settings}  active={active} onClick={openTab} />
       </nav>
 
       {/* Contact links */}
