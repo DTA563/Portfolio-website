@@ -120,13 +120,13 @@ export default function ExperienceView() {
         </p>
         <div className="bg-[#161b22] border border-[#30363d] rounded-lg divide-y divide-[#30363d]">
           {CERTIFICATIONS.map(({ name, platform, status }) => (
-            <div key={name} className="flex items-center justify-between px-5 py-3">
-              <div>
-                <p className="text-[#c9d1d9] text-sm">{name}</p>
+            <div key={name} className="flex items-start sm:items-center justify-between px-5 py-3 gap-4">
+              <div className="min-w-0 flex-1">
+                <p className="text-[#c9d1d9] text-sm break-words">{name}</p>
                 <p className="font-mono text-[#6e7681]" style={{ fontSize: '10px' }}>{platform}</p>
               </div>
               <span
-                className={`font-mono text-xs px-2 py-0.5 rounded-full border ${
+                className={`font-mono text-xs px-2 py-0.5 rounded-full border shrink-0 ${
                   status === 'Completed'
                     ? 'bg-[#1b3a2d] border-[#2ea043] text-[#3fb950]'
                     : 'bg-[#21262d] border-[#30363d] text-[#6e7681]'
