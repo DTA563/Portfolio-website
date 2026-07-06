@@ -42,17 +42,15 @@ export default function LandscaleView() {
         </p>
       </div>
 
-      {/* Summary card */}
       <div className="bg-[#161b22] border border-[#2ea043]/30 rounded-lg p-5">
         <p className="text-[#c9d1d9] leading-relaxed">
-          Contributed to a{' '}
-          <span className="text-[#3fb950] font-mono">production Nest.js / PostgreSQL codebase</span>
-          {' '}in a real Agile team environment. Delivered sprint features weekly and wrote{' '}
-          <span className="text-[#3fb950] font-mono font-semibold">15+ unit tests</span>{' '}
-          with zero regressions merged to main.
+          This was my first internship working inside a professional engineering team. 
+          I joined Landscale as a backend intern, working directly on their core <span className="text-[#3fb950] font-mono">Nest.js / PostgreSQL API</span>. 
+          My mentor enforced a strict test-coverage policy: no pull requests could be merged to main without corresponding unit tests. 
+          I wrote <span className="text-[#3fb950] font-mono font-semibold">15+ unit tests</span>, which caught quite a few of my own bugs before they ever hit production!
         </p>
         <p className="font-mono text-[#6e7681] mt-2" style={{ fontSize: '11px' }}>
-          Note: Repository is private — proprietary company codebase.
+          Note: Codebase is private property of Landscale.
         </p>
       </div>
 

@@ -70,13 +70,12 @@ export default function SiwesView() {
         </a>
       </div>
 
-      {/* Summary card */}
       <div className="bg-[#161b22] border border-[#8b5cf6]/30 rounded-lg p-5">
         <p className="text-[#c9d1d9] leading-relaxed">
-          A university industrial training (SIWES) tracking portal built{' '}
-          <span className="text-[#bc8cff] font-mono">entirely from scratch</span>, solo, from
-          concept to deployment. Covers the full student-to-supervisor workflow: log submission,
-          supervisor sign-off, and coordinator oversight.
+          Every Computer Science student in Nigeria does a 6-month industrial internship (SIWES) and has to submit weekly logbooks. 
+          The manual paper process was a headache: logbooks frequently got lost, and supervisors had to sign them by hand. 
+          I built this portal <span className="text-[#bc8cff] font-mono">entirely from scratch</span>, solo, to move the entire student-supervisor workflow online. 
+          It was my first time handling a project alone from database schema design through to live deployment.
         </p>
       </div>
 

@@ -50,13 +50,13 @@ export default function SmartBallotView() {
       {/* Summary card */}
       <div className="bg-[#161b22] border border-[#1f6feb]/40 rounded-lg p-5">
         <p className="text-[#c9d1d9] leading-relaxed">
-          A high-concurrency voting API engineered to support{' '}
-          <span className="text-[#58a6ff] font-mono font-semibold">17,000 simultaneous voters</span>
-          {' '}, Babcock University's full student population at the time — while maintaining strict ACID
-          compliance for every ballot submission.
+          Babcock University has <span className="text-[#58a6ff] font-mono font-semibold">17,000 students</span>. 
+          In previous elections, the server regularly crashed due to write bottlenecks when everyone voted at once. 
+          As the Lead Backend Developer, I design-tested the database transactions in MySQL using InnoDB row-level locking. 
+          This ensured that if 100 students clicked "vote" at the exact same millisecond, the database resolved them safely instead of locking up or double-counting.
         </p>
         <p className="font-mono text-[#6e7681] mt-2" style={{ fontSize: '11px' }}>
-          Role: Lead Backend Developer · Project Manager · Database Architect
+          Role: Lead Backend Developer · Database Architect · Project Lead
         </p>
       </div>
 
@@ -90,10 +90,10 @@ export default function SmartBallotView() {
           ## Key Engineering Work
         </p>
         <ul className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-3">
-          <Point>Spearheaded the project as Lead Backend Developer, Project Manager, and Database Architect — from schema design through deployment.</Point>
-          <Point>Designed the full database architecture in MySQL with InnoDB to guarantee row-level locking and ACID-compliant ballot writes.</Point>
-          <Point>Built and integrated the Express.js REST API with JWT-protected endpoints, deduplication logic, and transaction management.</Point>
-          <Point>Contributed to the React / Tailwind frontend, delivering a complete full-stack implementation.</Point>
+          <Point>Took ownership of the database schema design, setting up tables with tight foreign keys and indexes to optimize write speed.</Point>
+          <Point>Wrote the core Express transaction logic to ensure that if a voter disconnected mid-submission, the database rolled back cleanly instead of leaving partial state.</Point>
+          <Point>Implemented JWT authentication and a request deduplication cache to block bots from submitting duplicate ballots.</Point>
+          <Point>Contributed heavily to the React frontend, keeping the client state in sync with the serverless API.</Point>
         </ul>
       </div>
 
