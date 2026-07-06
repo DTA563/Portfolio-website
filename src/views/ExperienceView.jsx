@@ -95,7 +95,6 @@ export default function ExperienceView() {
             <div>
               <p className="text-[#e6edf3] font-semibold">B.Sc Computer Science</p>
               <p className="text-[#58a6ff] font-mono text-sm">Babcock University · Ogun, Nigeria</p>
-              <p className="text-[#3fb950] font-mono text-sm mt-0.5">GPA: 4.35 / 5.0</p>
             </div>
             <span
               className="font-mono text-[#6e7681] bg-[#21262d] px-2 py-1 rounded h-fit"

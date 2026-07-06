@@ -106,7 +106,7 @@ export function resolveCommand(lower) {
     case 'education':
       return { out: [
         '  Babcock University · B.Sc Computer Science',
-        '  GPA: 4.35 / 5.0 · Expected July 2026',
+        '  Expected July 2026',
         '  DBMS · Software Engineering · SQL Fundamentals',
       ].join('\n') };
 
