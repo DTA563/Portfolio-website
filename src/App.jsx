@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Analytics }      from '@vercel/analytics/react';
+import { SpeedInsights }  from '@vercel/speed-insights/react';
 
 // Layout components
 import Sidebar   from './components/Sidebar.jsx';
@@ -28,11 +30,12 @@ const VIEW_MAP = {
 };
 
 export default function App() {
-  const [active,      setActive]      = useState('readme');
-  const [openTabs,    setOpenTabs]    = useState(['readme']);
-  const [folderOpen,  setFolderOpen]  = useState(true);
-  const [userHistory, setUserHistory] = useState([]);
-  const [cmd,         setCmd]         = useState('');
+  const [active,        setActive]        = useState('readme');
+  const [openTabs,      setOpenTabs]      = useState(['readme']);
+  const [folderOpen,    setFolderOpen]    = useState(true);
+  const [userHistory,   setUserHistory]   = useState([]);
+  const [cmd,           setCmd]           = useState('');
+  const [terminalOpen,  setTerminalOpen]  = useState(false);
 
   const { displayHistory, isDone: bootDone } = useTypingAnimation(INITIAL_HISTORY);
   const history = [...displayHistory, ...userHistory];
@@ -118,6 +121,8 @@ export default function App() {
           setCmd={setCmd}
           runCmd={runCmd}
           inputDisabled={!bootDone}
+          isOpen={terminalOpen}
+          setIsOpen={setTerminalOpen}
         />
 
         {/* VS Code status bar — desktop only (too small to be useful on mobile) */}
@@ -135,6 +140,10 @@ export default function App() {
         </div>
 
       </main>
+
+      {/* Vercel telemetry — zero-config, only active on Vercel deployments */}
+      <Analytics />
+      <SpeedInsights />
     </div>
   );
 }
