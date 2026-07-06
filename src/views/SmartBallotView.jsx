@@ -26,9 +26,11 @@ export default function SmartBallotView() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2.5 mb-1">
-            <FolderGit2 size={20} className="text-[#58a6ff]" />
-            <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">SmartBallot</h1>
+          <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+            <div className="flex items-center gap-2">
+              <FolderGit2 size={20} className="text-[#58a6ff] shrink-0" />
+              <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">SmartBallot</h1>
+            </div>
             <Chip label="flagship" variant="blue" />
           </div>
           <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
