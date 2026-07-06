@@ -1,4 +1,4 @@
-import { FileText, FolderGit2, Briefcase, Mail, Linkedin, Github, ChevronRight, X } from 'lucide-react';
+import { FileText, FolderGit2, Briefcase, Mail, Linkedin, Github, ChevronRight, X, Settings } from 'lucide-react';
 import { LINKS } from '../constants.js';
 import SidebarBtn from '../ui/SidebarBtn.jsx';
 
@@ -73,6 +73,7 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
 
           <SidebarBtn id="experience" label="experience.json" Icon={Briefcase} active={active} onClick={handleNavClick} />
           <SidebarBtn id="contact"    label="contact.json"    Icon={Mail}      active={active} onClick={handleNavClick} />
+          <SidebarBtn id="settings"   label="settings.json"   Icon={Settings}  active={active} onClick={handleNavClick} />
         </nav>
 
         {/* Contact links vertically stacked at the bottom */}
