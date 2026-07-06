@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap (update URL once custom domain is live)
-# Sitemap: https://yourdomain.dev/sitemap.xml
+Sitemap: https://david-portfolio-woad-nu.vercel.app/sitemap.xml
