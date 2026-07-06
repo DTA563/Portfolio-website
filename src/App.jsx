@@ -3,10 +3,11 @@ import { Analytics }      from '@vercel/analytics/react';
 import { SpeedInsights }  from '@vercel/speed-insights/react';
 
 // Layout components
-import Sidebar   from './components/Sidebar.jsx';
-import MobileNav from './components/MobileNav.jsx';
-import TabBar    from './components/TabBar.jsx';
-import Terminal  from './components/Terminal.jsx';
+import Sidebar      from './components/Sidebar.jsx';
+import MobileHeader from './components/MobileHeader.jsx';
+import MobileDrawer from './components/MobileDrawer.jsx';
+import TabBar       from './components/TabBar.jsx';
+import Terminal     from './components/Terminal.jsx';
 
 // Content views
 import ReadmeView      from './views/ReadmeView.jsx';
@@ -30,12 +31,13 @@ const VIEW_MAP = {
 };
 
 export default function App() {
-  const [active,        setActive]        = useState('readme');
-  const [openTabs,      setOpenTabs]      = useState(['readme']);
-  const [folderOpen,    setFolderOpen]    = useState(true);
-  const [userHistory,   setUserHistory]   = useState([]);
-  const [cmd,           setCmd]           = useState('');
-  const [terminalOpen,  setTerminalOpen]  = useState(false);
+  const [active,          setActive]          = useState('readme');
+  const [openTabs,        setOpenTabs]        = useState(['readme']);
+  const [folderOpen,      setFolderOpen]      = useState(true);
+  const [userHistory,     setUserHistory]     = useState([]);
+  const [cmd,             setCmd]             = useState('');
+  const [terminalOpen,    setTerminalOpen]    = useState(false);
+  const [mobileMenuOpen,  setMobileMenuOpen]  = useState(false);
 
   const { displayHistory, isDone: bootDone } = useTypingAnimation(INITIAL_HISTORY);
   const history = [...displayHistory, ...userHistory];
@@ -96,8 +98,8 @@ export default function App() {
        */}
       <main className="flex-1 flex flex-col overflow-hidden min-h-0">
 
-        {/* Mobile nav — replaces sidebar on small screens */}
-        <MobileNav active={active} openTab={openTab} />
+        {/* Mobile header — triggers drawer navigation */}
+        <MobileHeader active={active} onMenuClick={() => setMobileMenuOpen(true)} />
 
         {/* VS Code–style editor tab bar */}
         <TabBar
@@ -144,6 +146,16 @@ export default function App() {
       {/* Vercel telemetry — zero-config, only active on Vercel deployments */}
       <Analytics />
       <SpeedInsights />
+
+      {/* Mobile drawer overlay menu */}
+      <MobileDrawer
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        active={active}
+        folderOpen={folderOpen}
+        setFolderOpen={setFolderOpen}
+        openTab={openTab}
+      />
     </div>
   );
 }
