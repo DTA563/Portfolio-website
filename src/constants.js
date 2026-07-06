@@ -21,6 +21,7 @@ export const TABS = {
   landscale:   { label: 'landscale-api.ts', activeColor: '#3fb950' },
   experience:  { label: 'experience.json',  activeColor: '#ffa657' },
   contact:     { label: 'contact.json',     activeColor: '#58a6ff' },
+  settings:    { label: 'settings.json',    activeColor: '#ffa657' },
 };
 
 /* ─────────────────────────────────────────────────────────
@@ -34,7 +35,7 @@ export const INITIAL_HISTORY = [
 
 /* ─────────────────────────────────────────────────────────
    TERMINAL — command resolver
-   Returns { out?, err?, nav? }
+   Returns { out?, err?, nav?, action? }
    ─────────────────────────────────────────────────────── */
 const HELP = [
   '  about        → open README.md',
@@ -43,10 +44,12 @@ const HELP = [
   '  experience   → open work history',
   '  education    → print education',
   '  contact      → open contact form',
+  '  settings     → open editor settings',
   '  email        → print email address',
   '  open <file>  → navigate to a file',
   '  ls           → list all files',
   '  whoami       → who is this?',
+  '  theme <name> → switch color theme',
   '  clear        → clear terminal',
 ].join('\n');
 
@@ -60,9 +63,31 @@ const FILE_MAP = {
   landscale:       'landscale',
   experience:      'experience',
   contact:         'contact',
+  settings:        'settings',
+  'settings.json': 'settings',
 };
 
 export function resolveCommand(lower) {
+  // Easter egg: theme switcher via CLI
+  if (lower.startsWith('theme ')) {
+    const target = lower.slice(6).trim();
+    const valid = ['github-dark', 'dracula', 'monokai', 'one-dark'];
+    if (valid.includes(target)) {
+      return { out: `Switching theme to ${target}...`, action: { type: 'theme', value: target } };
+    }
+    return { err: `theme: '${target}' is not a valid theme. Available: github-dark, dracula, monokai, one-dark` };
+  }
+
+  // Easter egg: system crash
+  if (lower === 'sudo rm -rf /') {
+    return { out: 'Deleting files...\nDone. System destroyed.\nInitiating emergency system restore in 3 seconds...', action: { type: 'crash' } };
+  }
+
+  // Easter egg: matrix
+  if (lower === 'matrix') {
+    return { out: 'Entering the Matrix...\n10010101010010111010100101010101\n01010110101010100101010110101010\n11010101001010111010100101010101\nSystem status: SECURE. Welcome to the real world.', action: { type: 'matrix' } };
+  }
+
   if (lower.startsWith('open ')) {
     const target = lower.slice(5).replace(/\.(ts|json|md)$/, '').trim();
     const nav = FILE_MAP[target];
@@ -82,6 +107,9 @@ export function resolveCommand(lower) {
 
     case 'experience':
       return { out: 'Opening experience.json...', nav: 'experience' };
+
+    case 'settings':
+      return { out: 'Opening settings.json...', nav: 'settings' };
 
     case 'email':
       return { out: '  davidabe600@gmail.com' };
@@ -111,7 +139,7 @@ export function resolveCommand(lower) {
       ].join('\n') };
 
     case 'ls':
-      return { out: '  README.md  smart-ballot.ts  siwes-portal.ts  landscale-api.ts  experience.json  contact.json' };
+      return { out: '  README.md  smart-ballot.ts  siwes-portal.ts  landscale-api.ts  experience.json  contact.json  settings.json' };
 
     case 'whoami':
       return { out: '  david abe — full-stack engineer, backend-biased, based in abuja, nigeria.' };
