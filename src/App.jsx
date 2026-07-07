@@ -148,8 +148,9 @@ export default function App() {
         {/* Scrollable content area */}
         <div
           ref={contentRef}
-          className="flex-1 overflow-y-auto min-h-0 p-4 sm:p-6 md:p-8 lg:p-10 select-text"
-          style={{ fontSize: fontSize === '12px' ? '12px' : fontSize === '16px' ? '16px' : '14px' }}
+          className={`flex-1 overflow-y-auto min-h-0 p-4 sm:p-6 md:p-8 lg:p-10 select-text editor-content-container ${
+            fontSize === '12px' ? 'font-size-small' : fontSize === '16px' ? 'font-size-large' : 'font-size-medium'
+          }`}
         >
           <div className="max-w-2xl mx-auto">
             <ActiveView {...viewProps} />
