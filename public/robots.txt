@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://david-portfolio-woad-nu.vercel.app/sitemap.xml
+Sitemap: https://www.davidabe.dev/sitemap.xml

@@ -55,7 +55,7 @@ export default async function handler(req, res) {
             <p style="margin:0 0 8px"><span style="color:#3fb950">message:</span></p>
             <p style="margin:8px 0 0;background:#010409;padding:12px;border-radius:4px;border-left:3px solid #3fb950;color:#c9d1d9">${safeMessage}</p>
           </div>
-          <p style="color:#6e7681;font-size:10px;margin:16px 0 0">Sent from david-portfolio-woad-nu.vercel.app</p>
+          <p style="color:#6e7681;font-size:10px;margin:16px 0 0">Sent from www.davidabe.dev</p>
         </div>
       `,
     });
