@@ -34,8 +34,8 @@ const CERTIFICATIONS = [
   { name: 'SQL Fundamentals',                         platform: 'New Horizons',  status: 'Completed'   },
   { name: 'Database Administration',                  platform: 'New Horizons',  status: 'Completed'   },
   { name: 'Hands-On Java Training',                   platform: 'New Horizons',  status: 'Completed'   },
-  { name: 'Responsive Web Design',                    platform: 'freeCodeCamp',  status: 'Completed'   },
   { name: 'IT Systems Fundamentals',                  platform: 'New Horizons',  status: 'Completed'   },
+  { name: 'Responsive Web Design',                    platform: 'freeCodeCamp',  status: 'Completed'   },
 ];
 
 export default function ExperienceView() {
