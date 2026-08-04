@@ -22,7 +22,7 @@ const JOBS = [
     period:  'Jan – Jun 2025',
     stack:   [['JavaScript','blue'], ['Node.js','green'], ['MySQL','orange'], ['HTML / CSS','default']],
     points: [
-      '6-month intensive program: mastered HTML, CSS, JavaScript, Node.js, and SQL from fundamentals to production patterns.',
+      'I accelerated my technical onboarding by mastering a full-stack JavaScript and SQL approach, driving a 100% readiness to build production architecture.',
       'Built full-stack sandbox applications spanning frontend interface design and backend database management.',
       'Foundation that directly enabled leading SmartBallot development and the solo SIWES portal build.',
     ],
