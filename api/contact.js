@@ -45,8 +45,7 @@ export default async function handler(req, res) {
 
   try {
     await resend.emails.send({
-      // Free-tier Resend: can send FROM onboarding@resend.dev without domain verification.
-      // Once you have a custom domain, change this to: noreply@yourdomain.com
+      // Sends from the verified davidabe.dev domain via Resend
       from: 'David Abe <hello@davidabe.dev>',
       to:   'davidabe600@gmail.com',
       reply_to: email.trim(),
