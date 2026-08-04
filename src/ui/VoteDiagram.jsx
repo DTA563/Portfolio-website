@@ -1,7 +1,7 @@
 const NODES = [
   { x: 4,   label: 'React Client',    sub: 'POST /api/vote', sub2: '+ JWT Bearer',  stroke: '#30363d', tc: '#58a6ff' },
   { x: 171, label: 'Auth Middleware', sub: 'Verify JWT',     sub2: 'Guard Check',   stroke: '#30363d', tc: '#3fb950' },
-  { x: 338, label: 'Vote Controller', sub: 'Dedup Check',    sub2: 'BEGIN TXN',     stroke: '#30363d', tc: '#bc8cff' },
+  { x: 338, label: 'Vote Controller', sub: 'Status Check',   sub2: 'BEGIN TXN',     stroke: '#30363d', tc: '#bc8cff' },
   { x: 505, label: 'MySQL InnoDB',   sub: 'Row-Level Lock', sub2: 'ACID · COMMIT', stroke: '#d29922', tc: '#ffa657' },
 ];
 
@@ -11,11 +11,11 @@ export default function VoteDiagram() {
       <div className="bg-[#161b22] px-4 py-2 border-b border-[#30363d]">
         <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
           <span style={{ color: '#bc8cff' }}>// </span>
-          Vote submission lifecycle — engineered for 17,000 concurrent voters
+          Vote submission lifecycle — designed for Babcock's ~17,000-student scale
         </p>
       </div>
       <div className="bg-[#010409] p-4 overflow-x-auto">
-        <svg viewBox="0 0 664 96" xmlns="http://www.w3.org/2000/svg" className="w-full min-w-[500px]">
+        <svg viewBox="0 0 664 96" xmlns="http://www.w3.org/2000/svg" className="w-full min-w-[500px]" role="img" aria-label="Vote submission flow: React client to auth middleware to vote controller to MySQL InnoDB">
           <defs>
             <marker id="arr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
               <polygon points="0 0,7 2.5,0 5" fill="#4b5563" />
