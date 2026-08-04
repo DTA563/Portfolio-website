@@ -90,9 +90,9 @@ export default function SettingsView({ theme, setTheme, fontSize, setFontSize, w
         <p className="font-mono text-xs text-[#6e7681] uppercase tracking-wider">// Font Size</p>
         <div className="flex gap-3">
           {[
-            { id: '12px', label: 'Small (12px)' },
-            { id: '14px', label: 'Medium (14px)' },
-            { id: '16px', label: 'Large (16px)' },
+            { id: '12px', label: 'S' },
+            { id: '14px', label: 'M' },
+            { id: '16px', label: 'L' },
           ].map(({ id, label }) => {
             const isSelected = fontSize === id;
             return (
