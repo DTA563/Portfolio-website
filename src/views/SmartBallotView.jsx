@@ -10,6 +10,7 @@ const STACK = [
   ['Node.js',     'green'],
   ['Express.js',  'green'],
   ['MySQL',       'orange'],
+  ['Socket.io',   'purple'],
 ];
 
 const ADR_ROWS = [
