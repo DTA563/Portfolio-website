@@ -9,7 +9,7 @@ const FIELDS = [
 ];
 
 export default function ContactView() {
-  const [form,   setForm]   = useState({ name: '', email: '', message: '' });
+  const [form,   setForm]   = useState({ name: '', email: '', message: '', company: '' });
   const [status, setStatus] = useState(STATUS.IDLE);
   const [errMsg, setErrMsg] = useState('');
 
@@ -35,7 +35,7 @@ export default function ContactView() {
 
       if (!res.ok) throw new Error(data.error || 'Unknown error');
       setStatus(STATUS.SUCCESS);
-      setForm({ name: '', email: '', message: '' });
+      setForm({ name: '', email: '', message: '', company: '' });
     } catch (err) {
       setErrMsg(err.message || 'Something went wrong. Please email directly.');
       setStatus(STATUS.ERROR);
@@ -74,6 +74,20 @@ export default function ContactView() {
 
       {/* Form */}
       <div className="space-y-4">
+
+        {/* Honeypot field (hidden from humans, visible to bots) */}
+        <div style={{ display: 'none' }} aria-hidden="true">
+          <label htmlFor="company">Company</label>
+          <input
+            id="company"
+            type="text"
+            name="company"
+            tabIndex="-1"
+            autoComplete="off"
+            value={form.company || ''}
+            onChange={e => handleChange('company', e.target.value)}
+          />
+        </div>
 
         {/* Name + Email */}
         {FIELDS.map(({ key, label, type, placeholder }) => (

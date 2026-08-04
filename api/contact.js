@@ -21,7 +21,12 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, email, message } = req.body;
+  const { name, email, message, company } = req.body;
+
+  // Honeypot check: If the hidden company field is filled out, silently succeed
+  if (company) {
+    return res.status(200).json({ ok: true });
+  }
 
   // Basic validation
   if (!name?.trim() || !email?.trim() || !message?.trim()) {
@@ -42,7 +47,7 @@ export default async function handler(req, res) {
     await resend.emails.send({
       // Free-tier Resend: can send FROM onboarding@resend.dev without domain verification.
       // Once you have a custom domain, change this to: noreply@yourdomain.com
-      from: 'Portfolio Contact <onboarding@resend.dev>',
+      from: 'David Abe <hello@davidabe.dev>',
       to:   'davidabe600@gmail.com',
       reply_to: email.trim(),
       subject: `Portfolio message from ${safeName}`,
