@@ -175,7 +175,7 @@ export default function App() {
         >
           <div className="flex items-center gap-3 text-white font-mono" style={{ fontSize: '9px' }}>
             <span>⎇ main</span>
-            <span>TypeScript · React</span>
+            <span>JavaScript · React</span>
           </div>
           <span className="text-white font-mono" style={{ fontSize: '9px' }}>
             FCT Abuja, Nigeria · 2026
