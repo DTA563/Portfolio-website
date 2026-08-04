@@ -30,13 +30,12 @@ const JOBS = [
 ];
 
 const CERTIFICATIONS = [
-  { name: 'Responsive Web Design',                   platform: 'freeCodeCamp',  status: 'Completed'   },
-  { name: 'Back-End Development and APIs',            platform: 'freeCodeCamp',  status: 'In Progress' },
-  { name: 'SQL Course 2026: Data Analysis & Science', platform: 'Udemy',         status: 'In Progress' },
-  { name: 'Google AI',                                platform: 'Coursera',      status: 'In Progress' },
-  { name: 'Machine Learning',                         platform: 'Coursera',      status: 'In Progress' },
-  { name: 'Master HTML5: Beginner to Pro',            platform: 'Udemy',         status: 'Completed'   },
-  { name: 'CSS by Example',                           platform: 'Udemy',         status: 'Completed'   },
+  { name: 'Graduate Member (GMCPN)',                  platform: 'Computer Professionals Registration Council of Nigeria', status: 'Completed' },
+  { name: 'SQL Fundamentals',                         platform: 'New Horizons',  status: 'Completed'   },
+  { name: 'Database Administration',                  platform: 'New Horizons',  status: 'Completed'   },
+  { name: 'Hands-On Java Training',                   platform: 'New Horizons',  status: 'Completed'   },
+  { name: 'Responsive Web Design',                    platform: 'freeCodeCamp',  status: 'Completed'   },
+  { name: 'IT Systems Fundamentals',                  platform: 'New Horizons',  status: 'Completed'   },
 ];
 
 export default function ExperienceView() {
@@ -104,7 +103,7 @@ export default function ExperienceView() {
             </span>
           </div>
           <p className="font-mono text-[#6e7681] mt-3 leading-relaxed" style={{ fontSize: '10px' }}>
-            Relevant Course Work: Database Management Systems · Principles of Software Engineering · Web Design &amp; Development · SQL Fundamentals
+            Relevant Course Work: Database Management Systems · Principles of Software Engineering · Web Design &amp; Development
           </p>
         </div>
       </div>
