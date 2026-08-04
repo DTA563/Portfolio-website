@@ -34,7 +34,7 @@ export default function SmartBallotView() {
             <Chip label="flagship" variant="blue" />
           </div>
           <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
-            March 2026 · Lead Backend Developer · Team Project
+            March 2026 · Team Lead · Team Project
           </p>
         </div>
         <a
@@ -50,13 +50,10 @@ export default function SmartBallotView() {
       {/* Summary card */}
       <div className="bg-[#161b22] border border-[#1f6feb]/40 rounded-lg p-5">
         <p className="text-[#c9d1d9] leading-relaxed">
-          Babcock University has <span className="text-[#58a6ff] font-mono font-semibold">17,000 students</span>. 
-          In previous elections, the server regularly crashed due to write bottlenecks when everyone voted at once. 
-          As the Lead Backend Developer, I design-tested the database transactions in MySQL using InnoDB row-level locking. 
-          This ensured that if 100 students clicked "vote" at the exact same millisecond, the database resolved them safely instead of locking up or double-counting.
+          After three years voting in school elections with systems that were often slow or unresponsive at peak time, confusing to navigate, and gave voters no visibility into turnout as it happened, I wanted to build something more dependable — which is also why SmartBallot shows live turnout in real time instead of leaving that opaque until results day.
         </p>
         <p className="font-mono text-[#6e7681] mt-2" style={{ fontSize: '11px' }}>
-          Role: Lead Backend Developer · Database Architect · Project Lead
+          Role: Team Lead · Backend Lead · Database Architect · Project Manager
         </p>
       </div>
 
@@ -90,10 +87,11 @@ export default function SmartBallotView() {
           ## Key Engineering Work
         </p>
         <ul className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-3">
-          <Point>Took ownership of the database schema design, setting up tables with tight foreign keys and indexes to optimize write speed.</Point>
-          <Point>Wrote the core Express transaction logic to ensure that if a voter disconnected mid-submission, the database rolled back cleanly instead of leaving partial state.</Point>
-          <Point>Implemented JWT authentication and a request deduplication cache to block bots from submitting duplicate ballots.</Point>
-          <Point>Contributed heavily to the React frontend, keeping the client state in sync with the serverless API.</Point>
+          <Point>Designed the database schema for structural voter anonymity — the votes table has no user_id column at all, so no query can ever link a cast ballot back to a voter.</Point>
+          <Point>Prevented double-voting race conditions with a UNIQUE constraint on (user_id, election_id) combined with InnoDB transactions — MySQL's own row-level locking on that constraint forces simultaneous requests to resolve safely instead of double-counting.</Point>
+          <Point>Bucketed vote timestamps to the hour rather than storing them precisely, to prevent timing-correlation attacks that could otherwise de-anonymize a voter.</Point>
+          <Point>Built three-tier role-based access control (Voter, Admin, Super Admin) with JWT authentication that re-validates account status against the database on every request.</Point>
+          <Point>Added real-time updates via Socket.io — live turnout counts and admin actions like forced logout broadcast to connected clients without polling.</Point>
         </ul>
       </div>
 
