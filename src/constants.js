@@ -7,7 +7,6 @@ export const LINKS = {
   siwes:       'https://github.com/DTA563/SiwesRepo3',
   linkedin:    'https://www.linkedin.com/in/abe-david-303175318/',
   email:       'mailto:davidabe600@gmail.com',
-  // Once your CV is in /public/david-abe-cv.pdf, change this to '/david-abe-cv.pdf'
   cv:          '/david-abe-cv.pdf',
 };
 
@@ -117,7 +116,7 @@ export function resolveCommand(lower) {
     case 'projects':
       return { out: [
         '  /projects',
-        '  ├── smart-ballot.ts     (Lead · 17k voters · MySQL ACID)',
+        '  ├── smart-ballot.ts     (Team Lead · MySQL ACID · Socket.io)',
         '  ├── siwes-portal.ts     (Solo · Full lifecycle · Auth)',
         '  └── landscale-api.ts    (Production · Nest.js · 15+ Tests)',
       ].join('\n') };
