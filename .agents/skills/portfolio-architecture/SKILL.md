@@ -1,0 +1,157 @@
+---
+name: portfolio-architecture
+description: Defines the architecture, file structure, tech stack, responsive breakpoints, theming system, and component conventions for the davidabe.dev portfolio site.
+---
+
+# Portfolio Architecture & Component Standards
+
+This skill documents the architecture, conventions, and design patterns used in
+David Abe's portfolio at **davidabe.dev**.
+
+---
+
+## 1. Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | React 18 (Vite) |
+| Language | JavaScript (`.jsx` files, not TypeScript) |
+| Styling | Tailwind CSS + CSS custom properties for theming |
+| Hosting | Vercel (static SPA + serverless API functions) |
+| Contact API | Vercel Serverless Function (`api/contact.js`) → Resend |
+| Domain | `www.davidabe.dev` (Name.com → Vercel) |
+| Email sender | `hello@davidabe.dev` via Resend (verified domain) |
+
+---
+
+## 2. Project Structure
+
+```
+david-portfolio/
+├── .agents/skills/         # Agent skills (tracked in Git)
+├── api/
+│   └── contact.js          # Serverless contact form handler (Resend)
+├── public/                 # Static assets (copied to dist/ at build)
+│   ├── 404.html            # Custom 404 page
+│   ├── apple-touch-icon.png
+│   ├── david-abe-cv.pdf    # Downloadable CV
+│   ├── favicon-*.png       # Favicons (16x16, 32x32)
+│   ├── favicon.svg         # SVG favicon (primary)
+│   ├── og-image.png        # Open Graph preview image (1200x630)
+│   ├── robots.txt          # Search engine crawling rules
+│   └── sitemap.xml         # Sitemap for SEO
+├── src/
+│   ├── assets/             # Images bundled by Vite (david.jpeg)
+│   ├── components/         # Layout components
+│   │   ├── GitHubActivity.jsx   # Live GitHub contribution graph
+│   │   ├── MobileDrawer.jsx     # Slide-in nav for mobile (<768px)
+│   │   ├── MobileHeader.jsx     # Top bar for mobile (<768px)
+│   │   ├── Sidebar.jsx          # Desktop sidebar (≥768px)
+│   │   ├── TabBar.jsx           # Open file tabs (desktop)
+│   │   └── Terminal.jsx         # Interactive terminal emulator
+│   ├── hooks/
+│   │   └── useTypingAnimation.js  # Boot sequence typing effect
+│   ├── ui/                 # Reusable UI primitives
+│   │   ├── Chip.jsx             # Tech stack tag (6 color variants)
+│   │   ├── Point.jsx            # Bullet point with green chevron
+│   │   ├── SettingsIcon.jsx     # Shared settings gear SVG
+│   │   ├── SidebarBtn.jsx       # Navigation button
+│   │   └── VoteDiagram.jsx      # SmartBallot transaction flow SVG
+│   ├── views/              # Tab content (one per "file" in the IDE)
+│   │   ├── ReadmeView.jsx       # README.md — bio, skills grid, GitHub
+│   │   ├── SmartBallotView.jsx  # smart-ballot.ts — team voting project
+│   │   ├── SiwesView.jsx        # siwes-portal.ts — solo internship project
+│   │   ├── LandscaleView.jsx    # landscale-api.ts — production internship
+│   │   ├── ExperienceView.jsx   # experience.json — work history + certs
+│   │   ├── ContactView.jsx      # contact.json — email form
+│   │   └── SettingsView.jsx     # settings.json — theme/font/wrap
+│   ├── App.jsx             # Root layout orchestrator
+│   ├── constants.js        # Links, tab config, terminal commands
+│   ├── index.css           # Tailwind base + theme CSS variables
+│   └── main.jsx            # React entry point
+├── index.html              # HTML shell with meta/OG tags
+├── vercel.json             # Rewrites, security headers, caching
+├── vite.config.js          # Vite configuration
+├── tailwind.config.js      # Tailwind configuration
+└── package.json            # Dependencies and scripts
+```
+
+---
+
+## 3. Layout & Responsive Breakpoints
+
+The UI mimics a VS Code IDE. The layout uses `h-[100dvh]` and `overflow-hidden`
+on the root container. Internal scrolling is handled per-component.
+
+| Breakpoint | Layout |
+|---|---|
+| `<768px` (mobile) | `MobileHeader` + `MobileDrawer` (hamburger slide-in, `w-72`). Terminal height `150px`. No status bar. No TabBar. |
+| `≥768px` (`md:`) | `Sidebar` (`md:w-56`) + `TabBar` + content area + Terminal (`210px`). Status bar at bottom. |
+| `≥640px` (`sm:`) | Skills grid switches to `grid-cols-2`. Content padding increases to `sm:p-6`. |
+
+---
+
+## 4. Theming System
+
+Four themes controlled via CSS custom properties in `index.css`:
+
+| Theme | ID | Base |
+|---|---|---|
+| GitHub Dark (default) | `github-dark` | `#0d1117` bg |
+| Dracula | `dracula` | `#282a36` bg |
+| Monokai | `monokai` | `#272822` bg |
+| One Dark | `one-dark` | `#282c34` bg |
+
+Themes are applied by adding a class to the root element (e.g. `.theme-dracula`).
+The status bar `theme-color` meta tag is `#0d1117`.
+
+Settings also control:
+- **Font size:** 12px / 14px / 16px (via `--font-scale` CSS variable)
+- **Word wrap:** toggle `.word-wrap-enabled` class
+
+---
+
+## 5. Component Conventions
+
+### Shared UI Components
+- **`Chip`** — Used for tech stack tags. 6 variants: `default`, `blue`, `green`, `orange`, `purple`, `red`.
+- **`Point`** — Bullet point with green `ChevronRight` icon. Used in all engineering work sections.
+- **`SettingsIcon`** — Shared SVG, imported from `src/ui/SettingsIcon.jsx` (not duplicated).
+- **`SidebarBtn`** — Navigation items in sidebar and mobile drawer.
+
+### View Pattern
+Each view is a self-contained component rendering content for one "tab".
+All views use `space-y-7` or `space-y-8` for vertical rhythm. Common structure:
+1. Header (icon + title + chip)
+2. Summary card (`bg-[#161b22]` with accent border)
+3. Engineering points / contributions
+4. Stack chips footer
+
+---
+
+## 6. Contact Form Architecture
+
+```
+ContactView.jsx → POST /api/contact → api/contact.js → Resend API → davidabe600@gmail.com
+```
+
+Security measures:
+- **Honeypot field** (`company`) — hidden from humans, traps bots
+- **HTML escaping** — `esc()` function sanitizes all user input before HTML interpolation
+- **Email validation** — regex check server-side
+- **Method restriction** — only POST accepted
+- **Keyboard shortcut** — Ctrl+Enter to submit
+
+---
+
+## 7. SEO & Social
+
+| Asset | Location | Notes |
+|---|---|---|
+| OG image | `public/og-image.png` | 1200×630, referenced in `index.html` |
+| Favicon | `public/favicon.svg` + PNG fallbacks | SVG primary, PNG for older browsers |
+| robots.txt | `public/robots.txt` | `Allow: /` with sitemap reference |
+| sitemap.xml | `public/sitemap.xml` | Single URL: `https://www.davidabe.dev/` |
+| Meta tags | `index.html` | Title, description, OG, Twitter card |
+| Security headers | `vercel.json` | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` |
+| Asset caching | `vercel.json` | `max-age=31536000, immutable` for `/assets/` |
