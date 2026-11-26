@@ -12,7 +12,21 @@ const CONTACT_LINKS = [
   { href: LINKS.cv,       Icon: FileText, label: 'Download CV',           download: 'David-Abe-CV.pdf' },
 ];
 
-export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setFolderOpen, openTab }) {
+const PROJECT_ITEMS = [
+  { id: 'smartballot', label: 'smart-ballot.ts' },
+  { id: 'vero',        label: 'vero-lending.ts' },
+  { id: 'abode',       label: 'abode-booking.ts' },
+  { id: 'revertii',    label: 'revertii.ts' },
+  { id: 'nextech',     label: 'nextech-portal.ts' },
+  { id: 'meridian',    label: 'meridian-engine.ts' },
+];
+
+const ARCHIVE_ITEMS = [
+  { id: 'siwes',     label: 'siwes-portal.ts' },
+  { id: 'landscale', label: 'landscale-api.ts' },
+];
+
+export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setFolderOpen, archiveOpen, setArchiveOpen, openTab }) {
   const handleNavClick = (id) => {
     openTab(id);
     onClose();
@@ -49,7 +63,7 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
         <nav className="flex-1 overflow-y-auto p-3 space-y-1 font-mono">
           <SidebarBtn id="readme" label="README.md" Icon={FileText} active={active} onClick={handleNavClick} />
 
-          {/* Collapsible folder */}
+          {/* Collapsible projects folder */}
           <button
             onClick={() => setFolderOpen(v => !v)}
             style={{ fontSize: '11px' }}
@@ -68,9 +82,34 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
 
           {folderOpen && (
             <div className="ml-3 space-y-1">
-              <SidebarBtn id="smartballot" label="smart-ballot.ts"  Icon={FolderGit2} active={active} onClick={handleNavClick} />
-              <SidebarBtn id="siwes"       label="siwes-portal.ts"  Icon={FolderGit2} active={active} onClick={handleNavClick} />
-              <SidebarBtn id="landscale"   label="landscale-api.ts" Icon={FolderGit2} active={active} onClick={handleNavClick} />
+              {PROJECT_ITEMS.map(({ id, label }) => (
+                <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={handleNavClick} />
+              ))}
+            </div>
+          )}
+
+          {/* Collapsible archive folder */}
+          <button
+            onClick={() => setArchiveOpen(v => !v)}
+            style={{ fontSize: '11px' }}
+            className="w-full flex items-center gap-1 px-3 py-2 text-[#6e7681] hover:text-[#c9d1d9] transition-colors"
+          >
+            <ChevronRight
+              size={11}
+              style={{
+                transform: archiveOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+                transition: 'transform 0.15s',
+              }}
+            />
+            <FolderGit2 size={13} className="ml-0.5 text-[#8b949e]" />
+            <span className="ml-1.5">archive</span>
+          </button>
+
+          {archiveOpen && (
+            <div className="ml-3 space-y-1">
+              {ARCHIVE_ITEMS.map(({ id, label }) => (
+                <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={handleNavClick} />
+              ))}
             </div>
           )}
 

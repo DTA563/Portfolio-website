@@ -5,6 +5,8 @@ export const LINKS = {
   github:      'https://github.com/DTA563',
   smartBallot: 'https://github.com/DTA563/online-voting-system',
   siwes:       'https://github.com/DTA563/SiwesRepo3',
+  revertii:    'https://revertii.app',
+  nextech:     'https://nextech.net.ng',
   linkedin:    'https://www.linkedin.com/in/abe-david-303175318/',
   email:       'mailto:davidabe600@gmail.com',
   cv:          '/david-abe-cv.pdf',
@@ -14,13 +16,18 @@ export const LINKS = {
    TAB CONFIG
    ─────────────────────────────────────────────────────── */
 export const TABS = {
-  readme:      { label: 'README.md',        activeColor: '#58a6ff' },
-  smartballot: { label: 'smart-ballot.ts',  activeColor: '#58a6ff' },
-  siwes:       { label: 'siwes-portal.ts',  activeColor: '#bc8cff' },
-  landscale:   { label: 'landscale-api.ts', activeColor: '#3fb950' },
-  experience:  { label: 'experience.json',  activeColor: '#ffa657' },
-  contact:     { label: 'contact.json',     activeColor: '#58a6ff' },
-  settings:    { label: 'settings.json',    activeColor: '#ffa657' },
+  readme:      { label: 'README.md',          activeColor: '#58a6ff' },
+  smartballot: { label: 'smart-ballot.ts',    activeColor: '#58a6ff' },
+  vero:        { label: 'vero-lending.ts',    activeColor: '#3fb950' },
+  abode:       { label: 'abode-booking.ts',   activeColor: '#ffa657' },
+  revertii:    { label: 'revertii.ts',        activeColor: '#bc8cff' },
+  nextech:     { label: 'nextech-portal.ts',  activeColor: '#58a6ff' },
+  meridian:    { label: 'meridian-engine.ts', activeColor: '#bc8cff' },
+  siwes:       { label: 'siwes-portal.ts',    activeColor: '#bc8cff' },
+  landscale:   { label: 'landscale-api.ts',   activeColor: '#3fb950' },
+  experience:  { label: 'experience.json',    activeColor: '#ffa657' },
+  contact:     { label: 'contact.json',       activeColor: '#58a6ff' },
+  settings:    { label: 'settings.json',      activeColor: '#ffa657' },
 };
 
 /* ─────────────────────────────────────────────────────────
@@ -53,17 +60,26 @@ const HELP = [
 ].join('\n');
 
 const FILE_MAP = {
-  readme:          'readme',
-  'smart-ballot':  'smartballot',
-  smartballot:     'smartballot',
-  'siwes-portal':  'siwes',
-  siwes:           'siwes',
-  'landscale-api': 'landscale',
-  landscale:       'landscale',
-  experience:      'experience',
-  contact:         'contact',
-  settings:        'settings',
-  'settings.json': 'settings',
+  readme:            'readme',
+  'smart-ballot':    'smartballot',
+  smartballot:       'smartballot',
+  'vero-lending':    'vero',
+  vero:              'vero',
+  'abode-booking':   'abode',
+  abode:             'abode',
+  revertii:          'revertii',
+  'nextech-portal':  'nextech',
+  nextech:           'nextech',
+  'meridian-engine': 'meridian',
+  meridian:          'meridian',
+  'siwes-portal':    'siwes',
+  siwes:             'siwes',
+  'landscale-api':   'landscale',
+  landscale:         'landscale',
+  experience:        'experience',
+  contact:           'contact',
+  settings:          'settings',
+  'settings.json':   'settings',
 };
 
 export function resolveCommand(lower) {
@@ -116,18 +132,24 @@ export function resolveCommand(lower) {
     case 'projects':
       return { out: [
         '  /projects',
-        '  ├── smart-ballot.ts     (Team Lead · MySQL ACID · Socket.io)',
-        '  ├── siwes-portal.ts     (Solo · Full lifecycle · Auth)',
-        '  └── landscale-api.ts    (Production · Nest.js · 15+ Tests)',
+        '  ├── smart-ballot.ts     (Team Lead · MySQL · Socket.io)',
+        '  ├── vero-lending.ts     (Sole developer · NestJS · private)',
+        '  ├── abode-booking.ts    (Sole developer · NestJS · private)',
+        '  ├── revertii.ts         (Co-founder · Next.js · live)',
+        '  ├── nextech-portal.ts   (Full-stack · Express · live)',
+        '  └── meridian-engine.ts  (Python · research · private)',
+        '  /archive',
+        '  ├── siwes-portal.ts',
+        '  └── landscale-api.ts',
       ].join('\n') };
 
     case 'skills':
       return { out: [
         '  Languages:  TypeScript · JavaScript · Python · Java · SQL',
-        '  Backend:    Node.js · Express.js · Nest.js',
-        '  Databases:  PostgreSQL · MySQL',
-        '  Frontend:   React.js / Tailwind CSS',
-        '  Tools:      Git · GitHub · Vercel · Render',
+        '  Backend:    Node.js · Express · NestJS',
+        '  Databases:  PostgreSQL · MySQL · MongoDB · Prisma',
+        '  Frontend:   React · Next.js · Tailwind CSS',
+        '  Tools:      Git · GitHub · Playwright · Supabase · Vercel · Render',
       ].join('\n') };
 
     case 'education':
@@ -138,7 +160,7 @@ export function resolveCommand(lower) {
       ].join('\n') };
 
     case 'ls':
-      return { out: '  README.md  smart-ballot.ts  siwes-portal.ts  landscale-api.ts  experience.json  contact.json  settings.json' };
+      return { out: '  README.md  smart-ballot.ts  vero-lending.ts  abode-booking.ts  revertii.ts  nextech-portal.ts  meridian-engine.ts  siwes-portal.ts  landscale-api.ts  experience.json  contact.json  settings.json' };
 
     case 'whoami':
       return { out: '  david abe — full-stack engineer, backend-biased, based in abuja, nigeria.' };

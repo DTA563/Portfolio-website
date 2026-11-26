@@ -7,6 +7,11 @@ import SettingsIcon from '../ui/SettingsIcon.jsx';
 const ICONS = {
   readme:      FileText,
   smartballot: FolderGit2,
+  vero:        FolderGit2,
+  abode:       FolderGit2,
+  revertii:    FolderGit2,
+  nextech:     FolderGit2,
+  meridian:    FolderGit2,
   siwes:       FolderGit2,
   landscale:   FolderGit2,
   experience:  Briefcase,

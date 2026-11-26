@@ -12,6 +12,11 @@ import Terminal     from './components/Terminal.jsx';
 // Content views
 import ReadmeView      from './views/ReadmeView.jsx';
 import SmartBallotView from './views/SmartBallotView.jsx';
+import VeroView        from './views/VeroView.jsx';
+import AbodeView       from './views/AbodeView.jsx';
+import RevertiiView    from './views/RevertiiView.jsx';
+import NextechView     from './views/NextechView.jsx';
+import MeridianView    from './views/MeridianView.jsx';
 import SiwesView       from './views/SiwesView.jsx';
 import LandscaleView   from './views/LandscaleView.jsx';
 import ExperienceView  from './views/ExperienceView.jsx';
@@ -25,6 +30,11 @@ import { useTypingAnimation } from './hooks/useTypingAnimation.js';
 const VIEW_MAP = {
   readme:      ReadmeView,
   smartballot: SmartBallotView,
+  vero:        VeroView,
+  abode:       AbodeView,
+  revertii:    RevertiiView,
+  nextech:     NextechView,
+  meridian:    MeridianView,
   siwes:       SiwesView,
   landscale:   LandscaleView,
   experience:  ExperienceView,
@@ -36,6 +46,7 @@ export default function App() {
   const [active,          setActive]          = useState('readme');
   const [openTabs,        setOpenTabs]        = useState(['readme']);
   const [folderOpen,      setFolderOpen]      = useState(true);
+  const [archiveOpen,     setArchiveOpen]     = useState(false);
   const [userHistory,     setUserHistory]     = useState([]);
   const [cmd,             setCmd]             = useState('');
   const [terminalOpen,    setTerminalOpen]    = useState(false);
@@ -124,6 +135,8 @@ export default function App() {
         active={active}
         folderOpen={folderOpen}
         setFolderOpen={setFolderOpen}
+        archiveOpen={archiveOpen}
+        setArchiveOpen={setArchiveOpen}
         openTab={openTab}
       />
 
@@ -195,6 +208,8 @@ export default function App() {
         active={active}
         folderOpen={folderOpen}
         setFolderOpen={setFolderOpen}
+        archiveOpen={archiveOpen}
+        setArchiveOpen={setArchiveOpen}
         openTab={openTab}
       />
     </div>

@@ -12,7 +12,21 @@ const CONTACT_LINKS = [
   { href: LINKS.cv,       Icon: FileText, label: 'Download CV',           download: 'David-Abe-CV.pdf' },
 ];
 
-export default function Sidebar({ active, folderOpen, setFolderOpen, openTab }) {
+const PROJECT_ITEMS = [
+  { id: 'smartballot', label: 'smart-ballot.ts' },
+  { id: 'vero',        label: 'vero-lending.ts' },
+  { id: 'abode',       label: 'abode-booking.ts' },
+  { id: 'revertii',    label: 'revertii.ts' },
+  { id: 'nextech',     label: 'nextech-portal.ts' },
+  { id: 'meridian',    label: 'meridian-engine.ts' },
+];
+
+const ARCHIVE_ITEMS = [
+  { id: 'siwes',     label: 'siwes-portal.ts' },
+  { id: 'landscale', label: 'landscale-api.ts' },
+];
+
+export default function Sidebar({ active, folderOpen, setFolderOpen, archiveOpen, setArchiveOpen, openTab }) {
   return (
     <aside className="hidden md:flex md:w-56 bg-[#161b22] border-r border-[#30363d] flex-col shrink-0 h-full">
 
@@ -47,9 +61,34 @@ export default function Sidebar({ active, folderOpen, setFolderOpen, openTab }) 
 
         {folderOpen && (
           <div className="ml-3 space-y-0.5">
-            <SidebarBtn id="smartballot" label="smart-ballot.ts"  Icon={FolderGit2} active={active} onClick={openTab} />
-            <SidebarBtn id="siwes"       label="siwes-portal.ts"  Icon={FolderGit2} active={active} onClick={openTab} />
-            <SidebarBtn id="landscale"   label="landscale-api.ts" Icon={FolderGit2} active={active} onClick={openTab} />
+            {PROJECT_ITEMS.map(({ id, label }) => (
+              <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={openTab} />
+            ))}
+          </div>
+        )}
+
+        {/* /archive collapsible folder */}
+        <button
+          onClick={() => setArchiveOpen(v => !v)}
+          style={{ fontSize: '11px' }}
+          className="w-full flex items-center gap-1 px-3 py-1.5 text-[#6e7681] hover:text-[#c9d1d9] transition-colors"
+        >
+          <ChevronRight
+            size={11}
+            style={{
+              transform: archiveOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+              transition: 'transform 0.15s',
+            }}
+          />
+          <FolderGit2 size={13} className="ml-0.5 text-[#8b949e]" />
+          <span className="ml-1.5">archive</span>
+        </button>
+
+        {archiveOpen && (
+          <div className="ml-3 space-y-0.5">
+            {ARCHIVE_ITEMS.map(({ id, label }) => (
+              <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={openTab} />
+            ))}
           </div>
         )}
 
