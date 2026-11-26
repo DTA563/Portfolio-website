@@ -22,7 +22,7 @@ const CONTRIBUTIONS = [
   {
     title:  'Test-First Sprint Delivery',
     color:  '#3fb950',
-    detail: 'Wrote isolated unit tests before every peer-review submission — 15+ tests across the engagement — ensuring zero-regression deployments to the production branch.',
+    detail: 'Wrote isolated unit tests before every peer-review submission — 15+ tests across the engagement.',
   },
 ];
 
@@ -84,7 +84,7 @@ export default function LandscaleView() {
             ['2', '#bc8cff',  'Implement Nest.js module / feature'],
             ['3', '#3fb950',  'Write isolated unit test(s)'],
             ['4', '#ffa657',  'Submit pull request → peer review'],
-            ['5', '#e6edf3',  'Merge to main on approval (zero regressions)'],
+            ['5', '#e6edf3',  'Merge to main on approval'],
           ].map(([step, color, text]) => (
             <p key={step} className="text-[#8b949e]">
               <span style={{ color }}>step {step}:</span> {text}

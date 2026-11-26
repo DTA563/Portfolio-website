@@ -11,7 +11,7 @@ const JOBS = [
     stack:   [['Nest.js','green'], ['TypeScript','blue'], ['PostgreSQL','blue']],
     points: [
       'Executed weekly Agile sprint tasks to build and deploy new Nest.js features for the Landscale production platform.',
-      'Wrote 15+ isolated unit tests — one per feature before peer review — with zero regressions merged to main.',
+      'Wrote 15+ isolated unit tests — one per feature before peer review.',
       'Managed PostgreSQL database operations and independently resolved technical tasks under senior mentorship.',
     ],
   },
@@ -22,7 +22,7 @@ const JOBS = [
     period:  'Jan – Jun 2025',
     stack:   [['JavaScript','blue'], ['Node.js','green'], ['MySQL','orange'], ['HTML / CSS','default']],
     points: [
-      'I accelerated my technical onboarding by mastering a full-stack JavaScript and SQL approach, driving a 100% readiness to build production architecture.',
+      'Built full-stack JavaScript and SQL applications during onboarding.',
       'Built full-stack sandbox applications spanning frontend interface design and backend database management.',
       'Foundation that directly enabled leading SmartBallot development and the solo SIWES portal build.',
     ],

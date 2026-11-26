@@ -120,8 +120,7 @@ export default function ReadmeView() {
           <p className="text-[#c9d1d9] leading-relaxed">
             Specializing in{' '}
             <span className="text-[#58a6ff] font-mono">JavaScript / TypeScript</span> across the full
-            stack, with a strong bias toward backend architecture, relational database design, and
-            distributed systems.
+            stack, with a strong bias toward backend architecture and relational database design.
           </p>
           <p className="font-mono text-[#8b949e]" style={{ fontSize: '11px' }}>
             📍 FCT Abuja, Nigeria &nbsp;·&nbsp; Babcock University, B.Sc CS &nbsp;·&nbsp; July 2026

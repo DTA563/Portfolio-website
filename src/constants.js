@@ -27,8 +27,8 @@ export const TABS = {
    TERMINAL — initial boot messages (typed character by character)
    ─────────────────────────────────────────────────────── */
 export const INITIAL_HISTORY = [
-  { type: 'sys', text: 'David Abe Portfolio OS v2026.06' },
-  { type: 'sys', text: 'TypeScript · Node.js · PostgreSQL · Nest.js' },
+  { type: 'sys', text: 'David Abe Portfolio OS v2026.11' },
+  { type: 'sys', text: 'TypeScript · Node.js · PostgreSQL · NestJS' },
   { type: 'sys', text: 'Type "help" for available commands.' },
 ];
 
@@ -133,8 +133,8 @@ export function resolveCommand(lower) {
     case 'education':
       return { out: [
         '  Babcock University · B.Sc Computer Science',
-        '  Expected July 2026',
-        '  DBMS · Software Engineering · SQL Fundamentals',
+        '  Graduated July 2026 · Second Class Honours (Upper Division)',
+        '  DBMS · Software Engineering · Web Design & Development',
       ].join('\n') };
 
     case 'ls':
