@@ -38,7 +38,7 @@ export default function TabBar({ openTabs, active, setActive, closeTab }) {
             onAuxClick={(e) => {
               if (e.button === 1) closeTab(id, e);
             }}
-            className={`flex items-center border-r border-[#30363d] shrink-0 transition-colors ${
+            className={`flex items-center border-r border-[#30363d] shrink-0 transition-colors animate-view-enter ${
               isActive
                 ? 'bg-[#0d1117] border-t-2 border-t-[#1f6feb]'
                 : 'hover:bg-[#21262d]/50'

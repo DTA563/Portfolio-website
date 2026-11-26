@@ -231,7 +231,7 @@ export default function App() {
             fontSize === '12px' ? 'font-size-small' : fontSize === '16px' ? 'font-size-large' : 'font-size-medium'
           }`}
         >
-          <div className="max-w-2xl mx-auto">
+          <div key={active} className="max-w-2xl mx-auto animate-view-enter">
             <ActiveView {...viewProps} />
           </div>
         </div>
