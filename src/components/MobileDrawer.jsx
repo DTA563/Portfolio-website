@@ -66,8 +66,9 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
           {/* Collapsible projects folder */}
           <button
             onClick={() => setFolderOpen(v => !v)}
+            aria-expanded={folderOpen}
             style={{ fontSize: '11px' }}
-            className="w-full flex items-center gap-1 px-3 py-2 text-[#6e7681] hover:text-[#c9d1d9] transition-colors"
+            className="w-full flex items-center gap-1 px-3 py-2 rounded text-[#6e7681] hover:text-[#c9d1d9] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
           >
             <ChevronRight
               size={11}
@@ -91,8 +92,9 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
           {/* Collapsible archive folder */}
           <button
             onClick={() => setArchiveOpen(v => !v)}
+            aria-expanded={archiveOpen}
             style={{ fontSize: '11px' }}
-            className="w-full flex items-center gap-1 px-3 py-2 text-[#6e7681] hover:text-[#c9d1d9] transition-colors"
+            className="w-full flex items-center gap-1 px-3 py-2 rounded text-[#6e7681] hover:text-[#c9d1d9] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
           >
             <ChevronRight
               size={11}
