@@ -57,6 +57,7 @@ david-portfolio/
 │   │   ├── ProjectView.jsx      # Shared project detail page shell
 │   │   ├── SettingsIcon.jsx     # Shared settings gear SVG
 │   │   ├── SidebarBtn.jsx       # Navigation button
+│   │   ├── ViewBreadcrumb.jsx   # Clickable ~/portfolio / <file> header
 │   │   └── VoteDiagram.jsx      # SmartBallot transaction flow SVG
 │   ├── views/              # Tab content (one per "file" in the IDE)
 │   │   ├── ReadmeView.jsx       # README.md — bio, skills grid, GitHub
@@ -129,6 +130,12 @@ Settings also control:
 - **`ProjectView`** — Shared view shell for project pages (`VeroView`, `AbodeView`, `RevertiiView`, `NextechView`, `MeridianView`).
 - **`SettingsIcon`** — Shared SVG, imported from `src/ui/SettingsIcon.jsx` (not duplicated).
 - **`SidebarBtn`** — Navigation items in sidebar and mobile drawer.
+- **`ViewBreadcrumb`** — Clickable `~/portfolio / <file>` breadcrumb with a mobile `← README.md` return link.
+
+### Routing, Persistence & Shortcuts
+- **URL hash deep-linking (`App.jsx`):** Active tab syncs with `window.location.hash` (`#readme`, `#vero`, etc.), `document.title`, and `hashchange` history navigation.
+- **Settings persistence:** `theme`, `fontSize`, and `wordWrap` persist in `localStorage` (`portfolio:*` keys).
+- **Terminal shortcuts:** `Ctrl+\`` / `Cmd+\`` toggles the terminal; `ArrowUp`/`ArrowDown` cycles command history; `Tab` autocompletes commands, filenames, and theme names.
 
 ### View Pattern
 Each view renders content for one "tab".

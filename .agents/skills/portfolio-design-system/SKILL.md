@@ -99,9 +99,11 @@ rather than inventing new hex values.
 
 ### Focus & keyboard
 - All inputs have visible `focus:border-[#1f6feb] focus:ring-1` states.
-- Sidebar, mobile drawer, and action buttons have visible `focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]` states, and collapsible folders declare `aria-expanded`.
-- Terminal accepts keyboard input; Ctrl+Enter submits the contact form.
-- Lightbox photo has a close button and click-outside-to-dismiss.
+- Sidebar, mobile drawer, tab bar, and action buttons have visible `focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]` states; collapsible folders declare `aria-expanded`.
+- `TabBar` uses `role="tablist"`, `role="tab"`, and separate sibling close buttons (plus middle-click close) with no nested interactive controls.
+- `MobileDrawer` and the profile photo lightbox declare `role="dialog"` / `aria-modal="true"` and close on `Escape`.
+- Contact form inputs link `<label htmlFor>` to matching `id`s and include a one-click email copy button.
+- Terminal accepts keyboard input (`ArrowUp`/`ArrowDown` history, `Tab` autocomplete, `Ctrl+\`` toggle); Ctrl+Enter submits the contact form.
 
 ### Screen readers
 - Honeypot field has `aria-hidden="true"` and `tabIndex="-1"`.
@@ -109,8 +111,7 @@ rather than inventing new hex values.
 - All images have descriptive `alt` text.
 
 ### Motion
-- Consider adding `prefers-reduced-motion` check for the terminal typing animation
-  and theme transition effects. (Suggested, not yet implemented.)
+- `useTypingAnimation.js` and `index.css` respect `prefers-reduced-motion: reduce`.
 
 ---
 
