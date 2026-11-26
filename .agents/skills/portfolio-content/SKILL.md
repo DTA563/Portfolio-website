@@ -9,8 +9,10 @@ This skill is the **canonical reference** for all factual content displayed on
 davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 **MUST** verify against this document.
 
-> **Rule:** Never fabricate statistics, user counts, or technical claims that cannot
-> be verified from the project's actual codebase or the owner's confirmed experience.
+> **Rule:** Never fabricate statistics, performance figures, user counts, or
+> claims like "production-grade", "scalable", or "robust". Private work (Vero,
+> Abode, Meridian) must stay private: no repo links, no live links, no real-data
+> screenshots, and no mention of pay or equity.
 
 ---
 
@@ -22,63 +24,91 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 | Title | Full-Stack Engineer · Backend-Focused |
 | Location | FCT Abuja, Nigeria |
 | University | Babcock University, B.Sc Computer Science |
-| Graduation | July 2026 |
+| Graduation | Graduated July 2026 · Second Class Honours (Upper Division) |
 | Email | davidabe600@gmail.com |
 | GitHub | github.com/DTA563 |
 | LinkedIn | linkedin.com/in/abe-david-303175318/ |
-| Specialization | JavaScript / TypeScript, backend architecture, relational database design |
+| Summary | Full-stack developer with a backend focus in JavaScript and TypeScript (Node.js, NestJS, React) on PostgreSQL and MySQL; building NexTech Solutions, co-founding Revertii, and developing apps for Livingstone Insurance Brokers. |
 
 ---
 
-## 2. Projects
+## 2. Active Projects (`/projects`)
 
-### SmartBallot — Online Voting System
+### SmartBallot (`smart-ballot.ts`)
 | Field | Value |
 |---|---|
 | Date | March 2026 |
-| Role | Team Lead |
-| Detailed roles | Team Lead · Backend Lead · Database Architect · Project Manager |
-| Type | Team Project |
+| Role | Team Lead · Backend Lead · Database Architect · Project Manager |
+| Type | Team Project (public repo: `github.com/DTA563/online-voting-system`) |
 | Stack | React.js, TypeScript, Node.js, Express.js, MySQL, Socket.io |
-| Repo | github.com/DTA563/online-voting-system |
-| Summary | Built after three years of frustration with slow/unresponsive school election systems. Shows live turnout in real time via Socket.io. |
-| Key engineering | InnoDB row-level locking for concurrent vote safety, Express transaction logic with rollback on disconnect, Socket.io real-time broadcast, role-based access (voter/candidate/admin), MySQL indexes on (election_id, voter_id) |
+| Key engineering | Anonymized `votes` schema (no `user_id` column), `UNIQUE (user_id, election_id)` + InnoDB transactions, hourly timestamp bucketing, 3-tier RBAC with JWT DB validation, Socket.io live turnout |
 
-### SIWES Portal
+### Vero (`vero-lending.ts`) — Private
 | Field | Value |
 |---|---|
-| Date | June 2025 |
-| Role | Sole Developer |
-| Stack | HTML/CSS, JavaScript, Node.js, MySQL |
-| Repo | github.com/DTA563/SiwesRepo3 |
-| Summary | Moved the manual paper logbook process for Nigeria's 6-month industrial internship online. First solo project from schema design to deployment. |
-| Key engineering | Role-based auth (students/supervisors/coordinators), 3-entity relational schema with FK constraints at DB level, responsive frontend for cross-device submission |
+| Date | Sep 2026 – Present |
+| Role | Sole developer · IT Support at Livingstone Insurance Brokers |
+| Status | `private · in testing` (no public link) |
+| Stack | NestJS, Prisma, PostgreSQL, React 19, Tailwind CSS, Playwright |
+| Key engineering | 15% interest cap + reducing-balance schedules, idempotent weekly penalty job (`(loan, charge date)` unique constraint), dual-sided payment confirmation with admin dispute flagging, append-only trust-score history, loan terms snapshot, password reset / early payoff / CSV export / notifications / clearance certificate, pluggable Paystack/mock lookup, Playwright E2E tests |
 
-### LandScale Backend
+### Abode (`abode-booking.ts`) — Private
 | Field | Value |
 |---|---|
-| Date | Nov 2025 – Jan 2026 |
-| Role | Backend Developer Intern |
-| Type | Agile, production codebase |
-| Stack | Nest.js, TypeScript, PostgreSQL, Unit Testing |
-| Note | Codebase is private property of Landscale |
-| Summary | First professional internship. Worked on core Nest.js/PostgreSQL API with strict test-coverage policy (no PR merged without unit tests). Wrote 15+ unit tests. |
-| Key engineering | Nest.js dependency injection, PostgreSQL data layer operations, test-first sprint delivery with zero-regression deployments |
+| Date | Sep – Oct 2026 |
+| Role | Sole developer · IT Support at Livingstone Insurance Brokers |
+| Status | `private · in testing` (no public link) |
+| Stack | NestJS, Prisma, PostgreSQL, React 19, Playwright |
+| Key engineering | Three roles (agent, client, admin), admin property verification, transactional overlap checks (do NOT claim concurrency-safe or double-booking-proof), uploaded payment confirmation reviewed by admins, multi-step search fallback, cancellations/disputes/reviews, Playwright E2E tests |
+
+### Revertii (`revertii.ts`) — Live
+| Field | Value |
+|---|---|
+| Date | 2026 – Present |
+| Role | Co-founder · Full-Stack Developer (built with co-founder) |
+| Status | `live` (`https://revertii.app`) |
+| Stack | Next.js, React 19, TypeScript, Supabase, Resend, Playwright |
+| David's part | Scheduled renewal reminder & monthly digest emails, browser push notifications, free-trial tracking & renewal calendar, CSV import wizard & duplicate subscription, PWA install flow (iOS/Android), Playwright E2E tests |
+
+### NexTech Solutions (`nextech-portal.ts`) — Live
+| Field | Value |
+|---|---|
+| Date | Oct 2026 – Present |
+| Role | Full-Stack Developer (backend and admin portal) |
+| Status | `live` (`https://nextech.net.ng`) |
+| Stack | Node.js, Express 5, MongoDB, React 19, Sanity CMS, Vitest |
+| Key engineering | Express 5 + MongoDB backend (lead capture, admin 2FA, RBAC, audit logs + retention job, email retries), honeypot + Cloudflare Turnstile + rate limiting, React `/portal` admin UI, Sanity CMS integration for published articles/case studies/products, Vitest + Supertest API tests |
+
+### Meridian (`meridian-engine.ts`) — Private
+| Field | Value |
+|---|---|
+| Date | 2026 |
+| Role | Co-builder (with Revertii co-founder) |
+| Status | `private · in development` (no public link) |
+| Stack | Python, MetaTrader 5 |
+| Key engineering | Rule-based strategies (multi-timeframe trend following, cointegrated pairs with Kalman-filter hedge ratio, breakouts, carry), one-change ablation backtests, in-sample/out-of-sample 3-fold splits + bootstrap CIs, plain verdicts (mostly inconclusive so far), logged deviations from research plan, cached features (~90 variants), UTC broker-time fix. **Never** publish profit, win-rate, return figures, thresholds, or entry/exit rules. |
 
 ---
 
-## 3. Technical Skills
+## 3. Archived Projects (`/archive`)
+
+- **SIWES Portal (`siwes-portal.ts`):** June 2025 · Sole Developer (`github.com/DTA563/SiwesRepo3`) — HTML/CSS, JavaScript, Node.js, MySQL.
+- **LandScale Backend (`landscale-api.ts`):** Nov 2025 – Jan 2026 · Backend Developer Intern (private codebase) — NestJS, TypeScript, PostgreSQL, 15+ unit tests.
+
+---
+
+## 4. Technical Skills
 
 | Category | Skills |
 |---|---|
-| Backend & Infrastructure | Node.js / Express.js, Nest.js (DI, Modules, Guards), RESTful API Architecture |
-| Databases | PostgreSQL (production), MySQL / InnoDB (ACID), Schema Design & Optimization |
-| Languages & Frontend | TypeScript / JavaScript (Core), React.js / Tailwind CSS, Python · Java · SQL |
-| Tools & Deployment | Git / GitHub, Vercel / Render, Agile / Sprint Workflows |
+| Backend & Infrastructure | Node.js / Express, NestJS (modules, guards, DI), REST APIs, JWT and role-based access |
+| Databases | PostgreSQL / Prisma, MySQL (InnoDB) / MongoDB, Schema design |
+| Languages & Frontend | TypeScript / JavaScript, React / Next.js / Tailwind CSS, Python · Java · SQL |
+| Tools & Deployment | Git / GitHub, Playwright / Vitest, Supabase · Sanity CMS · Vercel · Render |
 
 ---
 
-## 4. Certifications (ordered as displayed)
+## 5. Certifications (ordered as displayed)
 
 | Name | Platform | Status |
 |---|---|---|
@@ -91,20 +121,20 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 
 ---
 
-## 5. Education
+## 6. Education
 
 | Field | Value |
 |---|---|
-| Institution | Babcock University |
+| Institution | Babcock University · Ogun, Nigeria |
 | Degree | B.Sc Computer Science |
-| Expected | July 2026 |
-| Key coursework | Database Management Systems, Software Engineering, Data Structures & Algorithms |
+| Graduated | July 2026 · Second Class Honours (Upper Division) |
+| Key coursework | Database Management Systems, Principles of Software Engineering, Web Design & Development |
 
 ---
 
-## 6. Terminal Commands & Easter Eggs
+## 7. Terminal Commands & Easter Eggs
 
-The terminal supports these commands:
+Supported commands:
 `help`, `about`, `projects`, `skills`, `experience`, `education`, `contact`,
 `settings`, `email`, `open <file>`, `ls`, `whoami`, `theme <name>`, `clear`
 
@@ -112,14 +142,3 @@ Easter eggs:
 - `sudo rm -rf /` → fake system crash + restore animation
 - `matrix` → Matrix-style binary output
 - `theme <name>` → live theme switching via CLI
-
----
-
-## 7. Pending / Unresolved Items
-
-These items were discussed but not finalized:
-
-- **"In Progress" certifications:** SQL Course 2026 (Udemy), Google AI (Coursera),
-  Machine Learning (Coursera) — owner has not confirmed whether to add or drop these.
-- **`prefers-reduced-motion`:** Suggested for terminal typing animation.
-  Not yet implemented.

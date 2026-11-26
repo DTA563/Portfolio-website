@@ -50,14 +50,13 @@ rather than inventing new hex values.
 | `accent-red` | `#ff7b72` | Errors, destructive actions |
 
 ### Chip Variants (defined in `Chip.jsx`)
-| Variant | Border | Text | Dot |
+| Variant | Background | Border | Text |
 |---|---|---|---|
-| `default` | `#30363d` | `#8b949e` | `#8b949e` |
-| `blue` | `#1f6feb/40` | `#58a6ff` | `#58a6ff` |
-| `green` | `#2ea043/40` | `#3fb950` | `#3fb950` |
-| `orange` | `#d29922/40` | `#ffa657` | `#ffa657` |
-| `purple` | `#8b5cf6/40` | `#bc8cff` | `#bc8cff` |
-| `red` | `#f85149/40` | `#ff7b72` | `#ff7b72` |
+| `default` | `#21262d` | `#30363d` | `#8b949e` |
+| `blue` | `#1f3a5f` | `#1f6feb` | `#58a6ff` |
+| `green` | `#1b3a2d` | `#2ea043` | `#3fb950` |
+| `purple` | `#2d1f5e` | `#8b5cf6` | `#bc8cff` |
+| `orange` | `#3d2712` | `#d29922` | `#ffa657` |
 
 ---
 
@@ -100,6 +99,7 @@ rather than inventing new hex values.
 
 ### Focus & keyboard
 - All inputs have visible `focus:border-[#1f6feb] focus:ring-1` states.
+- Sidebar, mobile drawer, and action buttons have visible `focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]` states, and collapsible folders declare `aria-expanded`.
 - Terminal accepts keyboard input; Ctrl+Enter submits the contact form.
 - Lightbox photo has a close button and click-outside-to-dismiss.
 

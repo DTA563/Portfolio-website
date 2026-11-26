@@ -52,16 +52,22 @@ david-portfolio/
 │   ├── hooks/
 │   │   └── useTypingAnimation.js  # Boot sequence typing effect
 │   ├── ui/                 # Reusable UI primitives
-│   │   ├── Chip.jsx             # Tech stack tag (6 color variants)
+│   │   ├── Chip.jsx             # Tech stack tag (5 color variants)
 │   │   ├── Point.jsx            # Bullet point with green chevron
+│   │   ├── ProjectView.jsx      # Shared project detail page shell
 │   │   ├── SettingsIcon.jsx     # Shared settings gear SVG
 │   │   ├── SidebarBtn.jsx       # Navigation button
 │   │   └── VoteDiagram.jsx      # SmartBallot transaction flow SVG
 │   ├── views/              # Tab content (one per "file" in the IDE)
 │   │   ├── ReadmeView.jsx       # README.md — bio, skills grid, GitHub
 │   │   ├── SmartBallotView.jsx  # smart-ballot.ts — team voting project
-│   │   ├── SiwesView.jsx        # siwes-portal.ts — solo internship project
-│   │   ├── LandscaleView.jsx    # landscale-api.ts — production internship
+│   │   ├── VeroView.jsx         # vero-lending.ts — private lending app
+│   │   ├── AbodeView.jsx        # abode-booking.ts — private short-let app
+│   │   ├── RevertiiView.jsx     # revertii.ts — live subscription PWA
+│   │   ├── NextechView.jsx      # nextech-portal.ts — live CMS + portal
+│   │   ├── MeridianView.jsx     # meridian-engine.ts — private FX research
+│   │   ├── SiwesView.jsx        # siwes-portal.ts (archive)
+│   │   ├── LandscaleView.jsx    # landscale-api.ts (archive)
 │   │   ├── ExperienceView.jsx   # experience.json — work history + certs
 │   │   ├── ContactView.jsx      # contact.json — email form
 │   │   └── SettingsView.jsx     # settings.json — theme/font/wrap
@@ -78,10 +84,14 @@ david-portfolio/
 
 ---
 
-## 3. Layout & Responsive Breakpoints
+## 3. Navigation & Responsive Breakpoints
 
 The UI mimics a VS Code IDE. The layout uses `h-[100dvh]` and `overflow-hidden`
 on the root container. Internal scrolling is handled per-component.
+
+- **Explorer folders (`Sidebar.jsx` & `MobileDrawer.jsx`):**
+  - `projects` (open by default): `smartballot`, `vero`, `abode`, `revertii`, `nextech`, `meridian`
+  - `archive` (closed by default): `siwes`, `landscale`
 
 | Breakpoint | Layout |
 |---|---|
@@ -106,7 +116,7 @@ Themes are applied by adding a class to the root element (e.g. `.theme-dracula`)
 The status bar `theme-color` meta tag is `#0d1117`.
 
 Settings also control:
-- **Font size:** 12px / 14px / 16px (via `--font-scale` CSS variable)
+- **Font size:** 12px / 14px / 16px (via `.font-size-small` / `.font-size-medium` / `.font-size-large`)
 - **Word wrap:** toggle `.word-wrap-enabled` class
 
 ---
@@ -114,18 +124,19 @@ Settings also control:
 ## 5. Component Conventions
 
 ### Shared UI Components
-- **`Chip`** — Used for tech stack tags. 6 variants: `default`, `blue`, `green`, `orange`, `purple`, `red`.
+- **`Chip`** — Used for tech stack tags. 5 variants: `default`, `blue`, `green`, `orange`, `purple`.
 - **`Point`** — Bullet point with green `ChevronRight` icon. Used in all engineering work sections.
+- **`ProjectView`** — Shared view shell for project pages (`VeroView`, `AbodeView`, `RevertiiView`, `NextechView`, `MeridianView`).
 - **`SettingsIcon`** — Shared SVG, imported from `src/ui/SettingsIcon.jsx` (not duplicated).
 - **`SidebarBtn`** — Navigation items in sidebar and mobile drawer.
 
 ### View Pattern
-Each view is a self-contained component rendering content for one "tab".
+Each view renders content for one "tab".
 All views use `space-y-7` or `space-y-8` for vertical rhythm. Common structure:
-1. Header (icon + title + chip)
+1. Header (icon + title + badge chip + optional `View Site` / `View Repo` link)
 2. Summary card (`bg-[#161b22]` with accent border)
-3. Engineering points / contributions
-4. Stack chips footer
+3. Engineering points / contributions (`## Key Engineering Work`)
+4. Stack chips footer (`## Stack`)
 
 ---
 
