@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Mail, Send, CheckCircle, AlertCircle, Loader } from 'lucide-react';
+import { Mail, Send, CheckCircle, AlertCircle, Loader, Copy, Check } from 'lucide-react';
 import ViewBreadcrumb from '../ui/ViewBreadcrumb.jsx';
 
 const STATUS = { IDLE: 'idle', SENDING: 'sending', SUCCESS: 'success', ERROR: 'error' };
+const OWNER_EMAIL = 'davidabe600@gmail.com';
 
 const FIELDS = [
   { key: 'name',    label: 'name',    type: 'text',  placeholder: 'e.g. Sarah from Acme Corp' },
@@ -13,8 +14,25 @@ export default function ContactView({ openTab }) {
   const [form,   setForm]   = useState({ name: '', email: '', message: '', company: '' });
   const [status, setStatus] = useState(STATUS.IDLE);
   const [errMsg, setErrMsg] = useState('');
+  const [copied, setCopied] = useState(false);
 
-  const handleChange = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
+  const handleChange = (key, value) => {
+    setForm(prev => ({ ...prev, [key]: value }));
+    if (status === STATUS.ERROR) {
+      setStatus(STATUS.IDLE);
+      setErrMsg('');
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(OWNER_EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable; mailto link remains directly clickable
+    }
+  };
 
   const handleSubmit = async () => {
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
@@ -72,7 +90,14 @@ export default function ContactView({ openTab }) {
       </div>
 
       {/* Form */}
-      <div className="space-y-4">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit();
+        }}
+        noValidate
+        className="space-y-4"
+      >
 
         {/* Honeypot field (hidden from humans, visible to bots) */}
         <div style={{ display: 'none' }} aria-hidden="true">
@@ -92,6 +117,7 @@ export default function ContactView({ openTab }) {
         {FIELDS.map(({ key, label, type, placeholder }) => (
           <div key={key}>
             <label
+              htmlFor={`contact-${key}`}
               className="block font-mono text-[#6e7681] mb-1.5"
               style={{ fontSize: '11px' }}
             >
@@ -100,7 +126,10 @@ export default function ContactView({ openTab }) {
               <span className="text-[#6e7681]">=</span>
             </label>
             <input
+              id={`contact-${key}`}
               type={type}
+              required
+              aria-invalid={status === STATUS.ERROR && !form[key].trim()}
               value={form[key]}
               onChange={e => handleChange(key, e.target.value)}
               onKeyDown={handleKeyDown}
@@ -113,6 +142,7 @@ export default function ContactView({ openTab }) {
         {/* Message */}
         <div>
           <label
+            htmlFor="contact-message"
             className="block font-mono text-[#6e7681] mb-1.5"
             style={{ fontSize: '11px' }}
           >
@@ -121,30 +151,33 @@ export default function ContactView({ openTab }) {
             <span className="text-[#6e7681]">=</span>
           </label>
           <textarea
+            id="contact-message"
             rows={5}
+            required
+            aria-invalid={status === STATUS.ERROR && !form.message.trim()}
             value={form.message}
             onChange={e => handleChange('message', e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Tell me about the role, project, or collaboration..."
             className="w-full bg-[#010409] border border-[#30363d] rounded-md px-4 py-2.5 text-sm font-mono text-[#e6edf3] placeholder-[#484f58] focus:border-[#1f6feb] focus:ring-1 focus:ring-[#1f6feb]/40 transition-colors outline-none resize-none"
           />
-          <p className="font-mono text-[#484f58] mt-1" style={{ fontSize: '10px' }}>
+          <p className="font-mono text-[#6e7681] mt-1" style={{ fontSize: '10px' }}>
             Tip: Ctrl + Enter to send
           </p>
         </div>
 
         {/* Status feedback */}
         {status === STATUS.SUCCESS && (
-          <div className="flex items-center gap-2 bg-[#1b3a2d] border border-[#2ea043] rounded-md px-4 py-3">
+          <div role="status" className="flex items-center gap-2 bg-[#1b3a2d] border border-[#2ea043] rounded-md px-4 py-3">
             <CheckCircle size={14} className="text-[#3fb950] shrink-0" />
             <p className="font-mono text-[#3fb950] text-sm">
-              Message sent! I'll get back to you within 24 hours.
+              Message sent! I&apos;ll get back to you within 24 hours.
             </p>
           </div>
         )}
 
         {status === STATUS.ERROR && (
-          <div className="flex items-center gap-2 bg-[#3d1212] border border-[#ff7b72]/40 rounded-md px-4 py-3">
+          <div role="alert" className="flex items-center gap-2 bg-[#3d1212] border border-[#ff7b72]/40 rounded-md px-4 py-3">
             <AlertCircle size={14} className="text-[#ff7b72] shrink-0" />
             <p className="font-mono text-[#ff7b72] text-sm">{errMsg}</p>
           </div>
@@ -152,9 +185,9 @@ export default function ContactView({ openTab }) {
 
         {/* Submit button */}
         <button
-          onClick={handleSubmit}
+          type="submit"
           disabled={status === STATUS.SENDING}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#1f6feb] hover:bg-[#388bfd] disabled:bg-[#21262d] disabled:text-[#6e7681] text-white rounded-md font-mono text-sm transition-colors"
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#1f6feb] hover:bg-[#388bfd] disabled:bg-[#21262d] disabled:text-[#6e7681] text-white rounded-md font-mono text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#58a6ff]"
         >
           {status === STATUS.SENDING ? (
             <>
@@ -169,17 +202,35 @@ export default function ContactView({ openTab }) {
           )}
         </button>
 
-        {/* Direct email fallback */}
-        <p className="font-mono text-[#484f58]" style={{ fontSize: '10px' }}>
-          Or email directly:{' '}
+        {/* Direct email fallback + Copy */}
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[#6e7681]" style={{ fontSize: '10px' }}>
+          <span>Or email directly:</span>
           <a
-            href="mailto:davidabe600@gmail.com"
-            className="text-[#58a6ff] hover:underline"
+            href={`mailto:${OWNER_EMAIL}`}
+            className="text-[#58a6ff] hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb] rounded"
           >
-            davidabe600@gmail.com
+            {OWNER_EMAIL}
           </a>
-        </p>
-      </div>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            aria-label="Copy email address"
+            className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] rounded text-[#c9d1d9] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+          >
+            {copied ? (
+              <>
+                <Check size={10} className="text-[#3fb950]" />
+                <span className="text-[#3fb950]">Copied!</span>
+              </>
+            ) : (
+              <>
+                <Copy size={10} />
+                <span>Copy</span>
+              </>
+            )}
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

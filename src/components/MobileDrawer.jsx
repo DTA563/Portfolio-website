@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { FileText, FolderGit2, Briefcase, Mail, Linkedin, Github, ChevronRight, X } from 'lucide-react';
 import { PROJECT_ITEMS, ARCHIVE_ITEMS, CONTACT_LINK_ITEMS } from '../constants.js';
 import SidebarBtn from '../ui/SidebarBtn.jsx';
@@ -11,6 +12,15 @@ const CONTACT_ICONS = {
 };
 
 export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setFolderOpen, archiveOpen, setArchiveOpen, openTab }) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   const handleNavClick = (id) => {
     openTab(id);
     onClose();
@@ -24,6 +34,9 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="File explorer"
         className={`w-72 h-full bg-[#161b22] border-r border-[#30363d] flex flex-col shrink-0 transition-transform duration-200 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
@@ -31,12 +44,13 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
       >
         {/* Header */}
         <div className="px-4 py-3 border-b border-[#30363d] flex items-center justify-between shrink-0">
-          <p className="font-mono text-[#4b5563] font-bold uppercase tracking-[0.15em]" style={{ fontSize: '10px' }}>
+          <p className="font-mono text-[#6e7681] font-bold uppercase tracking-[0.15em]" style={{ fontSize: '10px' }}>
             Explorer
           </p>
           <button
+            type="button"
             onClick={onClose}
-            className="text-[#6e7681] hover:text-[#c9d1d9] p-1 rounded hover:bg-[#21262d] transition-colors"
+            className="text-[#6e7681] hover:text-[#c9d1d9] p-1 rounded hover:bg-[#21262d] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
             aria-label="Close navigation menu"
           >
             <X size={16} />
