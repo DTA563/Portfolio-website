@@ -2,18 +2,28 @@ import { useState, useEffect } from 'react';
 
 /**
  * Types an array of messages character-by-character.
+ * Respects prefers-reduced-motion by rendering all lines immediately.
  * @param {Array<{type: string, text: string}>} messages
- * @param {number} charDelay  - ms between each character (default 28)
- * @param {number} lineDelay  - ms pause between lines     (default 120)
- * @param {number} startDelay - ms before typing begins    (default 400)
+ * @param {number} charDelay  - ms between each character (default 18)
+ * @param {number} lineDelay  - ms pause between lines     (default 80)
+ * @param {number} startDelay - ms before typing begins    (default 200)
  */
-export function useTypingAnimation(messages, charDelay = 28, lineDelay = 120, startDelay = 400) {
+export function useTypingAnimation(messages, charDelay = 18, lineDelay = 80, startDelay = 200) {
   const [displayHistory, setDisplayHistory] = useState([]);
   const [isDone, setIsDone]                 = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 
+    if (prefersReduced) {
+      setDisplayHistory(messages);
+      setIsDone(true);
+      return;
+    }
+
+    let cancelled = false;
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
     async function run() {
