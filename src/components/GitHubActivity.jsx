@@ -55,10 +55,22 @@ export default function GitHubActivity() {
       </p>
 
       {loading && (
-        <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-4">
-          <p className="font-mono text-[#6e7681] text-xs animate-pulse">
-            Fetching repos...
-          </p>
+        <div
+          aria-label="Loading repositories"
+          className="bg-[#161b22] border border-[#30363d] rounded-lg divide-y divide-[#30363d]"
+        >
+          {[0, 1, 2, 3].map(idx => (
+            <div key={idx} className="flex items-center justify-between px-4 py-3 animate-pulse">
+              <div className="space-y-1.5 flex-1">
+                <div className="h-3 w-36 bg-[#21262d] rounded" />
+                <div className="h-2.5 w-16 bg-[#21262d] rounded ml-5" />
+              </div>
+              <div className="h-2.5 w-10 bg-[#21262d] rounded ml-3" />
+            </div>
+          ))}
+          <div className="px-4 py-2 flex justify-center animate-pulse">
+            <div className="h-2.5 w-32 bg-[#21262d] rounded" />
+          </div>
         </div>
       )}
 

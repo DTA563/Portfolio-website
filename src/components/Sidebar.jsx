@@ -45,7 +45,7 @@ export default function Sidebar({ active, folderOpen, setFolderOpen, archiveOpen
         </button>
 
         {folderOpen && (
-          <div className="ml-3 space-y-0.5">
+          <div className="ml-3 space-y-0.5 animate-folder-open">
             {PROJECT_ITEMS.map(({ id, label }) => (
               <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={openTab} />
             ))}
@@ -71,7 +71,7 @@ export default function Sidebar({ active, folderOpen, setFolderOpen, archiveOpen
         </button>
 
         {archiveOpen && (
-          <div className="ml-3 space-y-0.5">
+          <div className="ml-3 space-y-0.5 animate-folder-open">
             {ARCHIVE_ITEMS.map(({ id, label }) => (
               <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={openTab} />
             ))}

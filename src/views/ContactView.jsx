@@ -168,7 +168,7 @@ export default function ContactView({ openTab }) {
 
         {/* Status feedback */}
         {status === STATUS.SUCCESS && (
-          <div role="status" className="flex items-center gap-2 bg-[#1b3a2d] border border-[#2ea043] rounded-md px-4 py-3">
+          <div role="status" className="flex items-center gap-2 bg-[#1b3a2d] border border-[#2ea043] rounded-md px-4 py-3 animate-view-enter">
             <CheckCircle size={14} className="text-[#3fb950] shrink-0" />
             <p className="font-mono text-[#3fb950] text-sm">
               Message sent! I&apos;ll get back to you within 24 hours.
@@ -177,7 +177,7 @@ export default function ContactView({ openTab }) {
         )}
 
         {status === STATUS.ERROR && (
-          <div role="alert" className="flex items-center gap-2 bg-[#3d1212] border border-[#ff7b72]/40 rounded-md px-4 py-3">
+          <div role="alert" className="flex items-center gap-2 bg-[#3d1212] border border-[#ff7b72]/40 rounded-md px-4 py-3 animate-view-enter">
             <AlertCircle size={14} className="text-[#ff7b72] shrink-0" />
             <p className="font-mono text-[#ff7b72] text-sm">{errMsg}</p>
           </div>
@@ -187,7 +187,7 @@ export default function ContactView({ openTab }) {
         <button
           type="submit"
           disabled={status === STATUS.SENDING}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#1f6feb] hover:bg-[#388bfd] disabled:bg-[#21262d] disabled:text-[#6e7681] text-white rounded-md font-mono text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#58a6ff]"
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#1f6feb] hover:bg-[#388bfd] disabled:bg-[#21262d] disabled:text-[#6e7681] text-white rounded-md font-mono text-sm transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#58a6ff]"
         >
           {status === STATUS.SENDING ? (
             <>
@@ -215,7 +215,7 @@ export default function ContactView({ openTab }) {
             type="button"
             onClick={handleCopyEmail}
             aria-label="Copy email address"
-            className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] rounded text-[#c9d1d9] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+            className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] rounded text-[#c9d1d9] transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
           >
             {copied ? (
               <>

@@ -80,7 +80,7 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
           </button>
 
           {folderOpen && (
-            <div className="ml-3 space-y-1">
+            <div className="ml-3 space-y-1 animate-folder-open">
               {PROJECT_ITEMS.map(({ id, label }) => (
                 <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={handleNavClick} />
               ))}
@@ -106,7 +106,7 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
           </button>
 
           {archiveOpen && (
-            <div className="ml-3 space-y-1">
+            <div className="ml-3 space-y-1 animate-folder-open">
               {ARCHIVE_ITEMS.map(({ id, label }) => (
                 <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={handleNavClick} />
               ))}

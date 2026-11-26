@@ -116,6 +116,7 @@ export default function ReadmeView({ openTab }) {
           aria-modal="true"
           aria-label="Profile photo"
           onClick={() => setPhotoExpanded(false)}
+          className="animate-backdrop-fade"
           style={{
             position: 'fixed', inset: 0, zIndex: 50,
             background: 'rgba(1, 4, 9, 0.88)',
@@ -128,7 +129,7 @@ export default function ReadmeView({ openTab }) {
             type="button"
             aria-label="Close enlarged photo"
             onClick={() => setPhotoExpanded(false)}
-            className="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+            className="transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
             style={{
               position: 'absolute', top: '20px', right: '20px',
               background: '#21262d', border: '1px solid #30363d',
@@ -143,6 +144,7 @@ export default function ReadmeView({ openTab }) {
             src={davidPhoto}
             alt="David Abe"
             onClick={e => e.stopPropagation()}
+            className="animate-modal-zoom"
             style={{
               width: '300px', height: '300px',
               borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top',
@@ -166,24 +168,17 @@ export default function ReadmeView({ openTab }) {
               onClick={() => setPhotoExpanded(true)}
               aria-label="Expand profile photo"
               title="Click to expand"
-              className="rounded-full shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3fb950]"
+              className="rounded-full shrink-0 transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3fb950]"
             >
               <img
                 src={davidPhoto}
                 alt="David Abe"
+                className="hover-avatar transition-[box-shadow,transform] duration-200"
                 style={{
                   width: 'clamp(56px, 12vw, 80px)', height: 'clamp(56px, 12vw, 80px)',
                   borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top',
                   boxShadow: '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.55)',
-                  cursor: 'zoom-in', transition: 'box-shadow 0.2s, transform 0.2s',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.boxShadow = '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.9)';
-                  e.currentTarget.style.transform = 'scale(1.05)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.boxShadow = '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.55)';
-                  e.currentTarget.style.transform = 'scale(1)';
+                  cursor: 'zoom-in',
                 }}
               />
             </button>
@@ -216,14 +211,14 @@ export default function ReadmeView({ openTab }) {
               <button
                 type="button"
                 onClick={() => openTab('experience')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
               >
                 <Briefcase size={12} className="text-[#ffa657]" /> View Experience
               </button>
               <button
                 type="button"
                 onClick={() => openTab('contact')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1f6feb] hover:bg-[#388bfd] text-white text-xs rounded font-mono transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#58a6ff]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1f6feb] hover:bg-[#388bfd] text-white text-xs rounded font-mono transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#58a6ff]"
               >
                 <Mail size={12} /> Get In Touch
               </button>
@@ -262,7 +257,7 @@ export default function ReadmeView({ openTab }) {
                   key={id}
                   type="button"
                   onClick={() => openTab(id)}
-                  className="text-left bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/60 rounded-lg p-4 transition-colors group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+                  className="text-left bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/60 rounded-lg p-4 transition-all duration-150 hover-lift active:scale-[0.98] group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
                 >
                   <div className="space-y-2 w-full">
                     <div className="flex items-start justify-between gap-2">
@@ -283,7 +278,7 @@ export default function ReadmeView({ openTab }) {
                       {stack.join(' · ')}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[#58a6ff] shrink-0" style={{ fontSize: '10px' }}>
-                      {file} <ArrowRight size={10} />
+                      {file} <ArrowRight size={10} className="md:group-hover:translate-x-0.5 transition-transform duration-150" />
                     </span>
                   </div>
                 </button>
