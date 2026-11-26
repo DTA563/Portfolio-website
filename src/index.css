@@ -29,11 +29,6 @@ body,
   background: #484f58;
 }
 
-/* Remove default input outline — we handle focus styling ourselves */
-input:focus {
-  outline: none;
-}
-
 /* Hide scrollbar on mobile nav strip while keeping it scrollable */
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
@@ -154,6 +149,7 @@ input:focus {
 /* Dynamic Font Sizing classes */
 .editor-content-container {
   --font-scale: 1.0;
+  font-size: calc(1rem * var(--font-scale));
 }
 .font-size-small {
   --font-scale: 0.88;
@@ -174,14 +170,16 @@ input:focus {
 .editor-content-container .text-2xl { font-size: calc(1.5rem * var(--font-scale)) !important; }
 .editor-content-container .text-3xl { font-size: calc(1.875rem * var(--font-scale)) !important; }
 
-/* Scale raw elements that don't have explicit Tailwind font-size classes */
-.editor-content-container p:not([class*="text-"]),
-.editor-content-container span:not([class*="text-"]),
-.editor-content-container li:not([class*="text-"]),
-.editor-content-container pre:not([class*="text-"]),
-.editor-content-container code:not([class*="text-"]),
-.editor-content-container div:not([class*="text-"]) {
-  font-size: calc(1em * var(--font-scale)) !important;
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 

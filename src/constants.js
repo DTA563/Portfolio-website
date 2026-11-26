@@ -31,6 +31,30 @@ export const TABS = {
 };
 
 /* ─────────────────────────────────────────────────────────
+   EXPLORER NAVIGATION DATA (shared by Sidebar & MobileDrawer)
+   ─────────────────────────────────────────────────────── */
+export const PROJECT_ITEMS = [
+  { id: 'smartballot', label: TABS.smartballot.label },
+  { id: 'vero',        label: TABS.vero.label },
+  { id: 'abode',       label: TABS.abode.label },
+  { id: 'revertii',    label: TABS.revertii.label },
+  { id: 'nextech',     label: TABS.nextech.label },
+  { id: 'meridian',    label: TABS.meridian.label },
+];
+
+export const ARCHIVE_ITEMS = [
+  { id: 'siwes',     label: TABS.siwes.label },
+  { id: 'landscale', label: TABS.landscale.label },
+];
+
+export const CONTACT_LINK_ITEMS = [
+  { iconKey: 'email',    href: LINKS.email,    label: 'davidabe600@gmail.com', download: null               },
+  { iconKey: 'linkedin', href: LINKS.linkedin, label: 'LinkedIn',              download: null               },
+  { iconKey: 'github',   href: LINKS.github,   label: 'github.com/DTA563',     download: null               },
+  { iconKey: 'cv',       href: LINKS.cv,       label: 'Download CV',           download: 'David-Abe-CV.pdf' },
+];
+
+/* ─────────────────────────────────────────────────────────
    TERMINAL — initial boot messages (typed character by character)
    ─────────────────────────────────────────────────────── */
 export const INITIAL_HISTORY = [

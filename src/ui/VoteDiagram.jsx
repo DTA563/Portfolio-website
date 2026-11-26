@@ -11,7 +11,7 @@ export default function VoteDiagram() {
       <div className="bg-[#161b22] px-4 py-2 border-b border-[#30363d]">
         <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
           <span style={{ color: '#bc8cff' }}>// </span>
-          Vote submission lifecycle — designed for Babcock's ~17,000-student scale
+          Vote submission lifecycle — transactional write integrity
         </p>
       </div>
       <div className="bg-[#010409] p-4 overflow-x-auto">

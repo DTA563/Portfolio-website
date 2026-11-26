@@ -1,30 +1,14 @@
 import { FileText, FolderGit2, Briefcase, Mail, Linkedin, Github, ChevronRight } from 'lucide-react';
-import { LINKS } from '../constants.js';
+import { PROJECT_ITEMS, ARCHIVE_ITEMS, CONTACT_LINK_ITEMS } from '../constants.js';
 import SidebarBtn from '../ui/SidebarBtn.jsx';
-
 import SettingsIcon from '../ui/SettingsIcon.jsx';
 
-
-const CONTACT_LINKS = [
-  { href: LINKS.email,    Icon: Mail,     label: 'davidabe600@gmail.com', download: null               },
-  { href: LINKS.linkedin, Icon: Linkedin, label: 'LinkedIn',              download: null               },
-  { href: LINKS.github,   Icon: Github,   label: 'github.com/DTA563',    download: null               },
-  { href: LINKS.cv,       Icon: FileText, label: 'Download CV',           download: 'David-Abe-CV.pdf' },
-];
-
-const PROJECT_ITEMS = [
-  { id: 'smartballot', label: 'smart-ballot.ts' },
-  { id: 'vero',        label: 'vero-lending.ts' },
-  { id: 'abode',       label: 'abode-booking.ts' },
-  { id: 'revertii',    label: 'revertii.ts' },
-  { id: 'nextech',     label: 'nextech-portal.ts' },
-  { id: 'meridian',    label: 'meridian-engine.ts' },
-];
-
-const ARCHIVE_ITEMS = [
-  { id: 'siwes',     label: 'siwes-portal.ts' },
-  { id: 'landscale', label: 'landscale-api.ts' },
-];
+const CONTACT_ICONS = {
+  email:    Mail,
+  linkedin: Linkedin,
+  github:   Github,
+  cv:       FileText,
+};
 
 export default function Sidebar({ active, folderOpen, setFolderOpen, archiveOpen, setArchiveOpen, openTab }) {
   return (
@@ -101,20 +85,23 @@ export default function Sidebar({ active, folderOpen, setFolderOpen, archiveOpen
 
       {/* Contact links */}
       <div className="p-2 border-t border-[#30363d] space-y-0.5">
-        {CONTACT_LINKS.map(({ href, Icon, label, download }) => (
-          <a
-            key={label}
-            href={href}
-            target={href.startsWith('http') ? '_blank' : undefined}
-            rel="noopener noreferrer"
-            download={download ?? undefined}
-            style={{ fontSize: '11px' }}
-            className="flex items-center gap-2 font-mono text-[#6e7681] hover:text-[#c9d1d9] px-3 py-1.5 rounded hover:bg-[#21262d] transition-colors truncate"
-          >
-            <Icon size={12} className="shrink-0" />
-            {label}
-          </a>
-        ))}
+        {CONTACT_LINK_ITEMS.map(({ iconKey, href, label, download }) => {
+          const Icon = CONTACT_ICONS[iconKey];
+          return (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith('http') ? '_blank' : undefined}
+              rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              download={download ?? undefined}
+              style={{ fontSize: '11px' }}
+              className="flex items-center gap-2 font-mono text-[#6e7681] hover:text-[#c9d1d9] px-3 py-1.5 rounded hover:bg-[#21262d] transition-colors truncate focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+            >
+              <Icon size={12} className="shrink-0" />
+              {label}
+            </a>
+          );
+        })}
       </div>
     </aside>
   );
