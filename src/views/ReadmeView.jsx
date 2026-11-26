@@ -9,25 +9,25 @@ const SKILLS = [
     Icon: Server,
     color: '#58a6ff',
     label: 'Backend & Infrastructure',
-    items: ['Node.js / Express.js', 'Nest.js (DI, Modules, Guards)', 'RESTful API Architecture'],
+    items: ['Node.js / Express', 'NestJS (modules, guards, DI)', 'REST APIs, JWT and role-based access'],
   },
   {
     Icon: Database,
     color: '#ffa657',
     label: 'Databases',
-    items: ['PostgreSQL (production)', 'MySQL / InnoDB (ACID)', 'Schema Design & Optimization'],
+    items: ['PostgreSQL / Prisma', 'MySQL (InnoDB) / MongoDB', 'Schema design'],
   },
   {
     Icon: Code2,
     color: '#bc8cff',
     label: 'Languages & Frontend',
-    items: ['TypeScript / JavaScript (Core)', 'React.js / Tailwind CSS', 'Python · Java · SQL'],
+    items: ['TypeScript / JavaScript', 'React / Next.js / Tailwind CSS', 'Python · Java · SQL'],
   },
   {
     Icon: Zap,
     color: '#3fb950',
     label: 'Tools & Deployment',
-    items: ['Git / GitHub', 'Vercel / Render', 'Agile / Sprint Workflows'],
+    items: ['Git / GitHub', 'Playwright / Vitest', 'Supabase · Sanity CMS · Vercel · Render'],
   },
 ];
 
@@ -118,9 +118,11 @@ export default function ReadmeView() {
         {/* Bio */}
         <div className="border-l-2 border-[#3fb950] pl-4 space-y-1.5">
           <p className="text-[#c9d1d9] leading-relaxed">
-            Specializing in{' '}
-            <span className="text-[#58a6ff] font-mono">JavaScript / TypeScript</span> across the full
-            stack, with a strong bias toward backend architecture and relational database design.
+            Full-stack developer with a backend focus. I work mainly in{' '}
+            <span className="text-[#58a6ff] font-mono">JavaScript and TypeScript</span> (Node.js,
+            NestJS, React) on PostgreSQL and MySQL. Right now I&apos;m building the NexTech
+            Solutions website and admin portal, co-founding Revertii, and developing lending and
+            booking apps for Livingstone Insurance Brokers.
           </p>
           <p className="font-mono text-[#8b949e]" style={{ fontSize: '11px' }}>
             📍 FCT Abuja, Nigeria &nbsp;·&nbsp; Babcock University, B.Sc CS &nbsp;·&nbsp; July 2026

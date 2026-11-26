@@ -4,15 +4,48 @@ import Point from '../ui/Point.jsx';
 
 const JOBS = [
   {
+    role:    'Full-Stack Developer',
+    company: 'NexTech Solutions',
+    loc:     'Remote',
+    period:  'Oct 2026 – Present',
+    stack:   [['Node.js','green'], ['Express','green'], ['MongoDB','orange'], ['React','blue'], ['Sanity CMS','purple']],
+    points: [
+      "Built the website's backend: lead capture, admin login with 2FA, user roles, audit logs and bot protection.",
+      'Built the React admin portal where staff manage leads, users and content. It connects to a Sanity CMS, so new articles and case studies go live without a deploy.',
+    ],
+  },
+  {
+    role:    'Co-Founder & Full-Stack Developer',
+    company: 'Revertii',
+    loc:     'revertii.app',
+    period:  '2026 – Present',
+    stack:   [['Next.js','blue'], ['TypeScript','blue'], ['Supabase','green'], ['Playwright','purple']],
+    points: [
+      'Built a subscription-tracking web app (PWA) with my co-founder.',
+      'My part: renewal reminder emails, push notifications, CSV import and the end-to-end tests.',
+    ],
+  },
+  {
+    role:    'IT Support (previously Personal Assistant to the MD)',
+    company: 'Livingstone Insurance Brokers',
+    loc:     'Abuja, Nigeria',
+    period:  'May 2026 – Present',
+    stack:   [['NestJS','green'], ['Prisma','blue'], ['PostgreSQL','blue'], ['React','blue']],
+    points: [
+      'Started as personal assistant to the MD, then moved into IT support.',
+      'Built two private apps for the company, both in testing: Vero (peer-to-peer lending) and Abode (short-let booking).',
+    ],
+  },
+  {
     role:    'Backend Developer Intern',
     company: 'Landscale',
     loc:     'Lagos, Nigeria',
     period:  'Nov 2025 – Jan 2026',
-    stack:   [['Nest.js','green'], ['TypeScript','blue'], ['PostgreSQL','blue']],
+    stack:   [['NestJS','green'], ['TypeScript','blue'], ['PostgreSQL','blue']],
     points: [
-      'Executed weekly Agile sprint tasks to build and deploy new Nest.js features for the Landscale production platform.',
-      'Wrote 15+ isolated unit tests — one per feature before peer review.',
-      'Managed PostgreSQL database operations and independently resolved technical tasks under senior mentorship.',
+      'Built NestJS and PostgreSQL features in weekly Agile sprints.',
+      'Wrote 15+ unit tests for auth, API validation and data checks before every peer review.',
+      'Owned user management and onboarding, from the database to the API.',
     ],
   },
   {
@@ -22,9 +55,9 @@ const JOBS = [
     period:  'Jan – Jun 2025',
     stack:   [['JavaScript','blue'], ['Node.js','green'], ['MySQL','orange'], ['HTML / CSS','default']],
     points: [
-      'Built full-stack JavaScript and SQL applications during onboarding.',
-      'Built full-stack sandbox applications spanning frontend interface design and backend database management.',
-      'Foundation that directly enabled leading SmartBallot development and the solo SIWES portal build.',
+      'Spent the early part of the internship building small full-stack apps in JavaScript, Node.js and SQL.',
+      'Built an institutional management portal as my capstone: student records, admin workflows and supervisor placement.',
+      'This work led directly to SmartBallot and the SIWES portal.',
     ],
   },
 ];
@@ -81,6 +114,7 @@ export default function ExperienceView() {
         ))}
       </div>
 
+      {/* TODO: add NYSC (Ministry of Defence, Abuja, 2026–2027) once David is accepted */}
       {/* Education */}
       <div>
         <p
