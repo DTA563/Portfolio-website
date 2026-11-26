@@ -1,5 +1,6 @@
 import { FolderGit2, ChevronRight } from 'lucide-react';
 import Chip from '../ui/Chip.jsx';
+import ViewBreadcrumb from '../ui/ViewBreadcrumb.jsx';
 
 const STACK = [
   ['Nest.js',      'green'],
@@ -26,12 +27,13 @@ const CONTRIBUTIONS = [
   },
 ];
 
-export default function LandscaleView() {
+export default function LandscaleView({ openTab }) {
   return (
     <div className="space-y-7">
 
       {/* Header */}
       <div>
+        <ViewBreadcrumb file="landscale-api.ts" onBack={openTab ? () => openTab('readme') : undefined} />
         <div className="flex items-center gap-2.5 mb-1">
           <FolderGit2 size={20} className="text-[#3fb950]" />
           <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">LandScale Backend</h1>

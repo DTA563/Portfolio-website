@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail, Send, CheckCircle, AlertCircle, Loader } from 'lucide-react';
+import ViewBreadcrumb from '../ui/ViewBreadcrumb.jsx';
 
 const STATUS = { IDLE: 'idle', SENDING: 'sending', SUCCESS: 'success', ERROR: 'error' };
 
@@ -8,7 +9,7 @@ const FIELDS = [
   { key: 'email',   label: 'email',   type: 'email', placeholder: 'your@email.com'             },
 ];
 
-export default function ContactView() {
+export default function ContactView({ openTab }) {
   const [form,   setForm]   = useState({ name: '', email: '', message: '', company: '' });
   const [status, setStatus] = useState(STATUS.IDLE);
   const [errMsg, setErrMsg] = useState('');
@@ -51,9 +52,7 @@ export default function ContactView() {
 
       {/* Header */}
       <div>
-        <p className="font-mono text-[#6e7681] mb-2" style={{ fontSize: '11px' }}>
-          ~/portfolio / contact.json
-        </p>
+        <ViewBreadcrumb file="contact.json" onBack={openTab ? () => openTab('readme') : undefined} />
         <h1 className="text-2xl font-bold text-[#e6edf3] flex items-center gap-2">
           <Mail size={20} className="text-[#58a6ff]" />
           Get In Touch

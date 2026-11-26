@@ -17,9 +17,11 @@ const POINTS = [
   'Wrote end-to-end tests with Playwright.',
 ];
 
-export default function AbodeView() {
+export default function AbodeView({ openTab }) {
   return (
     <ProjectView
+      file="abode-booking.ts"
+      openTab={openTab}
       title="Abode"
       meta="Sep – Oct 2026 · Built solo · Livingstone Insurance Brokers"
       badge="private · in testing"

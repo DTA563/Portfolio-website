@@ -15,9 +15,11 @@ const POINTS = [
   'Fixed a time-zone problem by converting broker time to UTC.',
 ];
 
-export default function MeridianView() {
+export default function MeridianView({ openTab }) {
   return (
     <ProjectView
+      file="meridian-engine.ts"
+      openTab={openTab}
       title="Meridian"
       meta="2026 · In development · With my Revertii co-founder"
       badge="private · in development"

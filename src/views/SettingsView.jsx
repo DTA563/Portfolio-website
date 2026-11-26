@@ -1,3 +1,5 @@
+import ViewBreadcrumb from '../ui/ViewBreadcrumb.jsx';
+
 function SettingsIcon({ size = 20, className = '' }) {
   return (
     <svg
@@ -44,14 +46,12 @@ const THEMES = [
   { id: 'one-dark',    label: 'One Dark',              class: 'theme-one-dark' },
 ];
 
-export default function SettingsView({ theme, setTheme, fontSize, setFontSize, wordWrap, setWordWrap }) {
+export default function SettingsView({ theme, setTheme, fontSize, setFontSize, wordWrap, setWordWrap, openTab }) {
   return (
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <p className="font-mono text-[#6e7681] mb-2" style={{ fontSize: '11px' }}>
-          ~/portfolio / settings.json
-        </p>
+        <ViewBreadcrumb file="settings.json" onBack={openTab ? () => openTab('readme') : undefined} />
         <h1 className="text-2xl font-bold text-[#e6edf3] flex items-center gap-2">
           <SettingsIcon size={20} className="text-[#ffa657]" />
           Editor Settings

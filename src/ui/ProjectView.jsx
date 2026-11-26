@@ -1,12 +1,15 @@
 import { FolderGit2, ExternalLink } from 'lucide-react';
 import Chip from './Chip.jsx';
 import Point from './Point.jsx';
+import ViewBreadcrumb from './ViewBreadcrumb.jsx';
 
 /**
  * Shared layout shell for project views (Vero, Abode, Revertii, NexTech, Meridian).
  * Matches SmartBallotView's structure without VoteDiagram or View Repo.
  */
 export default function ProjectView({
+  file,
+  openTab,
   title,
   meta,
   badge,
@@ -25,29 +28,34 @@ export default function ProjectView({
     <div className="space-y-7">
 
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
-            <div className="flex items-center gap-2">
-              <FolderGit2 size={20} className={`${iconColorClass} shrink-0`} />
-              <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">{title}</h1>
-            </div>
-            <Chip label={badge} variant={badgeVariant} />
-          </div>
-          <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
-            {meta}
-          </p>
-        </div>
-        {siteUrl && (
-          <a
-            href={siteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
-          >
-            <ExternalLink size={12} /> View Site
-          </a>
+      <div>
+        {file && (
+          <ViewBreadcrumb file={file} onBack={openTab ? () => openTab('readme') : undefined} />
         )}
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+              <div className="flex items-center gap-2">
+                <FolderGit2 size={20} className={`${iconColorClass} shrink-0`} />
+                <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">{title}</h1>
+              </div>
+              <Chip label={badge} variant={badgeVariant} />
+            </div>
+            <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
+              {meta}
+            </p>
+          </div>
+          {siteUrl && (
+            <a
+              href={siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+            >
+              <ExternalLink size={12} /> View Site
+            </a>
+          )}
+        </div>
       </div>
 
       {/* Summary card */}

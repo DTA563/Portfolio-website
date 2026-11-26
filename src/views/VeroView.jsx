@@ -29,9 +29,11 @@ const POINTS = [
   'Wrote end-to-end tests with Playwright.',
 ];
 
-export default function VeroView() {
+export default function VeroView({ openTab }) {
   return (
     <ProjectView
+      file="vero-lending.ts"
+      openTab={openTab}
       title="Vero"
       meta="Sep 2026 – Present · Built solo · Livingstone Insurance Brokers"
       badge="private · in testing"

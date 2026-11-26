@@ -1,6 +1,7 @@
 import { FolderGit2, Github } from 'lucide-react';
 import Chip from '../ui/Chip.jsx';
 import Point from '../ui/Point.jsx';
+import ViewBreadcrumb from '../ui/ViewBreadcrumb.jsx';
 import { LINKS } from '../constants.js';
 
 const STACK = [
@@ -42,32 +43,35 @@ const SCHEMA_ROWS = [
   },
 ];
 
-export default function SiwesView() {
+export default function SiwesView({ openTab }) {
   return (
     <div className="space-y-7">
 
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
-            <div className="flex items-center gap-2">
-              <FolderGit2 size={20} className="text-[#bc8cff] shrink-0" />
-              <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">SIWES Portal</h1>
+      <div>
+        <ViewBreadcrumb file="siwes-portal.ts" onBack={openTab ? () => openTab('readme') : undefined} />
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+              <div className="flex items-center gap-2">
+                <FolderGit2 size={20} className="text-[#bc8cff] shrink-0" />
+                <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">SIWES Portal</h1>
+              </div>
+              <Chip label="solo · full-lifecycle" variant="purple" />
             </div>
-            <Chip label="solo · full-lifecycle" variant="purple" />
+            <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
+              June 2025 · Sole Developer
+            </p>
           </div>
-          <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
-            June 2025 · Sole Developer
-          </p>
+          <a
+            href={LINKS.siwes}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+          >
+            <Github size={12} /> View Repo
+          </a>
         </div>
-        <a
-          href={LINKS.siwes}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-colors"
-        >
-          <Github size={12} /> View Repo
-        </a>
       </div>
 
       <div className="bg-[#161b22] border border-[#8b5cf6]/30 rounded-lg p-5">

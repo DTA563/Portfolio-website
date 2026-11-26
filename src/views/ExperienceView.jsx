@@ -1,6 +1,7 @@
 import { Briefcase, GraduationCap } from 'lucide-react';
 import Chip from '../ui/Chip.jsx';
 import Point from '../ui/Point.jsx';
+import ViewBreadcrumb from '../ui/ViewBreadcrumb.jsx';
 
 const JOBS = [
   {
@@ -71,15 +72,13 @@ const CERTIFICATIONS = [
   { name: 'Responsive Web Design',                    platform: 'freeCodeCamp',  status: 'Completed'   },
 ];
 
-export default function ExperienceView() {
+export default function ExperienceView({ openTab }) {
   return (
     <div className="space-y-8">
 
       {/* Heading */}
       <div>
-        <p className="font-mono text-[#6e7681] mb-2" style={{ fontSize: '11px' }}>
-          ~/portfolio / experience.json
-        </p>
+        <ViewBreadcrumb file="experience.json" onBack={openTab ? () => openTab('readme') : undefined} />
         <h1 className="text-2xl font-bold text-[#e6edf3] flex items-center gap-2">
           <Briefcase size={20} className="text-[#ffa657]" />
           Work Experience

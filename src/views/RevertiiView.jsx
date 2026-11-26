@@ -19,9 +19,11 @@ const POINTS = [
   'The Playwright end-to-end tests.',
 ];
 
-export default function RevertiiView() {
+export default function RevertiiView({ openTab }) {
   return (
     <ProjectView
+      file="revertii.ts"
+      openTab={openTab}
       title="Revertii"
       meta="2026 – Present · Co-founder · Built with my co-founder"
       badge="live"

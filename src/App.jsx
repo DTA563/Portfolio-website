@@ -24,7 +24,7 @@ import ContactView     from './views/ContactView.jsx';
 import SettingsView    from './views/SettingsView.jsx';
 
 // Shared constants & logic
-import { INITIAL_HISTORY, resolveCommand } from './constants.js';
+import { INITIAL_HISTORY, TABS, resolveCommand } from './constants.js';
 import { useTypingAnimation } from './hooks/useTypingAnimation.js';
 
 const VIEW_MAP = {
@@ -42,33 +42,99 @@ const VIEW_MAP = {
   settings:    SettingsView,
 };
 
+const VALID_THEMES = ['github-dark', 'dracula', 'monokai', 'one-dark'];
+const VALID_SIZES  = ['12px', '14px', '16px'];
+
+function getHashTab() {
+  const hash = window.location.hash.replace(/^#/, '').trim();
+  return VIEW_MAP[hash] ? hash : 'readme';
+}
+
+function readStored(key, fallback, validator) {
+  try {
+    const val = window.localStorage.getItem(key);
+    if (val === null) return fallback;
+    return validator ? (validator(val) ? val : fallback) : val;
+  } catch {
+    return fallback;
+  }
+}
+
 export default function App() {
-  const [active,          setActive]          = useState('readme');
-  const [openTabs,        setOpenTabs]        = useState(['readme']);
+  const [active,          setActive]          = useState(() => getHashTab());
+  const [openTabs,        setOpenTabs]        = useState(() => {
+    const initial = getHashTab();
+    return initial === 'readme' ? ['readme'] : ['readme', initial];
+  });
   const [folderOpen,      setFolderOpen]      = useState(true);
   const [archiveOpen,     setArchiveOpen]     = useState(false);
   const [userHistory,     setUserHistory]     = useState([]);
   const [cmd,             setCmd]             = useState('');
   const [terminalOpen,    setTerminalOpen]    = useState(false);
   const [mobileMenuOpen,  setMobileMenuOpen]  = useState(false);
-  const [theme,           setTheme]           = useState('github-dark');
-  const [fontSize,        setFontSize]        = useState('14px');
-  const [wordWrap,        setWordWrap]        = useState(true);
+  const [theme,           setTheme]           = useState(() => readStored('portfolio:theme', 'github-dark', v => VALID_THEMES.includes(v)));
+  const [fontSize,        setFontSize]        = useState(() => readStored('portfolio:fontSize', '14px', v => VALID_SIZES.includes(v)));
+  const [wordWrap,        setWordWrap]        = useState(() => readStored('portfolio:wordWrap', 'true') !== 'false');
 
   const contentRef = useRef(null);
 
-  // Reset scroll position to top whenever active tab changes
+  // Sync URL hash, document title, and scroll position on tab switch
   useEffect(() => {
     if (contentRef.current) {
       contentRef.current.scrollTop = 0;
     }
+    const targetHash = `#${active}`;
+    if (window.location.hash !== targetHash) {
+      window.history.replaceState(null, '', targetHash);
+    }
+    document.title = active === 'readme'
+      ? 'David Abe — Software Engineer'
+      : `${TABS[active]?.label ?? active} — David Abe`;
   }, [active]);
+
+  // Listen for browser Back/Forward or manual hash edits
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = getHashTab();
+      setActive(next);
+      setOpenTabs(prev => prev.includes(next) ? prev : [...prev, next]);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Persist editor preferences across visits
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('portfolio:theme', theme);
+      window.localStorage.setItem('portfolio:fontSize', fontSize);
+      window.localStorage.setItem('portfolio:wordWrap', String(wordWrap));
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  }, [theme, fontSize, wordWrap]);
+
+  // Global Ctrl+` / Cmd+` shortcut to toggle the terminal
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === '`') {
+        e.preventDefault();
+        setTerminalOpen(prev => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const { displayHistory, isDone: bootDone } = useTypingAnimation(INITIAL_HISTORY);
   const history = [...displayHistory, ...userHistory];
 
   /* ── Tab helpers ─────────────────────────── */
   const openTab = (id) => {
+    const targetHash = `#${id}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
     setActive(id);
     setOpenTabs(prev => prev.includes(id) ? prev : [...prev, id]);
   };
@@ -111,10 +177,10 @@ export default function App() {
 
   const ActiveView = VIEW_MAP[active] ?? VIEW_MAP.readme;
 
-  // Render props conditionally for SettingsView
-  const viewProps = active === 'settings' 
-    ? { theme, setTheme, fontSize, setFontSize, wordWrap, setWordWrap }
-    : {};
+  // Render props conditionally for SettingsView while giving all views openTab
+  const viewProps = active === 'settings'
+    ? { theme, setTheme, fontSize, setFontSize, wordWrap, setWordWrap, openTab }
+    : { openTab };
 
   return (
     /*

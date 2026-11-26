@@ -1,8 +1,72 @@
-import { useState } from 'react';
-import { Terminal, Server, Database, Code2, Zap, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Terminal, Server, Database, Code2, Zap, X, FolderGit2, ArrowRight, Briefcase, Mail } from 'lucide-react';
 import Point from '../ui/Point.jsx';
+import Chip from '../ui/Chip.jsx';
 import GitHubActivity from '../components/GitHubActivity.jsx';
 import davidPhoto from '../assets/david.jpeg';
+
+const FEATURED_PROJECTS = [
+  {
+    id: 'nextech',
+    title: 'NexTech Solutions',
+    file: 'nextech-portal.ts',
+    badge: 'live',
+    badgeVariant: 'green',
+    accent: '#58a6ff',
+    summary: 'Express 5 & MongoDB backend, React admin portal, and Sanity CMS integration.',
+    stack: ['Node.js', 'Express 5', 'MongoDB', 'Sanity CMS'],
+  },
+  {
+    id: 'revertii',
+    title: 'Revertii',
+    file: 'revertii.ts',
+    badge: 'live',
+    badgeVariant: 'green',
+    accent: '#bc8cff',
+    summary: 'Co-founded subscription-tracking PWA with scheduled reminders and push notifications.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Playwright'],
+  },
+  {
+    id: 'vero',
+    title: 'Vero',
+    file: 'vero-lending.ts',
+    badge: 'private · in testing',
+    badgeVariant: 'default',
+    accent: '#3fb950',
+    summary: 'Peer-to-peer lending app with reducing-balance schedules and idempotent penalties.',
+    stack: ['NestJS', 'Prisma', 'PostgreSQL', 'React 19'],
+  },
+  {
+    id: 'abode',
+    title: 'Abode',
+    file: 'abode-booking.ts',
+    badge: 'private · in testing',
+    badgeVariant: 'default',
+    accent: '#ffa657',
+    summary: 'Short-let booking app with admin property verification and tiered search fallback.',
+    stack: ['NestJS', 'Prisma', 'PostgreSQL', 'React 19'],
+  },
+  {
+    id: 'smartballot',
+    title: 'SmartBallot',
+    file: 'smart-ballot.ts',
+    badge: 'flagship',
+    badgeVariant: 'blue',
+    accent: '#58a6ff',
+    summary: 'Online voting system with anonymized ballot schema, InnoDB locks, and Socket.io.',
+    stack: ['React.js', 'TypeScript', 'Express.js', 'MySQL'],
+  },
+  {
+    id: 'meridian',
+    title: 'Meridian',
+    file: 'meridian-engine.ts',
+    badge: 'private · in development',
+    badgeVariant: 'default',
+    accent: '#bc8cff',
+    summary: 'Python forex research engine for MetaTrader 5 with ablation and out-of-sample checks.',
+    stack: ['Python', 'MetaTrader 5'],
+  },
+];
 
 const SKILLS = [
   {
@@ -31,14 +95,26 @@ const SKILLS = [
   },
 ];
 
-export default function ReadmeView() {
+export default function ReadmeView({ openTab }) {
   const [photoExpanded, setPhotoExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!photoExpanded) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setPhotoExpanded(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [photoExpanded]);
 
   return (
     <>
       {/* Lightbox overlay */}
       {photoExpanded && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Profile photo"
           onClick={() => setPhotoExpanded(false)}
           style={{
             position: 'fixed', inset: 0, zIndex: 50,
@@ -49,7 +125,10 @@ export default function ReadmeView() {
           }}
         >
           <button
+            type="button"
+            aria-label="Close enlarged photo"
             onClick={() => setPhotoExpanded(false)}
+            className="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
             style={{
               position: 'absolute', top: '20px', right: '20px',
               background: '#21262d', border: '1px solid #30363d',
@@ -82,27 +161,32 @@ export default function ReadmeView() {
             ~/portfolio / README.md
           </p>
           <div className="flex items-center gap-5">
-            <img
-              src={davidPhoto}
-              alt="David Abe"
+            <button
+              type="button"
               onClick={() => setPhotoExpanded(true)}
+              aria-label="Expand profile photo"
               title="Click to expand"
-              style={{
-                width: 'clamp(56px, 12vw, 80px)', height: 'clamp(56px, 12vw, 80px)',
-                borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top',
-                flexShrink: 0,
-                boxShadow: '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.55)',
-                cursor: 'zoom-in', transition: 'box-shadow 0.2s, transform 0.2s',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.boxShadow = '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.9)';
-                e.currentTarget.style.transform = 'scale(1.05)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.boxShadow = '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.55)';
-                e.currentTarget.style.transform = 'scale(1)';
-              }}
-            />
+              className="rounded-full shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3fb950]"
+            >
+              <img
+                src={davidPhoto}
+                alt="David Abe"
+                style={{
+                  width: 'clamp(56px, 12vw, 80px)', height: 'clamp(56px, 12vw, 80px)',
+                  borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top',
+                  boxShadow: '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.55)',
+                  cursor: 'zoom-in', transition: 'box-shadow 0.2s, transform 0.2s',
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.boxShadow = '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.9)';
+                  e.currentTarget.style.transform = 'scale(1.05)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.boxShadow = '0 0 0 2px #0d1117, 0 0 0 4px rgba(63,185,80,0.55)';
+                  e.currentTarget.style.transform = 'scale(1)';
+                }}
+              />
+            </button>
             <div>
               <h1 className="text-2xl md:text-3xl font-bold text-[#e6edf3] flex items-center gap-2">
                 <Terminal size={22} className="text-[#3fb950]" />
@@ -116,7 +200,7 @@ export default function ReadmeView() {
         </div>
 
         {/* Bio */}
-        <div className="border-l-2 border-[#3fb950] pl-4 space-y-1.5">
+        <div className="border-l-2 border-[#3fb950] pl-4 space-y-2">
           <p className="text-[#c9d1d9] leading-relaxed">
             Full-stack developer with a backend focus. I work mainly in{' '}
             <span className="text-[#58a6ff] font-mono">JavaScript and TypeScript</span> (Node.js,
@@ -127,6 +211,24 @@ export default function ReadmeView() {
           <p className="font-mono text-[#8b949e]" style={{ fontSize: '11px' }}>
             📍 FCT Abuja, Nigeria &nbsp;·&nbsp; Babcock University, B.Sc CS &nbsp;·&nbsp; July 2026
           </p>
+          {openTab && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => openTab('experience')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+              >
+                <Briefcase size={12} className="text-[#ffa657]" /> View Experience
+              </button>
+              <button
+                type="button"
+                onClick={() => openTab('contact')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1f6feb] hover:bg-[#388bfd] text-white text-xs rounded font-mono transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#58a6ff]"
+              >
+                <Mail size={12} /> Get In Touch
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Skills grid */}
@@ -147,6 +249,48 @@ export default function ReadmeView() {
             ))}
           </div>
         </div>
+
+        {/* Featured Projects */}
+        {openTab && (
+          <div>
+            <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-4" style={{ fontSize: '11px' }}>
+              ## Featured Projects
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {FEATURED_PROJECTS.map(({ id, title, file, badge, badgeVariant, accent, summary, stack }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => openTab(id)}
+                  className="text-left bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/60 rounded-lg p-4 transition-colors group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+                >
+                  <div className="space-y-2 w-full">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <FolderGit2 size={14} style={{ color: accent }} className="shrink-0" />
+                        <span className="font-mono text-sm font-semibold text-[#e6edf3] group-hover:text-[#58a6ff] transition-colors truncate">
+                          {title}
+                        </span>
+                      </div>
+                      <Chip label={badge} variant={badgeVariant} />
+                    </div>
+                    <p className="text-[#8b949e] text-xs leading-relaxed">
+                      {summary}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 w-full pt-1 border-t border-[#30363d]/60">
+                    <span className="font-mono text-[#6e7681] truncate" style={{ fontSize: '10px' }}>
+                      {stack.join(' · ')}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[#58a6ff] shrink-0" style={{ fontSize: '10px' }}>
+                      {file} <ArrowRight size={10} />
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* GitHub Activity */}
         <GitHubActivity />

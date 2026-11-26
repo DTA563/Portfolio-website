@@ -19,9 +19,11 @@ const POINTS = [
   'Tested the API with Vitest and Supertest.',
 ];
 
-export default function NextechView() {
+export default function NextechView({ openTab }) {
   return (
     <ProjectView
+      file="nextech-portal.ts"
+      openTab={openTab}
       title="NexTech Solutions"
       meta="Oct 2026 – Present · Remote · Full-Stack Developer"
       badge="live"
