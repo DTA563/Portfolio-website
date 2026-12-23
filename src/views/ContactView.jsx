@@ -44,20 +44,42 @@ export default function ContactView({ openTab }) {
     setStatus(STATUS.SENDING);
     setErrMsg('');
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
       const res = await fetch('/api/contact', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(form),
+        signal:  controller.signal,
       });
-      const data = await res.json();
 
-      if (!res.ok) throw new Error(data.error || 'Unknown error');
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        if (data?.error) throw new Error(data.error);
+        if (res.status === 429) {
+          throw new Error('Too many requests. Please wait a moment or email directly.');
+        }
+        throw new Error('Server error. Please try again or email directly.');
+      }
+
+      if (!data?.ok) {
+        throw new Error('Unexpected response from server. Please try again or email directly.');
+      }
+
       setStatus(STATUS.SUCCESS);
       setForm({ name: '', email: '', message: '', company: '' });
     } catch (err) {
-      setErrMsg(err.message || 'Something went wrong. Please email directly.');
+      if (err.name === 'AbortError') {
+        setErrMsg('Request timed out. Please try again or email directly.');
+      } else {
+        setErrMsg(err.message || 'Something went wrong. Please email directly.');
+      }
       setStatus(STATUS.ERROR);
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
