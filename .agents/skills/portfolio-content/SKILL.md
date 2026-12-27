@@ -43,6 +43,24 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 | Stack | React.js, TypeScript, Node.js, Express.js, MySQL, Socket.io |
 | Key engineering | Anonymized `votes` schema (no `user_id` column), `UNIQUE (user_id, election_id)` + InnoDB transactions, hourly timestamp bucketing, 3-tier RBAC with JWT DB validation, Socket.io live turnout |
 
+### Tidemark (`tidemark.rs`) — Live on Microsoft Store
+| Field | Value |
+|---|---|
+| Date | Dec 2026 |
+| Role | Sole developer · Rust backend, React UI and Store packaging |
+| Status | `live on Microsoft Store` (`apps.microsoft.com/detail/9plldzl4zlj3`), `open source` (`github.com/DTA563/Tidemark`) |
+| Stack | Rust, Tauri, React 19, TypeScript, SQLite, Playwright |
+| Key engineering | Private commit memory sampler in Rust with Theil–Sen trend detection, tray-only runtime (React window created on open and destroyed on close), noise filtering (foreground work, GC spikes, indexing, sleep/resume), multi-process grouping, quiet-hours/fullscreen pause & snooze, local-only SQLite (1–90 days retention, CSV export, wipe), standard-user execution, screen-reader chart summaries & reduced-motion support, Rust unit / Vitest / Playwright tests, CI & MSIX packaging |
+
+### Ligature (`ligature.rs`) — Live on Microsoft Store
+| Field | Value |
+|---|---|
+| Date | Dec 2026 |
+| Role | Sole developer · Rust input engine, React UI and Store packaging |
+| Status | `live on Microsoft Store` (`apps.microsoft.com/detail/9p03099j79qc`), `open source` (`github.com/DTA563/Ligature`) |
+| Stack | Rust, Tauri, React 19, TypeScript, Windows API, SQLite |
+| Key engineering | Fail-open out-of-process Windows keyboard hook + `SendInput` corrections, RAM-only 32-character buffer (no disk/log persistence, no network activity), auto-pause in password fields/admin windows/terminals/IDEs/password managers/RDP/fullscreen/IMEs, Backspace undo with word learning + `Ctrl+Alt+P` pause, Nigerian English & Pidgin word lists, standard-user execution, privacy audit test & dependency checks, Rust unit/property tests, CI & MSIX packaging |
+
 ### Vero (`vero-lending.ts`) — Private
 | Field | Value |
 |---|---|
@@ -102,8 +120,8 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 | Category | Skills |
 |---|---|
 | Backend & Infrastructure | Node.js / Express, NestJS (modules, guards, DI), REST APIs, JWT and role-based access |
-| Databases | PostgreSQL / Prisma, MySQL (InnoDB) / MongoDB, Schema design |
-| Languages & Frontend | TypeScript / JavaScript, React / Next.js / Tailwind CSS, Python · Java · SQL |
+| Databases | PostgreSQL / Prisma, MySQL (InnoDB) / SQLite / MongoDB, Schema design |
+| Languages & Frontend | TypeScript / JavaScript, React / Next.js / Tailwind CSS, Rust · Python · Java · SQL, Desktop: Tauri / Win32 API / MSIX |
 | Tools & Deployment | Git / GitHub, Playwright / Vitest, Supabase · Sanity CMS · Vercel · Render |
 
 ---
