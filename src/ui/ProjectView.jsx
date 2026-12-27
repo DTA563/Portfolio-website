@@ -1,11 +1,11 @@
-import { FolderGit2, ExternalLink } from 'lucide-react';
+import { FolderGit2, ExternalLink, Github } from 'lucide-react';
 import Chip from './Chip.jsx';
 import Point from './Point.jsx';
 import ViewBreadcrumb from './ViewBreadcrumb.jsx';
 
 /**
- * Shared layout shell for project views (Vero, Abode, Revertii, NexTech, Meridian).
- * Matches SmartBallotView's structure without VoteDiagram or View Repo.
+ * Shared layout shell for project views (Tidemark, Ligature, Vero, Abode, Revertii, NexTech, Meridian).
+ * Matches SmartBallotView's structure without VoteDiagram.
  */
 export default function ProjectView({
   file,
@@ -14,9 +14,13 @@ export default function ProjectView({
   meta,
   badge,
   badgeVariant = 'default',
+  secondaryBadge,
+  secondaryBadgeVariant = 'default',
   iconColorClass,
   summaryBorderClass,
   siteUrl,
+  siteLabel = 'View Site',
+  repoUrl,
   summary,
   role,
   adr,
@@ -40,20 +44,35 @@ export default function ProjectView({
                 <h1 className="text-2xl font-bold text-[#e6edf3] font-mono">{title}</h1>
               </div>
               <Chip label={badge} variant={badgeVariant} />
+              {secondaryBadge && <Chip label={secondaryBadge} variant={secondaryBadgeVariant} />}
             </div>
             <p className="font-mono text-[#6e7681]" style={{ fontSize: '11px' }}>
               {meta}
             </p>
           </div>
-          {siteUrl && (
-            <a
-              href={siteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
-            >
-              <ExternalLink size={12} /> View Site
-            </a>
+          {(siteUrl || repoUrl) && (
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {siteUrl && (
+                <a
+                  href={siteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+                >
+                  <ExternalLink size={12} /> {siteLabel}
+                </a>
+              )}
+              {repoUrl && (
+                <a
+                  href={repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] border border-[#30363d] text-[#c9d1d9] text-xs rounded font-mono transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+                >
+                  <Github size={12} /> View Repo
+                </a>
+              )}
+            </div>
           )}
         </div>
       </div>

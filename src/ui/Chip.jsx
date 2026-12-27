@@ -8,7 +8,7 @@ const STYLES = {
 
 export default function Chip({ label, variant = 'default' }) {
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono border ${STYLES[variant]}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono border whitespace-nowrap shrink-0 ${STYLES[variant]}`}>
       {label}
     </span>
   );

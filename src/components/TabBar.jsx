@@ -6,6 +6,8 @@ import SettingsIcon from '../ui/SettingsIcon.jsx';
 const ICONS = {
   readme:      FileText,
   smartballot: FolderGit2,
+  tidemark:    FolderGit2,
+  ligature:    FolderGit2,
   vero:        FolderGit2,
   abode:       FolderGit2,
   revertii:    FolderGit2,

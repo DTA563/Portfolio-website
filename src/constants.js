@@ -2,14 +2,18 @@
    LINKS
    ─────────────────────────────────────────────────────── */
 export const LINKS = {
-  github:      'https://github.com/DTA563',
-  smartBallot: 'https://github.com/DTA563/online-voting-system',
-  siwes:       'https://github.com/DTA563/SiwesRepo3',
-  revertii:    'https://revertii.app',
-  nextech:     'https://nextech.net.ng',
-  linkedin:    'https://www.linkedin.com/in/abe-david-303175318/',
-  email:       'mailto:davidabe600@gmail.com',
-  cv:          '/david-abe-cv.pdf',
+  github:        'https://github.com/DTA563',
+  smartBallot:   'https://github.com/DTA563/online-voting-system',
+  tidemarkStore: 'https://apps.microsoft.com/detail/9plldzl4zlj3',
+  tidemarkRepo:  'https://github.com/DTA563/Tidemark',
+  ligatureStore: 'https://apps.microsoft.com/detail/9p03099j79qc',
+  ligatureRepo:  'https://github.com/DTA563/Ligature',
+  siwes:         'https://github.com/DTA563/SiwesRepo3',
+  revertii:      'https://revertii.app',
+  nextech:       'https://nextech.net.ng',
+  linkedin:      'https://www.linkedin.com/in/abe-david-303175318/',
+  email:         'mailto:davidabe600@gmail.com',
+  cv:            '/david-abe-cv.pdf',
 };
 
 /* ─────────────────────────────────────────────────────────
@@ -18,6 +22,8 @@ export const LINKS = {
 export const TABS = {
   readme:      { label: 'README.md',          activeColor: '#58a6ff' },
   smartballot: { label: 'smart-ballot.ts',    activeColor: '#58a6ff' },
+  tidemark:    { label: 'tidemark.rs',        activeColor: '#58a6ff' },
+  ligature:    { label: 'ligature.rs',        activeColor: '#ffa657' },
   vero:        { label: 'vero-lending.ts',    activeColor: '#3fb950' },
   abode:       { label: 'abode-booking.ts',   activeColor: '#ffa657' },
   revertii:    { label: 'revertii.ts',        activeColor: '#bc8cff' },
@@ -35,6 +41,8 @@ export const TABS = {
    ─────────────────────────────────────────────────────── */
 export const PROJECT_ITEMS = [
   { id: 'smartballot', label: TABS.smartballot.label },
+  { id: 'tidemark',    label: TABS.tidemark.label },
+  { id: 'ligature',    label: TABS.ligature.label },
   { id: 'vero',        label: TABS.vero.label },
   { id: 'abode',       label: TABS.abode.label },
   { id: 'revertii',    label: TABS.revertii.label },
@@ -87,6 +95,8 @@ const FILE_MAP = {
   readme:            'readme',
   'smart-ballot':    'smartballot',
   smartballot:       'smartballot',
+  tidemark:          'tidemark',
+  ligature:          'ligature',
   'vero-lending':    'vero',
   vero:              'vero',
   'abode-booking':   'abode',
@@ -128,7 +138,7 @@ export function resolveCommand(lower) {
   }
 
   if (lower.startsWith('open ')) {
-    const target = lower.slice(5).replace(/\.(ts|json|md)$/, '').trim();
+    const target = lower.slice(5).replace(/\.(ts|rs|json|md)$/, '').trim();
     const nav = FILE_MAP[target];
     if (nav) return { out: `Opening ${target}...`, nav };
     return { err: `open: ${target}: no such file` };
@@ -157,6 +167,8 @@ export function resolveCommand(lower) {
       return { out: [
         '  /projects',
         '  ├── smart-ballot.ts     (Team Lead · MySQL · Socket.io)',
+        '  ├── tidemark.rs         (Solo · Rust · Microsoft Store)',
+        '  ├── ligature.rs         (Solo · Rust · Microsoft Store)',
         '  ├── vero-lending.ts     (Sole developer · NestJS · private)',
         '  ├── abode-booking.ts    (Sole developer · NestJS · private)',
         '  ├── revertii.ts         (Co-founder · Next.js · live)',
@@ -169,11 +181,12 @@ export function resolveCommand(lower) {
 
     case 'skills':
       return { out: [
-        '  Languages:  TypeScript · JavaScript · Python · Java · SQL',
+        '  Languages:  TypeScript · JavaScript · Python · Rust · Java · SQL',
         '  Backend:    Node.js · Express · NestJS',
-        '  Databases:  PostgreSQL · MySQL · MongoDB · Prisma',
+        '  Databases:  PostgreSQL · MySQL · SQLite · MongoDB · Prisma',
         '  Frontend:   React · Next.js · Tailwind CSS',
         '  Tools:      Git · GitHub · Playwright · Supabase · Vercel · Render',
+        '  Desktop:    Tauri · Win32 API · MSIX packaging',
       ].join('\n') };
 
     case 'education':
@@ -184,7 +197,7 @@ export function resolveCommand(lower) {
       ].join('\n') };
 
     case 'ls':
-      return { out: '  README.md  smart-ballot.ts  vero-lending.ts  abode-booking.ts  revertii.ts  nextech-portal.ts  meridian-engine.ts  siwes-portal.ts  landscale-api.ts  experience.json  contact.json  settings.json' };
+      return { out: '  README.md  smart-ballot.ts  tidemark.rs  ligature.rs  vero-lending.ts  abode-booking.ts  revertii.ts  nextech-portal.ts  meridian-engine.ts  siwes-portal.ts  landscale-api.ts  experience.json  contact.json  settings.json' };
 
     case 'whoami':
       return { out: '  david abe — full-stack engineer, backend-biased, based in abuja, nigeria.' };

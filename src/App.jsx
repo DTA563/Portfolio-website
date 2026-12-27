@@ -12,6 +12,8 @@ import Terminal     from './components/Terminal.jsx';
 // Content views
 import ReadmeView      from './views/ReadmeView.jsx';
 import SmartBallotView from './views/SmartBallotView.jsx';
+import TidemarkView    from './views/TidemarkView.jsx';
+import LigatureView    from './views/LigatureView.jsx';
 import VeroView        from './views/VeroView.jsx';
 import AbodeView       from './views/AbodeView.jsx';
 import RevertiiView    from './views/RevertiiView.jsx';
@@ -30,6 +32,8 @@ import { useTypingAnimation } from './hooks/useTypingAnimation.js';
 const VIEW_MAP = {
   readme:      ReadmeView,
   smartballot: SmartBallotView,
+  tidemark:    TidemarkView,
+  ligature:    LigatureView,
   vero:        VeroView,
   abode:       AbodeView,
   revertii:    RevertiiView,

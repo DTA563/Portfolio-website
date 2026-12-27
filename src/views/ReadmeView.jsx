@@ -57,6 +57,26 @@ const FEATURED_PROJECTS = [
     stack: ['React.js', 'TypeScript', 'Express.js', 'MySQL'],
   },
   {
+    id: 'tidemark',
+    title: 'Tidemark',
+    file: 'tidemark.rs',
+    badge: 'live on Microsoft Store',
+    badgeVariant: 'green',
+    accent: '#58a6ff',
+    summary: 'Windows tray app that spots slow memory leaks and explains them in plain English. Local-only, open source.',
+    stack: ['Rust', 'Tauri', 'React'],
+  },
+  {
+    id: 'ligature',
+    title: 'Ligature',
+    file: 'ligature.rs',
+    badge: 'live on Microsoft Store',
+    badgeVariant: 'green',
+    accent: '#ffa657',
+    summary: 'Offline Windows typing assistant: fixes typos and expands snippets in any app. Open source.',
+    stack: ['Rust', 'Tauri', 'React'],
+  },
+  {
     id: 'meridian',
     title: 'Meridian',
     file: 'meridian-engine.ts',
@@ -79,13 +99,13 @@ const SKILLS = [
     Icon: Database,
     color: '#ffa657',
     label: 'Databases',
-    items: ['PostgreSQL / Prisma', 'MySQL (InnoDB) / MongoDB', 'Schema design'],
+    items: ['PostgreSQL / Prisma', 'MySQL (InnoDB) / SQLite / MongoDB', 'Schema design'],
   },
   {
     Icon: Code2,
     color: '#bc8cff',
     label: 'Languages & Frontend',
-    items: ['TypeScript / JavaScript', 'React / Next.js / Tailwind CSS', 'Python · Java · SQL'],
+    items: ['TypeScript / JavaScript', 'React / Next.js / Tailwind CSS', 'Rust · Python · Java · SQL', 'Desktop: Tauri / Win32 API / MSIX'],
   },
   {
     Icon: Zap,
@@ -260,7 +280,7 @@ export default function ReadmeView({ openTab }) {
                   className="text-left bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/60 rounded-lg p-4 transition-all duration-150 hover-lift active:scale-[0.98] group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
                 >
                   <div className="space-y-2 w-full">
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <FolderGit2 size={14} style={{ color: accent }} className="shrink-0" />
                         <span className="font-mono text-sm font-semibold text-[#e6edf3] group-hover:text-[#58a6ff] transition-colors truncate">
