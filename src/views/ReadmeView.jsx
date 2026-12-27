@@ -197,7 +197,7 @@ export default function ReadmeView({ openTab }) {
         {/* Bio */}
         <div className="border-l-2 border-[#3fb950] pl-4 space-y-2">
           <p className="text-[#c9d1d9] leading-relaxed">
-            Full-stack developer with a backend focus. I work mainly in{' '}
+            Full-stack software engineer with a backend focus. I work mainly in{' '}
             <span className="text-[#58a6ff] font-mono">JavaScript and TypeScript</span> (Node.js,
             NestJS, React) on PostgreSQL and MySQL. Right now I&apos;m building the NexTech
             Solutions website and admin portal, co-founding Revertii, and developing lending and

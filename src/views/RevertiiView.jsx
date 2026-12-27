@@ -25,14 +25,14 @@ export default function RevertiiView({ openTab }) {
       file="revertii.ts"
       openTab={openTab}
       title="Revertii"
-      meta="2026 – Present · Co-founder · Built with my co-founder"
+      meta="Jul 2026 – Present · Co-founder · Built with my co-founder"
       badge="live"
       badgeVariant="green"
       iconColorClass="text-[#bc8cff]"
       summaryBorderClass="border-[#8b5cf6]/40"
       siteUrl={LINKS.revertii}
       summary="Revertii is a subscription tracker I'm co-founding with a technical partner. It's a web app you can install on your phone (a PWA) that keeps track of what you pay for and reminds you before renewals. We built it together and it's live."
-      role="Role: Co-founder · Full-Stack Developer"
+      role="Role: Co-founder · Full-Stack Software Engineer"
       pointsIntro="My part of the build:"
       points={POINTS}
       stack={STACK}

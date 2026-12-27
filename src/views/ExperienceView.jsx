@@ -16,10 +16,10 @@ const JOBS = [
     ],
   },
   {
-    role:    'Co-Founder & Full-Stack Developer',
+    role:    'Co-Founder & Full-Stack Software Engineer',
     company: 'Revertii',
     loc:     'revertii.app',
-    period:  '2026 – Present',
+    period:  'Jul 2026 – Present',
     stack:   [['Next.js','blue'], ['TypeScript','blue'], ['Supabase','green'], ['Playwright','purple']],
     points: [
       'Built a subscription-tracking web app (PWA) with my co-founder.',
@@ -27,14 +27,14 @@ const JOBS = [
     ],
   },
   {
-    role:    'IT Support (previously Personal Assistant to the MD)',
+    role:    'IT Support',
     company: 'Livingstone Insurance Brokers',
     loc:     'Abuja, Nigeria',
     period:  'May 2026 – Present',
     stack:   [['NestJS','green'], ['Prisma','blue'], ['PostgreSQL','blue'], ['React','blue']],
     points: [
-      'Started as personal assistant to the MD, then moved into IT support.',
       'Built two private apps for the company, both in testing: Vero (peer-to-peer lending) and Abode (short-let booking).',
+      "Vero handles repayment schedules, penalties that can't be charged twice, and payments confirmed by both sides with receipts. Abode has agent, client and admin roles plus property verification.",
     ],
   },
   {

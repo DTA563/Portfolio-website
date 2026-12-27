@@ -28,7 +28,7 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 | Email | davidabe600@gmail.com |
 | GitHub | github.com/DTA563 |
 | LinkedIn | linkedin.com/in/abe-david-303175318/ |
-| Summary | Full-stack developer with a backend focus in JavaScript and TypeScript (Node.js, NestJS, React) on PostgreSQL and MySQL; building NexTech Solutions, co-founding Revertii, and developing apps for Livingstone Insurance Brokers. |
+| Summary | Full-stack software engineer with a backend focus in JavaScript and TypeScript (Node.js, NestJS, React) on PostgreSQL and MySQL; building NexTech Solutions, co-founding Revertii, and developing apps for Livingstone Insurance Brokers. |
 
 ---
 
@@ -64,8 +64,8 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 ### Revertii (`revertii.ts`) — Live
 | Field | Value |
 |---|---|
-| Date | 2026 – Present |
-| Role | Co-founder · Full-Stack Developer (built with co-founder) |
+| Date | Jul 2026 – Present |
+| Role | Co-founder · Full-Stack Software Engineer (built with co-founder) |
 | Status | `live` (`https://revertii.app`) |
 | Stack | Next.js, React 19, TypeScript, Supabase, Resend, Playwright |
 | David's part | Scheduled renewal reminder & monthly digest emails, browser push notifications, free-trial tracking & renewal calendar, CSV import wizard & duplicate subscription, PWA install flow (iOS/Android), Playwright E2E tests |
