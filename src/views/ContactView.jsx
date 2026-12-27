@@ -104,7 +104,7 @@ export default function ContactView({ openTab }) {
 
       {/* ADR-style info card */}
       <div className="bg-[#010409] border border-[#30363d] rounded-lg p-4 font-mono text-sm space-y-1.5 overflow-x-auto">
-        <p className="text-[#6e7681]" style={{ fontSize: '10px' }}>// contact.json — powered by a Node.js serverless function</p>
+        <p className="text-[#6e7681]" style={{ fontSize: '10px' }}>// contact.json · powered by a Node.js serverless function</p>
         <p><span className="text-[#bc8cff]">endpoint:</span>  <span className="text-[#58a6ff]">POST /api/contact</span></p>
         <p><span className="text-[#bc8cff]">runtime:</span>   <span className="text-[#c9d1d9]">Node.js · Vercel Serverless</span></p>
         <p><span className="text-[#bc8cff]">transport:</span> <span className="text-[#c9d1d9]">Resend API → davidabe600@gmail.com</span></p>

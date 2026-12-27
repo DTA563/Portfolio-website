@@ -129,10 +129,10 @@ export default function SiwesView({ openTab }) {
           ## Key Engineering Points
         </p>
         <ul className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-3">
-          <Point>Role-based authentication — students, supervisors, and coordinators each have gated access with server-side session management.</Point>
+          <Point>Role-based authentication: students, supervisors, and coordinators each have gated access with server-side session management.</Point>
           <Point>Three-entity relational schema with FK constraints enforced at the database level, not just in application code.</Point>
           <Point>Responsive frontend interface for cross-device log submission and supervisor sign-off.</Point>
-          <Point>Sole developer — owned every layer from schema design to deployment, end to end.</Point>
+          <Point>Sole developer: owned every layer from schema design to deployment, end to end.</Point>
         </ul>
       </div>
 

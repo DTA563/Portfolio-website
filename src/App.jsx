@@ -92,8 +92,8 @@ export default function App() {
       window.history.replaceState(null, '', targetHash);
     }
     document.title = active === 'readme'
-      ? 'David Abe — Software Engineer'
-      : `${TABS[active]?.label ?? active} — David Abe`;
+      ? 'David Abe | Software Engineer'
+      : `${TABS[active]?.label ?? active} | David Abe`;
   }, [active]);
 
   // Listen for browser Back/Forward or manual hash edits

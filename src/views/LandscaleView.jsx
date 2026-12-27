@@ -23,7 +23,7 @@ const CONTRIBUTIONS = [
   {
     title:  'Test-First Sprint Delivery',
     color:  '#3fb950',
-    detail: 'Wrote isolated unit tests before every peer-review submission — 15+ tests across the engagement.',
+    detail: 'Wrote isolated unit tests before every peer-review submission (15+ tests across the engagement).',
   },
 ];
 
@@ -80,7 +80,7 @@ export default function LandscaleView({ openTab }) {
           ## Agile Workflow
         </p>
         <div className="bg-[#010409] border border-[#30363d] rounded-lg p-4 font-mono overflow-x-auto" style={{ fontSize: '12px' }}>
-          <p className="text-[#6e7681] mb-2">// Sprint cycle — repeated weekly</p>
+          <p className="text-[#6e7681] mb-2">// Sprint cycle (repeated weekly)</p>
           {[
             ['1', '#58a6ff',  'Pull sprint ticket from backlog'],
             ['2', '#bc8cff',  'Implement Nest.js module / feature'],

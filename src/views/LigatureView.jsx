@@ -11,7 +11,7 @@ const STACK = [
 ];
 
 const ADR = {
-  comment: '// ADR-001 — Out-of-Process Keyboard Hook',
+  comment: '// ADR-001: Out-of-Process Keyboard Hook',
   rows: [
     ['Context',   '#8b949e', 'To work in browsers, Notepad, email and editors, Ligature has to see keystrokes everywhere. Injecting a DLL into every program is risky.'],
     ['Decision',  '#58a6ff', 'Use an out-of-process Windows keyboard hook and send corrections back with SendInput.'],

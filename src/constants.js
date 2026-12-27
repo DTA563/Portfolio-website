@@ -200,7 +200,7 @@ export function resolveCommand(lower) {
       return { out: '  README.md  smart-ballot.ts  tidemark.rs  ligature.rs  vero-lending.ts  abode-booking.ts  revertii.ts  nextech-portal.ts  meridian-engine.ts  siwes-portal.ts  landscale-api.ts  experience.json  contact.json  settings.json' };
 
     case 'whoami':
-      return { out: '  david abe — full-stack engineer, backend-biased, based in abuja, nigeria.' };
+      return { out: '  david abe: full-stack engineer, backend-biased, based in abuja, nigeria.' };
 
     default:
       return { err: `bash: ${lower}: command not found. Type "help" for available commands.` };

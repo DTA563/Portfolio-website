@@ -11,7 +11,7 @@ const STACK = [
 ];
 
 const ADR = {
-  comment: '// ADR-001 — Private Commit Memory & Theil–Sen Trend',
+  comment: '// ADR-001: Private Commit Memory & Theil–Sen Trend',
   rows: [
     ['Context',   '#8b949e', "Task Manager shows working-set memory, which jumps around with normal use, so it's hard to tell a real leak from busy work."],
     ['Decision',  '#58a6ff', "Track each app's private commit memory over time and fit a Theil–Sen trend line to it."],

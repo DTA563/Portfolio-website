@@ -159,10 +159,10 @@ export default function Terminal({ history, cmd, setCmd, runCmd, inputDisabled, 
           {!isOpen && (
             <>
               <span className="hidden md:inline font-mono text-[#8b949e] ml-1" style={{ fontSize: '9px' }}>
-                — click or press Ctrl+` to open
+                · click or press Ctrl+` to open
               </span>
               <span className="md:hidden font-mono text-[#8b949e] ml-1" style={{ fontSize: '9px' }}>
-                — tap to open
+                · tap to open
               </span>
             </>
           )}

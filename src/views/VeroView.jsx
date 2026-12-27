@@ -10,7 +10,7 @@ const STACK = [
 ];
 
 const ADR = {
-  comment: '// ADR-001 — Idempotent Penalty Job',
+  comment: '// ADR-001: Idempotent Penalty Job',
   rows: [
     ['Context',   '#8b949e', 'A late-payment penalty runs every week and must never charge the same loan twice, even if the job runs again.'],
     ['Decision',  '#58a6ff', 'Make the weekly penalty job idempotent with a unique constraint on loan and charge date.'],
