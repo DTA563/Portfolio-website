@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Github, GitCommit, ExternalLink } from 'lucide-react';
+import Reveal from '../ui/Reveal.jsx';
 
 function timeAgo(dateStr) {
   const diff = Date.now() - new Date(dateStr).getTime();
@@ -20,6 +21,7 @@ const LANG_COLORS = {
   TypeScript:  '#3178c6',
   JavaScript:  '#f1e05a',
   Python:      '#3572A5',
+  Rust:        '#dea584',
   HTML:        '#e34c26',
   CSS:         '#563d7c',
   Java:        '#b07219',
@@ -87,7 +89,8 @@ export default function GitHubActivity() {
       )}
 
       {!loading && !error && repos.length > 0 && (
-        <div className="bg-[#161b22] border border-[#30363d] rounded-lg divide-y divide-[#30363d]">
+        <Reveal>
+          <div className="bg-[#161b22] border border-[#30363d] rounded-lg divide-y divide-[#30363d]">
           {repos.map(repo => (
             <a
               key={repo.id}
@@ -140,6 +143,7 @@ export default function GitHubActivity() {
             </span>
           </a>
         </div>
+        </Reveal>
       )}
     </div>
   );
