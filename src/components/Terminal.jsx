@@ -152,7 +152,7 @@ export default function Terminal({ history, cmd, setCmd, runCmd, inputDisabled, 
         style={{ minHeight: '32px' }}
       >
         <div className="flex items-center gap-2">
-          <TermIcon size={11} className="text-[#8b949e]" />
+          <TermIcon size={11} className={`text-[#8b949e] ${!isOpen ? 'live-dot' : ''}`} />
           <span className="font-mono text-[#8b949e] uppercase tracking-wider" style={{ fontSize: '10px' }}>
             Terminal
           </span>
@@ -192,12 +192,12 @@ export default function Terminal({ history, cmd, setCmd, runCmd, inputDisabled, 
           {history.map((line, i) => (
             <div
               key={i}
-              className={
+              className={`${
                 line.type === 'sys' ? 'text-[#6e7681]' :
-                line.type === 'err' ? 'text-[#ff7b72]' :
-                line.type === 'in'  ? 'text-[#e6edf3]' :
-                'text-[#79c0ff] whitespace-pre'
-              }
+                line.type === 'err' ? 'text-[#ff7b72] animate-terminal-line' :
+                line.type === 'in'  ? 'text-[#e6edf3] animate-terminal-line' :
+                'text-[#79c0ff] whitespace-pre animate-terminal-line'
+              }`}
             >
               {line.text}
             </div>

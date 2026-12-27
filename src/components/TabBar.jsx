@@ -1,3 +1,4 @@
+import { useRef, useState, useLayoutEffect } from 'react';
 import { FileText, FolderGit2, Briefcase, Mail } from 'lucide-react';
 import { TABS } from '../constants.js';
 import SettingsIcon from '../ui/SettingsIcon.jsx';
@@ -21,13 +22,57 @@ const ICONS = {
 };
 
 export default function TabBar({ openTabs, active, setActive, closeTab }) {
+  const listRef = useRef(null);
+  const tabRefs = useRef({});
+  const hasAnimatedRef = useRef(false);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = tabRefs.current[active];
+      if (!el) {
+        setIndicator(prev => (prev.ready ? { ...prev, ready: false } : prev));
+        return;
+      }
+      setIndicator({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        ready: true,
+      });
+    };
+
+    measure();
+    const raf = requestAnimationFrame(() => {
+      hasAnimatedRef.current = true;
+    });
+    window.addEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', measure);
+    };
+  }, [active, openTabs]);
+
   return (
     <div
+      ref={listRef}
       role="tablist"
       aria-label="Open files"
-      className="hidden md:flex bg-[#161b22] border-b border-[#30363d] overflow-x-auto shrink-0 hide-scrollbar"
+      className="relative hidden md:flex bg-[#161b22] border-b border-[#30363d] overflow-x-auto shrink-0 hide-scrollbar"
       style={{ minHeight: '36px' }}
     >
+      {indicator.ready && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 h-[2px] bg-[#1f6feb] z-10"
+          style={{
+            transform: `translate3d(${indicator.left}px, 0, 0)`,
+            width: `${indicator.width}px`,
+            transition: hasAnimatedRef.current
+              ? 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1), width 200ms cubic-bezier(0.16, 1, 0.3, 1)'
+              : 'none',
+          }}
+        />
+      )}
       {openTabs.map(id => {
         const { label, activeColor } = TABS[id];
         const Icon = ICONS[id];
@@ -36,13 +81,17 @@ export default function TabBar({ openTabs, active, setActive, closeTab }) {
         return (
           <div
             key={id}
+            ref={el => {
+              if (el) tabRefs.current[id] = el;
+              else delete tabRefs.current[id];
+            }}
             role="presentation"
             onAuxClick={(e) => {
               if (e.button === 1) closeTab(id, e);
             }}
-            className={`flex items-center border-r border-[#30363d] shrink-0 transition-colors animate-view-enter ${
+            className={`flex items-center border-r border-[#30363d] pt-[2px] shrink-0 transition-colors animate-view-enter ${
               isActive
-                ? 'bg-[#0d1117] border-t-2 border-t-[#1f6feb]'
+                ? 'bg-[#0d1117]'
                 : 'hover:bg-[#21262d]/50'
             }`}
           >

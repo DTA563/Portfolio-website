@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Terminal, Server, Database, Code2, Zap, X, FolderGit2, ArrowRight, Briefcase, Mail } from 'lucide-react';
 import Point from '../ui/Point.jsx';
 import Chip from '../ui/Chip.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import GitHubActivity from '../components/GitHubActivity.jsx';
 import davidPhoto from '../assets/david.jpeg';
 
@@ -118,6 +119,13 @@ const SKILLS = [
 export default function ReadmeView({ openTab }) {
   const [photoExpanded, setPhotoExpanded] = useState(false);
 
+  const handleCardPointerMove = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   useEffect(() => {
     if (!photoExpanded) return;
     const onKeyDown = (e) => {
@@ -208,7 +216,7 @@ export default function ReadmeView({ openTab }) {
                 David Abe
               </h1>
               <p className="font-mono text-[#8b949e] text-xs md:text-sm mt-0.5">
-                Full-Stack Engineer · Backend-Focused
+                Full-Stack Engineer · Backend-Focused<span className="ide-cursor text-[#3fb950] ml-0.5" aria-hidden="true">_</span>
               </p>
             </div>
           </div>
@@ -252,15 +260,17 @@ export default function ReadmeView({ openTab }) {
             ## Technical Skills
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {SKILLS.map(({ Icon, color, label, items }) => (
-              <div key={label} className="bg-[#161b22] border border-[#30363d] rounded-lg p-5">
-                <div className="flex items-center gap-2 font-mono text-sm font-semibold mb-3" style={{ color }}>
-                  <Icon size={14} /> {label}
+            {SKILLS.map(({ Icon, color, label, items }, idx) => (
+              <Reveal key={label} delay={idx * 45} className="h-full">
+                <div className="h-full bg-[#161b22] border border-[#30363d] rounded-lg p-5">
+                  <div className="flex items-center gap-2 font-mono text-sm font-semibold mb-3" style={{ color }}>
+                    <Icon size={14} /> {label}
+                  </div>
+                  <ul className="space-y-1.5">
+                    {items.map(item => <Point key={item}>{item}</Point>)}
+                  </ul>
                 </div>
-                <ul className="space-y-1.5">
-                  {items.map(item => <Point key={item}>{item}</Point>)}
-                </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -272,36 +282,39 @@ export default function ReadmeView({ openTab }) {
               ## Featured Projects
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {FEATURED_PROJECTS.map(({ id, title, file, badge, badgeVariant, accent, summary, stack }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => openTab(id)}
-                  className="text-left bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/60 rounded-lg p-4 transition-all duration-150 hover-lift active:scale-[0.98] group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
-                >
-                  <div className="space-y-2 w-full">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <FolderGit2 size={14} style={{ color: accent }} className="shrink-0" />
-                        <span className="font-mono text-sm font-semibold text-[#e6edf3] group-hover:text-[#58a6ff] transition-colors truncate">
-                          {title}
-                        </span>
+              {FEATURED_PROJECTS.map(({ id, title, file, badge, badgeVariant, accent, summary, stack }, idx) => (
+                <Reveal key={id} delay={Math.min(idx, 5) * 45} className="h-full">
+                  <button
+                    type="button"
+                    onClick={() => openTab(id)}
+                    onPointerMove={handleCardPointerMove}
+                    style={{ '--spot-color': `${accent}1a` }}
+                    className="h-full w-full card-spotlight text-left bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/60 rounded-lg p-4 transition-all duration-150 hover-lift active:scale-[0.98] group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+                  >
+                    <div className="relative z-[1] space-y-2 w-full">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <FolderGit2 size={14} style={{ color: accent }} className="shrink-0" />
+                          <span className="font-mono text-sm font-semibold text-[#e6edf3] group-hover:text-[#58a6ff] transition-colors truncate">
+                            {title}
+                          </span>
+                        </div>
+                        <Chip label={badge} variant={badgeVariant} />
                       </div>
-                      <Chip label={badge} variant={badgeVariant} />
+                      <p className="text-[#8b949e] text-xs leading-relaxed">
+                        {summary}
+                      </p>
                     </div>
-                    <p className="text-[#8b949e] text-xs leading-relaxed">
-                      {summary}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 w-full pt-1 border-t border-[#30363d]/60">
-                    <span className="font-mono text-[#6e7681] truncate" style={{ fontSize: '10px' }}>
-                      {stack.join(' · ')}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[#58a6ff] shrink-0" style={{ fontSize: '10px' }}>
-                      {file} <ArrowRight size={10} className="md:group-hover:translate-x-0.5 transition-transform duration-150" />
-                    </span>
-                  </div>
-                </button>
+                    <div className="relative z-[1] flex items-center justify-between gap-2 w-full pt-1 border-t border-[#30363d]/60">
+                      <span className="font-mono text-[#6e7681] truncate" style={{ fontSize: '10px' }}>
+                        {stack.join(' · ')}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[#58a6ff] shrink-0" style={{ fontSize: '10px' }}>
+                        {file} <ArrowRight size={10} className="md:group-hover:translate-x-0.5 transition-transform duration-150" />
+                      </span>
+                    </div>
+                  </button>
+                </Reveal>
               ))}
             </div>
           </div>

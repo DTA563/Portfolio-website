@@ -24,7 +24,17 @@ export default function VoteDiagram() {
 
           {NODES.map(({ x, label, sub, sub2, stroke, tc }) => (
             <g key={x}>
-              <rect x={x} y="12" width="151" height="68" rx="5" fill="#161b22" stroke={stroke} strokeWidth="1.5" />
+              <rect
+                x={x}
+                y="12"
+                width="151"
+                height="68"
+                rx="5"
+                fill="#161b22"
+                stroke={stroke}
+                strokeWidth="1.5"
+                className={x === 505 ? 'vote-commit-box' : undefined}
+              />
               <text x={x + 75} y="35" textAnchor="middle" fill="#c9d1d9" fontSize="10" fontFamily="monospace" fontWeight="600">{label}</text>
               <text x={x + 75} y="52" textAnchor="middle" fill={tc}      fontSize="9"  fontFamily="monospace">{sub}</text>
               <text x={x + 75} y="67" textAnchor="middle" fill="#6e7681" fontSize="8"  fontFamily="monospace">{sub2}</text>
@@ -33,8 +43,13 @@ export default function VoteDiagram() {
 
           {/* Connector arrows */}
           {[155, 322, 489].map(x => (
-            <line key={x} x1={x} y1="46" x2={x + 15} y2="46" stroke="#4b5563" strokeWidth="1.5" markerEnd="url(#arr)" />
+            <line key={x} x1={x} y1="46" x2={x + 15} y2="46" stroke="#4b5563" strokeWidth="1.5" markerEnd="url(#arr)" className="vote-flow-line" />
           ))}
+
+          {/* Sequential packet hops */}
+          <circle cx="155" cy="46" r="2.6" fill="#58a6ff" className="vote-hop-1" aria-hidden="true" />
+          <circle cx="322" cy="46" r="2.6" fill="#3fb950" className="vote-hop-2" aria-hidden="true" />
+          <circle cx="489" cy="46" r="2.6" fill="#bc8cff" className="vote-hop-3" aria-hidden="true" />
         </svg>
       </div>
     </div>

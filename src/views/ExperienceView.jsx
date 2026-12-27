@@ -1,6 +1,7 @@
 import { Briefcase, GraduationCap } from 'lucide-react';
 import Chip from '../ui/Chip.jsx';
 import Point from '../ui/Point.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import ViewBreadcrumb from '../ui/ViewBreadcrumb.jsx';
 
 const JOBS = [
@@ -87,88 +88,94 @@ export default function ExperienceView({ openTab }) {
 
       {/* Jobs */}
       <div className="space-y-4">
-        {JOBS.map(({ role, company, loc, period, stack, points }) => (
-          <div key={company} className="bg-[#161b22] border border-[#30363d] rounded-lg p-5">
-            <div className="flex flex-wrap justify-between gap-2 mb-3">
-              <div>
-                <p className="text-[#e6edf3] font-semibold">{role}</p>
-                <p className="text-[#58a6ff] font-mono text-sm">{company} · {loc}</p>
+        {JOBS.map(({ role, company, loc, period, stack, points }, idx) => (
+          <Reveal key={company} delay={Math.min(idx, 4) * 50}>
+            <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5">
+              <div className="flex flex-wrap justify-between gap-2 mb-3">
+                <div>
+                  <p className="text-[#e6edf3] font-semibold">{role}</p>
+                  <p className="text-[#58a6ff] font-mono text-sm">{company} · {loc}</p>
+                </div>
+                <span
+                  className="font-mono text-[#6e7681] bg-[#21262d] px-2 py-1 rounded h-fit shrink-0"
+                  style={{ fontSize: '11px' }}
+                >
+                  {period}
+                </span>
               </div>
-              <span
-                className="font-mono text-[#6e7681] bg-[#21262d] px-2 py-1 rounded h-fit shrink-0"
-                style={{ fontSize: '11px' }}
-              >
-                {period}
-              </span>
+              <ul className="space-y-1.5 mb-3">
+                {points.map((p, i) => <Point key={i}>{p}</Point>)}
+              </ul>
+              <div className="flex flex-wrap gap-1.5">
+                {stack.map(([label, variant]) => (
+                  <Chip key={label} label={label} variant={variant} />
+                ))}
+              </div>
             </div>
-            <ul className="space-y-1.5 mb-3">
-              {points.map((p, i) => <Point key={i}>{p}</Point>)}
-            </ul>
-            <div className="flex flex-wrap gap-1.5">
-              {stack.map(([label, variant]) => (
-                <Chip key={label} label={label} variant={variant} />
-              ))}
-            </div>
-          </div>
+          </Reveal>
         ))}
       </div>
 
       {/* TODO: add NYSC (Ministry of Defence, Abuja, 2026–2027) once David is accepted */}
       {/* Education */}
-      <div>
-        <p
-          className="font-mono text-[#6e7681] uppercase tracking-widest mb-3 flex items-center gap-1.5"
-          style={{ fontSize: '11px' }}
-        >
-          <GraduationCap size={12} /> Education
-        </p>
-        <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5">
-          <div className="flex flex-wrap justify-between gap-2">
-            <div>
-              <p className="text-[#e6edf3] font-semibold">B.Sc Computer Science</p>
-              <p className="text-[#58a6ff] font-mono text-sm">Babcock University · Ogun, Nigeria</p>
-            </div>
-            <span
-              className="font-mono text-[#6e7681] bg-[#21262d] px-2 py-1 rounded h-fit"
-              style={{ fontSize: '11px' }}
-            >
-              July 2026
-            </span>
-          </div>
-          <p className="font-mono text-[#6e7681] mt-3 leading-relaxed" style={{ fontSize: '10px' }}>
-            Relevant Course Work: Database Management Systems · Principles of Software Engineering · Web Design &amp; Development
+      <Reveal delay={40}>
+        <div>
+          <p
+            className="font-mono text-[#6e7681] uppercase tracking-widest mb-3 flex items-center gap-1.5"
+            style={{ fontSize: '11px' }}
+          >
+            <GraduationCap size={12} /> Education
           </p>
-        </div>
-      </div>
-
-      {/* Certifications */}
-      <div>
-        <p
-          className="font-mono text-[#6e7681] uppercase tracking-widest mb-3"
-          style={{ fontSize: '11px' }}
-        >
-          ## Certifications & Training
-        </p>
-        <div className="bg-[#161b22] border border-[#30363d] rounded-lg divide-y divide-[#30363d]">
-          {CERTIFICATIONS.map(({ name, platform, status }) => (
-            <div key={name} className="flex items-start sm:items-center justify-between px-5 py-3 gap-4">
-              <div className="min-w-0 flex-1">
-                <p className="text-[#c9d1d9] text-sm break-words">{name}</p>
-                <p className="font-mono text-[#6e7681]" style={{ fontSize: '10px' }}>{platform}</p>
+          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5">
+            <div className="flex flex-wrap justify-between gap-2">
+              <div>
+                <p className="text-[#e6edf3] font-semibold">B.Sc Computer Science</p>
+                <p className="text-[#58a6ff] font-mono text-sm">Babcock University · Ogun, Nigeria</p>
               </div>
               <span
-                className={`font-mono text-xs px-2 py-0.5 rounded-full border shrink-0 ${
-                  status === 'Completed'
-                    ? 'bg-[#1b3a2d] border-[#2ea043] text-[#3fb950]'
-                    : 'bg-[#21262d] border-[#30363d] text-[#6e7681]'
-                }`}
+                className="font-mono text-[#6e7681] bg-[#21262d] px-2 py-1 rounded h-fit"
+                style={{ fontSize: '11px' }}
               >
-                {status}
+                July 2026
               </span>
             </div>
-          ))}
+            <p className="font-mono text-[#6e7681] mt-3 leading-relaxed" style={{ fontSize: '10px' }}>
+              Relevant Course Work: Database Management Systems · Principles of Software Engineering · Web Design &amp; Development
+            </p>
+          </div>
         </div>
-      </div>
+      </Reveal>
+
+      {/* Certifications */}
+      <Reveal delay={40}>
+        <div>
+          <p
+            className="font-mono text-[#6e7681] uppercase tracking-widest mb-3"
+            style={{ fontSize: '11px' }}
+          >
+            ## Certifications & Training
+          </p>
+          <div className="bg-[#161b22] border border-[#30363d] rounded-lg divide-y divide-[#30363d]">
+            {CERTIFICATIONS.map(({ name, platform, status }) => (
+              <div key={name} className="flex items-start sm:items-center justify-between px-5 py-3 gap-4">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[#c9d1d9] text-sm break-words">{name}</p>
+                  <p className="font-mono text-[#6e7681]" style={{ fontSize: '10px' }}>{platform}</p>
+                </div>
+                <span
+                  className={`font-mono text-xs px-2 py-0.5 rounded-full border shrink-0 ${
+                    status === 'Completed'
+                      ? 'bg-[#1b3a2d] border-[#2ea043] text-[#3fb950]'
+                      : 'bg-[#21262d] border-[#30363d] text-[#6e7681]'
+                  }`}
+                >
+                  {status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </div>
   );
 }

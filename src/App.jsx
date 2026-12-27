@@ -257,7 +257,10 @@ export default function App() {
           style={{ height: '20px' }}
         >
           <div className="flex items-center gap-3 text-white font-mono" style={{ fontSize: '9px' }}>
-            <span>⎇ main</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#7ee787] live-dot" aria-hidden="true" />
+              ⎇ main
+            </span>
             <span>JavaScript · React</span>
           </div>
           <span className="text-white font-mono" style={{ fontSize: '9px' }}>
