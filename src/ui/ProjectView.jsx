@@ -186,7 +186,7 @@ export default function ProjectView({
                   </p>
                   <div className="flex items-center justify-between gap-2 bg-[#010409] border border-[#30363d] rounded-lg px-3 py-2.5">
                     <div className="overflow-x-auto min-w-0 flex-1">
-                      <code className="font-mono text-xs text-[#c9d1d9] whitespace-nowrap select-text">
+                      <code className="install-command font-mono text-xs text-[#c9d1d9] whitespace-nowrap select-text">
                         {command}
                       </code>
                     </div>

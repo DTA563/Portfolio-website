@@ -146,6 +146,12 @@ body,
   word-break: break-word !important;
 }
 
+/* Install commands stay single-line and horizontally scrollable regardless of word wrap */
+.word-wrap-enabled code.install-command {
+  white-space: nowrap !important;
+  word-break: normal !important;
+}
+
 /* Dynamic Font Sizing classes */
 .editor-content-container {
   --font-scale: 1.0;
