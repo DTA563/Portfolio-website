@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { FileText, FolderGit2, Briefcase, Mail, Linkedin, Github, ChevronRight, X } from 'lucide-react';
-import { PROJECT_ITEMS, ARCHIVE_ITEMS, CONTACT_LINK_ITEMS } from '../constants.js';
+import { PROJECT_ITEMS, OPEN_SOURCE_ITEMS, ARCHIVE_ITEMS, CONTACT_LINK_ITEMS } from '../constants.js';
 import SidebarBtn from '../ui/SidebarBtn.jsx';
 import SettingsIcon from '../ui/SettingsIcon.jsx';
 
@@ -11,7 +11,7 @@ const CONTACT_ICONS = {
   cv:       FileText,
 };
 
-export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setFolderOpen, archiveOpen, setArchiveOpen, openTab }) {
+export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setFolderOpen, openSourceOpen, setOpenSourceOpen, archiveOpen, setArchiveOpen, openTab }) {
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
@@ -82,6 +82,32 @@ export default function MobileDrawer({ isOpen, onClose, active, folderOpen, setF
           {folderOpen && (
             <div className="ml-3 space-y-1 animate-folder-open">
               {PROJECT_ITEMS.map(({ id, label }) => (
+                <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={handleNavClick} />
+              ))}
+            </div>
+          )}
+
+          {/* Collapsible open-source folder */}
+          <button
+            onClick={() => setOpenSourceOpen(v => !v)}
+            aria-expanded={openSourceOpen}
+            style={{ fontSize: '11px' }}
+            className="w-full flex items-center gap-1 px-3 py-2 rounded text-[#6e7681] hover:text-[#c9d1d9] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+          >
+            <ChevronRight
+              size={11}
+              style={{
+                transform: openSourceOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+                transition: 'transform 0.15s',
+              }}
+            />
+            <FolderGit2 size={13} className="ml-0.5 text-[#8b949e]" />
+            <span className="ml-1.5">open-source</span>
+          </button>
+
+          {openSourceOpen && (
+            <div className="ml-3 space-y-1 animate-folder-open">
+              {OPEN_SOURCE_ITEMS.map(({ id, label }) => (
                 <SidebarBtn key={id} id={id} label={label} Icon={FolderGit2} active={active} onClick={handleNavClick} />
               ))}
             </div>

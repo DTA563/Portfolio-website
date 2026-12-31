@@ -58,13 +58,56 @@ const FEATURED_PROJECTS = [
     stack: ['React.js', 'TypeScript', 'Express.js', 'MySQL'],
   },
   {
+    id: 'meridian',
+    title: 'Meridian',
+    file: 'meridian-engine.ts',
+    badge: 'private · in development',
+    badgeVariant: 'default',
+    accent: '#bc8cff',
+    summary: 'Python forex research engine for MetaTrader 5 with ablation and out-of-sample checks.',
+    stack: ['Python', 'MetaTrader 5'],
+  },
+];
+
+const OPEN_SOURCE_PROJECTS = [
+  {
+    id: 'faultline',
+    title: 'faultline',
+    file: 'faultline.rs',
+    badge: 'open source',
+    badgeVariant: 'blue',
+    accent: '#3fb950',
+    summary: 'Reverse proxy that injects delays, errors and dropped connections, with seeded runs you can replay.',
+    stack: ['Rust', 'HTTP/2', 'WebSocket'],
+  },
+  {
+    id: 'tattle',
+    title: 'Tattle',
+    file: 'tattle.rs',
+    badge: 'open source',
+    badgeVariant: 'blue',
+    accent: '#ffa657',
+    summary: 'Watches what a command does while it runs and flags suspicious file, network and process activity.',
+    stack: ['Rust', 'ptrace', 'SARIF'],
+  },
+  {
+    id: 'benchpress',
+    title: 'Benchpress',
+    file: 'benchpress.py',
+    badge: 'open source',
+    badgeVariant: 'blue',
+    accent: '#58a6ff',
+    summary: 'Test runner for prompts: cached runs, saved baselines, and a diff when a prompt or model change breaks something.',
+    stack: ['Python', 'SQLite', 'GitHub Actions'],
+  },
+  {
     id: 'tidemark',
     title: 'Tidemark',
     file: 'tidemark.rs',
     badge: 'live on Microsoft Store',
     badgeVariant: 'green',
     accent: '#58a6ff',
-    summary: 'Windows tray app that spots slow memory leaks and explains them in plain English. Local-only, open source.',
+    summary: 'Windows tray app that spots slow memory leaks and explains them in plain English.',
     stack: ['Rust', 'Tauri', 'React'],
   },
   {
@@ -74,18 +117,8 @@ const FEATURED_PROJECTS = [
     badge: 'live on Microsoft Store',
     badgeVariant: 'green',
     accent: '#ffa657',
-    summary: 'Offline Windows typing assistant: fixes typos and expands snippets in any app. Open source.',
+    summary: 'Offline Windows typing assistant that fixes typos and expands snippets in any app.',
     stack: ['Rust', 'Tauri', 'React'],
-  },
-  {
-    id: 'meridian',
-    title: 'Meridian',
-    file: 'meridian-engine.ts',
-    badge: 'private · in development',
-    badgeVariant: 'default',
-    accent: '#bc8cff',
-    summary: 'Python forex research engine for MetaTrader 5 with ablation and out-of-sample checks.',
-    stack: ['Python', 'MetaTrader 5'],
   },
 ];
 
@@ -283,6 +316,54 @@ export default function ReadmeView({ openTab }) {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {FEATURED_PROJECTS.map(({ id, title, file, badge, badgeVariant, accent, summary, stack }, idx) => (
+                <Reveal key={id} delay={Math.min(idx, 5) * 45} className="h-full">
+                  <button
+                    type="button"
+                    onClick={() => openTab(id)}
+                    onPointerMove={handleCardPointerMove}
+                    style={{ '--spot-color': `${accent}1a` }}
+                    className="h-full w-full card-spotlight text-left bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/60 rounded-lg p-4 transition-all duration-150 hover-lift active:scale-[0.98] group flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1f6feb]"
+                  >
+                    <div className="relative z-[1] space-y-2 w-full">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <FolderGit2 size={14} style={{ color: accent }} className="shrink-0" />
+                          <span className="font-mono text-sm font-semibold text-[#e6edf3] group-hover:text-[#58a6ff] transition-colors truncate">
+                            {title}
+                          </span>
+                        </div>
+                        <Chip label={badge} variant={badgeVariant} />
+                      </div>
+                      <p className="text-[#8b949e] text-xs leading-relaxed">
+                        {summary}
+                      </p>
+                    </div>
+                    <div className="relative z-[1] flex items-center justify-between gap-2 w-full pt-1 border-t border-[#30363d]/60">
+                      <span className="font-mono text-[#6e7681] truncate" style={{ fontSize: '10px' }}>
+                        {stack.join(' · ')}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[#58a6ff] shrink-0" style={{ fontSize: '10px' }}>
+                        {file} <ArrowRight size={10} className="md:group-hover:translate-x-0.5 transition-transform duration-150" />
+                      </span>
+                    </div>
+                  </button>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Open Source */}
+        {openTab && (
+          <div>
+            <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-2" style={{ fontSize: '11px' }}>
+              ## Open Source
+            </p>
+            <p className="font-mono text-[#8b949e] text-xs mb-4 leading-relaxed">
+              Tools I build and publish. Most are about testing and reliability: faultline breaks APIs on purpose, Benchpress catches prompt regressions and Tattle shows what an install script really does. Tidemark and Ligature are Windows apps on the Microsoft Store.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {OPEN_SOURCE_PROJECTS.map(({ id, title, file, badge, badgeVariant, accent, summary, stack }, idx) => (
                 <Reveal key={id} delay={Math.min(idx, 5) * 45} className="h-full">
                   <button
                     type="button"

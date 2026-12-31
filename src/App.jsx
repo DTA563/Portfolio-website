@@ -12,6 +12,9 @@ import Terminal     from './components/Terminal.jsx';
 // Content views
 import ReadmeView      from './views/ReadmeView.jsx';
 import SmartBallotView from './views/SmartBallotView.jsx';
+import FaultlineView   from './views/FaultlineView.jsx';
+import TattleView      from './views/TattleView.jsx';
+import BenchpressView  from './views/BenchpressView.jsx';
 import TidemarkView    from './views/TidemarkView.jsx';
 import LigatureView    from './views/LigatureView.jsx';
 import VeroView        from './views/VeroView.jsx';
@@ -32,6 +35,9 @@ import { useTypingAnimation } from './hooks/useTypingAnimation.js';
 const VIEW_MAP = {
   readme:      ReadmeView,
   smartballot: SmartBallotView,
+  faultline:   FaultlineView,
+  tattle:      TattleView,
+  benchpress:  BenchpressView,
   tidemark:    TidemarkView,
   ligature:    LigatureView,
   vero:        VeroView,
@@ -71,6 +77,7 @@ export default function App() {
     return initial === 'readme' ? ['readme'] : ['readme', initial];
   });
   const [folderOpen,      setFolderOpen]      = useState(true);
+  const [openSourceOpen,  setOpenSourceOpen]  = useState(true);
   const [archiveOpen,     setArchiveOpen]     = useState(false);
   const [userHistory,     setUserHistory]     = useState([]);
   const [cmd,             setCmd]             = useState('');
@@ -205,6 +212,8 @@ export default function App() {
         active={active}
         folderOpen={folderOpen}
         setFolderOpen={setFolderOpen}
+        openSourceOpen={openSourceOpen}
+        setOpenSourceOpen={setOpenSourceOpen}
         archiveOpen={archiveOpen}
         setArchiveOpen={setArchiveOpen}
         openTab={openTab}
@@ -281,6 +290,8 @@ export default function App() {
         active={active}
         folderOpen={folderOpen}
         setFolderOpen={setFolderOpen}
+        openSourceOpen={openSourceOpen}
+        setOpenSourceOpen={setOpenSourceOpen}
         archiveOpen={archiveOpen}
         setArchiveOpen={setArchiveOpen}
         openTab={openTab}
