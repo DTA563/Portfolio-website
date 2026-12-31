@@ -289,16 +289,16 @@ export default function ReadmeView({ openTab }) {
 
         {/* Skills grid */}
         <div>
-          <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-4" style={{ fontSize: '11px' }}>
+          <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-4" style={{ fontSize: '11px' }}>
             ## Technical Skills
-          </p>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {SKILLS.map(({ Icon, color, label, items }, idx) => (
               <Reveal key={label} delay={idx * 45} className="h-full">
                 <div className="h-full bg-[#161b22] border border-[#30363d] rounded-lg p-5">
-                  <div className="flex items-center gap-2 font-mono text-sm font-semibold mb-3" style={{ color }}>
+                  <h3 className="flex items-center gap-2 font-mono text-sm font-semibold mb-3" style={{ color }}>
                     <Icon size={14} /> {label}
-                  </div>
+                  </h3>
                   <ul className="space-y-1.5">
                     {items.map(item => <Point key={item}>{item}</Point>)}
                   </ul>
@@ -311,9 +311,9 @@ export default function ReadmeView({ openTab }) {
         {/* Featured Projects */}
         {openTab && (
           <div>
-            <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-4" style={{ fontSize: '11px' }}>
+            <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-4" style={{ fontSize: '11px' }}>
               ## Featured Projects
-            </p>
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {FEATURED_PROJECTS.map(({ id, title, file, badge, badgeVariant, accent, summary, stack }, idx) => (
                 <Reveal key={id} delay={Math.min(idx, 5) * 45} className="h-full">
@@ -356,9 +356,9 @@ export default function ReadmeView({ openTab }) {
         {/* Open Source */}
         {openTab && (
           <div>
-            <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-2" style={{ fontSize: '11px' }}>
+            <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-2" style={{ fontSize: '11px' }}>
               ## Open Source
-            </p>
+            </h2>
             <p className="font-mono text-[#8b949e] text-xs mb-4 leading-relaxed">
               Tools I build and publish. Most are about testing and reliability: faultline breaks APIs on purpose, Benchpress catches prompt regressions and Tattle shows what an install script really does. Tidemark and Ligature are Windows apps on the Microsoft Store.
             </p>

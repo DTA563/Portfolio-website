@@ -120,12 +120,12 @@ export default function ExperienceView({ openTab }) {
       {/* Education */}
       <Reveal delay={40}>
         <div>
-          <p
+          <h2
             className="font-mono text-[#6e7681] uppercase tracking-widest mb-3 flex items-center gap-1.5"
             style={{ fontSize: '11px' }}
           >
             <GraduationCap size={12} /> Education
-          </p>
+          </h2>
           <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5">
             <div className="flex flex-wrap justify-between gap-2">
               <div>
@@ -149,12 +149,12 @@ export default function ExperienceView({ openTab }) {
       {/* Certifications */}
       <Reveal delay={40}>
         <div>
-          <p
+          <h2
             className="font-mono text-[#6e7681] uppercase tracking-widest mb-3"
             style={{ fontSize: '11px' }}
           >
             ## Certifications & Training
-          </p>
+          </h2>
           <div className="bg-[#161b22] border border-[#30363d] rounded-lg divide-y divide-[#30363d]">
             {CERTIFICATIONS.map(({ name, platform, status }) => (
               <div key={name} className="flex items-start sm:items-center justify-between px-5 py-3 gap-4">

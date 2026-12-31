@@ -58,9 +58,9 @@ export default function LandscaleView({ openTab }) {
 
       {/* Contributions */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
           ## Engineering Contributions
-        </p>
+        </h2>
         <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-5">
           {CONTRIBUTIONS.map(({ title, color, detail }) => (
             <div key={title} className="flex items-start gap-3">
@@ -76,9 +76,9 @@ export default function LandscaleView({ openTab }) {
 
       {/* What Agile meant in practice */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
           ## Agile Workflow
-        </p>
+        </h2>
         <div className="bg-[#010409] border border-[#30363d] rounded-lg p-4 font-mono overflow-x-auto" style={{ fontSize: '12px' }}>
           <p className="text-[#6e7681] mb-2">// Sprint cycle (repeated weekly)</p>
           {[

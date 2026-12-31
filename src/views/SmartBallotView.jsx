@@ -64,17 +64,17 @@ export default function SmartBallotView({ openTab }) {
 
       {/* Architecture diagram */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
           ## System Architecture
-        </p>
+        </h2>
         <VoteDiagram />
       </div>
 
       {/* ADR block */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
           ## Architecture Decision Record
-        </p>
+        </h2>
         <div className="bg-[#010409] border border-[#30363d] rounded-lg p-4 font-mono text-sm space-y-2 overflow-x-auto">
           <p className="text-[#6e7681] mb-1" style={{ fontSize: '10px' }}>// ADR-001: Database Technology Selection</p>
           {ADR_ROWS.map(([key, color, value]) => (
@@ -88,9 +88,9 @@ export default function SmartBallotView({ openTab }) {
 
       {/* Key contributions */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
           ## Key Engineering Work
-        </p>
+        </h2>
         <ul className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-3">
           <Point>Designed the database schema for structural voter anonymity: the votes table has no user_id column at all, so no query can ever link a cast ballot back to a voter.</Point>
           <Point>Prevented double-voting race conditions with a UNIQUE constraint on (user_id, election_id) combined with InnoDB transactions. MySQL's own row-level locking on that constraint forces simultaneous requests to resolve safely instead of double-counting.</Point>
@@ -102,7 +102,7 @@ export default function SmartBallotView({ openTab }) {
 
       {/* Stack chips */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>## Stack</p>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>## Stack</h2>
         <div className="flex flex-wrap gap-2">
           {STACK.map(([label, variant]) => (
             <Chip key={label} label={label} variant={variant} />

@@ -137,9 +137,9 @@ export default function ProjectView({
       {/* Optional ADR block */}
       {adr && (
         <div>
-          <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+          <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
             ## Architecture Decision Record
-          </p>
+          </h2>
           <div className="bg-[#010409] border border-[#30363d] rounded-lg p-4 font-mono text-sm space-y-2 overflow-x-auto">
             <p className="text-[#6e7681] mb-1" style={{ fontSize: '10px' }}>{adr.comment}</p>
             {adr.rows.map(([key, color, value]) => (
@@ -154,12 +154,12 @@ export default function ProjectView({
 
       {/* Key engineering work */}
       <div>
-        <p
+        <h2
           className={`font-mono text-[#6e7681] uppercase tracking-widest ${pointsIntro ? 'mb-1.5' : 'mb-3'}`}
           style={{ fontSize: '11px' }}
         >
           ## Key Engineering Work
-        </p>
+        </h2>
         {pointsIntro && (
           <p className="font-mono text-[#8b949e] text-xs mb-3">{pointsIntro}</p>
         )}
@@ -173,9 +173,9 @@ export default function ProjectView({
       {/* Optional install commands */}
       {install?.length > 0 && (
         <div>
-          <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+          <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
             ## Install
-          </p>
+          </h2>
           <div className="space-y-3">
             {install.map(({ label, command }, idx) => {
               const isCopied = copiedIdx === idx;
@@ -222,7 +222,7 @@ export default function ProjectView({
 
       {/* Stack chips */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>## Stack</p>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>## Stack</h2>
         <div className="flex flex-wrap gap-2">
           {stack.map(([label, variant]) => (
             <Chip key={label} label={label} variant={variant} />

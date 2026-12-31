@@ -85,9 +85,9 @@ export default function SiwesView({ openTab }) {
 
       {/* Schema diagram */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
           ## Relational Schema Design
-        </p>
+        </h2>
         <div className="bg-[#010409] border border-[#30363d] rounded-lg p-4 font-mono overflow-x-auto" style={{ fontSize: '12px' }}>
           <p className="text-[#6e7681] mb-3">
             {`-- Three-entity model, FK constraints enforced at the DB layer`}
@@ -125,9 +125,9 @@ export default function SiwesView({ openTab }) {
 
       {/* Key engineering points */}
       <div>
-        <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
+        <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3" style={{ fontSize: '11px' }}>
           ## Key Engineering Points
-        </p>
+        </h2>
         <ul className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-3">
           <Point>Role-based authentication: students, supervisors, and coordinators each have gated access with server-side session management.</Point>
           <Point>Three-entity relational schema with FK constraints enforced at the database level, not just in application code.</Point>

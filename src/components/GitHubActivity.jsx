@@ -51,10 +51,10 @@ export default function GitHubActivity() {
 
   return (
     <div>
-      <p className="font-mono text-[#6e7681] uppercase tracking-widest mb-3 flex items-center gap-1.5"
+      <h2 className="font-mono text-[#6e7681] uppercase tracking-widest mb-3 flex items-center gap-1.5"
          style={{ fontSize: '11px' }}>
         <Github size={12} /> Recent GitHub Activity
-      </p>
+      </h2>
 
       {loading && (
         <div
