@@ -32,14 +32,22 @@ david-portfolio/
 ├── api/
 │   └── contact.js          # Serverless contact form handler (Resend)
 ├── public/                 # Static assets (copied to dist/ at build)
-│   ├── 404.html            # Custom 404 page
+│   ├── demos/              # Illustrative Open Source terminal demo SVGs
+│   │   ├── benchpress-demo.svg
+│   │   ├── faultline-demo.svg
+│   │   └── tattle-demo.svg
+│   ├── 404.html            # Custom 404 page (noindex)
 │   ├── apple-touch-icon.png
 │   ├── david-abe-cv.pdf    # Downloadable CV
 │   ├── favicon-*.png       # Favicons (16x16, 32x32)
 │   ├── favicon.svg         # SVG favicon (primary)
 │   ├── og-image.png        # Open Graph preview image (1200x630)
-│   ├── robots.txt          # Search engine crawling rules
-│   └── sitemap.xml         # Sitemap for SEO
+│   ├── robots.txt          # Search & AI crawler rules
+│   └── sitemap.xml         # Generated sitemap (prebuild)
+├── scripts/
+│   └── generate-sitemap.mjs # Updates public/sitemap.xml lastmod on build
+├── seo/
+│   └── crawl-content.html  # Static profile HTML injected into #root at build
 ├── src/
 │   ├── assets/             # Images bundled by Vite (david.jpeg)
 │   ├── components/         # Layout components
@@ -62,6 +70,11 @@ david-portfolio/
 │   ├── views/              # Tab content (one per "file" in the IDE)
 │   │   ├── ReadmeView.jsx       # README.md — bio, skills grid, GitHub
 │   │   ├── SmartBallotView.jsx  # smart-ballot.ts — team voting project
+│   │   ├── FaultlineView.jsx    # faultline.rs — API fault injection (open-source)
+│   │   ├── TattleView.jsx       # tattle.rs — install tracing (open-source)
+│   │   ├── BenchpressView.jsx   # benchpress.py — prompt test runner (open-source)
+│   │   ├── TidemarkView.jsx     # tidemark.rs — Windows memory monitor (open-source)
+│   │   ├── LigatureView.jsx     # ligature.rs — offline typing assistant (open-source)
 │   │   ├── VeroView.jsx         # vero-lending.ts — private lending app
 │   │   ├── AbodeView.jsx        # abode-booking.ts — private short-let app
 │   │   ├── RevertiiView.jsx     # revertii.ts — live subscription PWA
@@ -92,6 +105,7 @@ on the root container. Internal scrolling is handled per-component.
 
 - **Explorer folders (`Sidebar.jsx` & `MobileDrawer.jsx`):**
   - `projects` (open by default): `smartballot`, `vero`, `abode`, `revertii`, `nextech`, `meridian`
+  - `open-source` (open by default): `faultline`, `tattle`, `benchpress`, `tidemark`, `ligature`
   - `archive` (closed by default): `siwes`, `landscale`
 
 | Breakpoint | Layout |
@@ -127,7 +141,7 @@ Settings also control:
 ### Shared UI Components
 - **`Chip`** — Used for tech stack tags. 5 variants: `default`, `blue`, `green`, `orange`, `purple`.
 - **`Point`** — Bullet point with green `ChevronRight` icon. Used in all engineering work sections.
-- **`ProjectView`** — Shared view shell for project pages (`VeroView`, `AbodeView`, `RevertiiView`, `NextechView`, `MeridianView`).
+- **`ProjectView`** — Shared view shell for project and open-source pages (`FaultlineView`, `TattleView`, `BenchpressView`, `TidemarkView`, `LigatureView`, `VeroView`, `AbodeView`, `RevertiiView`, `NextechView`, `MeridianView`). Supports optional `links`, `demo`, and `install` props.
 - **`SettingsIcon`** — Shared SVG, imported from `src/ui/SettingsIcon.jsx` (not duplicated).
 - **`SidebarBtn`** — Navigation items in sidebar and mobile drawer.
 - **`ViewBreadcrumb`** — Clickable `~/portfolio / <file>` breadcrumb with a mobile `← README.md` return link.

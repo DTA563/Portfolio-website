@@ -13,6 +13,10 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 > claims like "production-grade", "scalable", or "robust". Private work (Vero,
 > Abode, Meridian) must stay private: no repo links, no live links, no real-data
 > screenshots, and no mention of pay or equity.
+>
+> **SEO Sync Rule:** When a project, job or skill is added or changed on the
+> site, update `seo/crawl-content.html` and the JSON-LD in `index.html` in the
+> same commit.
 
 ---
 
@@ -42,24 +46,6 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 | Type | Team Project (public repo: `github.com/DTA563/online-voting-system`) |
 | Stack | React.js, TypeScript, Node.js, Express.js, MySQL, Socket.io |
 | Key engineering | Anonymized `votes` schema (no `user_id` column), `UNIQUE (user_id, election_id)` + InnoDB transactions, hourly timestamp bucketing, 3-tier RBAC with JWT DB validation, Socket.io live turnout |
-
-### Tidemark (`tidemark.rs`) — Live on Microsoft Store
-| Field | Value |
-|---|---|
-| Date | Dec 2026 |
-| Role | Sole developer · Rust backend, React UI and Store packaging |
-| Status | `live on Microsoft Store` (`apps.microsoft.com/detail/9plldzl4zlj3`), `open source` (`github.com/DTA563/Tidemark`) |
-| Stack | Rust, Tauri, React 19, TypeScript, SQLite, Playwright |
-| Key engineering | Private commit memory sampler in Rust with Theil–Sen trend detection, tray-only runtime (React window created on open and destroyed on close), noise filtering (foreground work, GC spikes, indexing, sleep/resume), multi-process grouping, quiet-hours/fullscreen pause & snooze, local-only SQLite (1–90 days retention, CSV export, wipe), standard-user execution, screen-reader chart summaries & reduced-motion support, Rust unit / Vitest / Playwright tests, CI & MSIX packaging |
-
-### Ligature (`ligature.rs`) — Live on Microsoft Store
-| Field | Value |
-|---|---|
-| Date | Dec 2026 |
-| Role | Sole developer · Rust input engine, React UI and Store packaging |
-| Status | `live on Microsoft Store` (`apps.microsoft.com/detail/9p03099j79qc`), `open source` (`github.com/DTA563/Ligature`) |
-| Stack | Rust, Tauri, React 19, TypeScript, Windows API, SQLite |
-| Key engineering | Fail-open out-of-process Windows keyboard hook + `SendInput` corrections, RAM-only 32-character buffer (no disk/log persistence, no network activity), auto-pause in password fields/admin windows/terminals/IDEs/password managers/RDP/fullscreen/IMEs, Backspace undo with word learning + `Ctrl+Alt+P` pause, Nigerian English & Pidgin word lists, standard-user execution, privacy audit test & dependency checks, Rust unit/property tests, CI & MSIX packaging |
 
 ### Vero (`vero-lending.ts`) — Private
 | Field | Value |
@@ -108,14 +94,65 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 
 ---
 
-## 3. Archived Projects (`/archive`)
+## 3. Open Source (`/open-source`)
+
+No stars, downloads, ratings, user counts, competitor comparisons, code-signing claims, or AI-built claims. Demos are scripted illustrations only.
+
+### faultline (`faultline.rs`) — Open source
+| Field | Value |
+|---|---|
+| Date | Dec 2026 |
+| Role | Sole developer · Rust proxy, fault injectors, terminal UI and packaging |
+| Status | `open source` (`github.com/DTA563/faultline`, `crates.io/crates/faultline-proxy`, MIT or Apache-2.0) |
+| Stack | Rust, hyper, rustls, ratatui, Docker, Prometheus |
+| Key engineering | HTTP/1.1, HTTPS, HTTP/2 without TLS (gRPC trailers) & WebSockets; six fault types; seeded ChaCha8 replay (`--seed`); method/path/header/query/JSON body matching; control API & hot reload; TUI; Prometheus metrics & JSON events; Docker/crates.io/Homebrew/prebuilt installs |
+
+### Tattle (`tattle.rs`) — Open source
+| Field | Value |
+|---|---|
+| Date | Dec 2026 |
+| Role | Sole developer · Rust tracing engine, per-system hooks, CLI and release pipeline |
+| Status | `open source` (`github.com/DTA563/Tattle`, `github.com/DTA563/Tattle/releases`, MIT) |
+| Stack | Rust, ptrace, seccomp-bpf, SARIF, GitHub Actions |
+| Key engineering | File/network/write/process tracing with strict mode; process ancestry attribution; per-OS tracers (Linux ptrace + seccomp-bpf, Windows import-table hook DLL, macOS interpose library); DNS/TLS hostname mapping; npm/pip/uv/Cargo presets, baseline & interactive mode; JSON/SARIF & GitHub Action; no telemetry (checksums, SBOM, attestations); Homebrew & Scoop |
+
+### Benchpress (`benchpress.py`) — Open source
+| Field | Value |
+|---|---|
+| Date | Dec 2026 |
+| Role | Sole developer · Python CLI, providers, cache, assertions and packaging |
+| Status | `open source` (`github.com/DTA563/Benchpress`, `pypi.org/project/benchpress-ai/`, MIT) |
+| Stack | Python, Typer, httpx, SQLite, GitHub Actions |
+| Key engineering | YAML/TOML suites (`init`/`run`); 11 check types; local SQLite response cache; Git-tracked golden baselines & diffs; parallel multi-model runs; direct HTTP for OpenAI, Anthropic, Gemini, Ollama & OpenAI-compatible APIs; JSON output & GitHub Actions summaries; PyPI (`pip`/`uv`) |
+
+### Tidemark (`tidemark.rs`) — Live on Microsoft Store
+| Field | Value |
+|---|---|
+| Date | Dec 2026 |
+| Role | Sole developer · Rust backend, React UI and Store packaging |
+| Status | `live on Microsoft Store` (`apps.microsoft.com/detail/9plldzl4zlj3`), `open source` (`github.com/DTA563/Tidemark`) |
+| Stack | Rust, Tauri, React 19, TypeScript, SQLite, Playwright |
+| Key engineering | Private commit memory sampler in Rust with Theil–Sen trend detection, tray-only runtime (React window created on open and destroyed on close), noise filtering (foreground work, GC spikes, indexing, sleep/resume), multi-process grouping, quiet-hours/fullscreen pause & snooze, local-only SQLite (1–90 days retention, CSV export, wipe), standard-user execution, screen-reader chart summaries & reduced-motion support, Rust unit / Vitest / Playwright tests, CI & MSIX packaging |
+
+### Ligature (`ligature.rs`) — Live on Microsoft Store
+| Field | Value |
+|---|---|
+| Date | Dec 2026 |
+| Role | Sole developer · Rust input engine, React UI and Store packaging |
+| Status | `live on Microsoft Store` (`apps.microsoft.com/detail/9p03099j79qc`), `open source` (`github.com/DTA563/Ligature`) |
+| Stack | Rust, Tauri, React 19, TypeScript, Windows API, SQLite |
+| Key engineering | Fail-open out-of-process Windows keyboard hook + `SendInput` corrections, RAM-only 32-character buffer (no disk/log persistence, no network activity), auto-pause in password fields/admin windows/terminals/IDEs/password managers/RDP/fullscreen/IMEs, Backspace undo with word learning + `Ctrl+Alt+P` pause, Nigerian English & Pidgin word lists, standard-user execution, privacy audit test & dependency checks, Rust unit/property tests, CI & MSIX packaging |
+
+---
+
+## 4. Archived Projects (`/archive`)
 
 - **SIWES Portal (`siwes-portal.ts`):** June 2025 · Sole Developer (`github.com/DTA563/SiwesRepo3`) — HTML/CSS, JavaScript, Node.js, MySQL.
 - **LandScale Backend (`landscale-api.ts`):** Nov 2025 – Jan 2026 · Backend Developer Intern (private codebase) — NestJS, TypeScript, PostgreSQL, 15+ unit tests.
 
 ---
 
-## 4. Technical Skills
+## 5. Technical Skills
 
 | Category | Skills |
 |---|---|
@@ -126,7 +163,7 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 
 ---
 
-## 5. Certifications (ordered as displayed)
+## 6. Certifications (ordered as displayed)
 
 | Name | Platform | Status |
 |---|---|---|
@@ -139,7 +176,7 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 
 ---
 
-## 6. Education
+## 7. Education
 
 | Field | Value |
 |---|---|
@@ -150,7 +187,7 @@ davidabe.dev. Any agent modifying copy, descriptions, roles, or technical claims
 
 ---
 
-## 7. Terminal Commands & Easter Eggs
+## 8. Terminal Commands & Easter Eggs
 
 Supported commands:
 `help`, `about`, `projects`, `skills`, `experience`, `education`, `contact`,
