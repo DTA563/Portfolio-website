@@ -156,10 +156,10 @@ No stars, downloads, ratings, user counts, competitor comparisons, code-signing 
 
 | Category | Skills |
 |---|---|
-| Backend & Infrastructure | Node.js / Express, NestJS (modules, guards, DI), REST APIs, JWT and role-based access |
+| Backend & Infrastructure | Node.js / Express, NestJS (modules, guards, DI), REST APIs, JWT and role-based access, HTTP/2, WebSockets & Socket.io |
 | Databases | PostgreSQL / Prisma, MySQL (InnoDB) / SQLite / MongoDB, Schema design |
-| Languages & Frontend | TypeScript / JavaScript, React / Next.js / Tailwind CSS, Rust · Python · Java · SQL, Desktop: Tauri / Win32 API / MSIX |
-| Tools & Deployment | Git / GitHub, Playwright / Vitest, Supabase · Sanity CMS · Vercel · Render |
+| Languages & Frontend | TypeScript / JavaScript, React / Next.js / Tailwind CSS, Rust · Python · Java · SQL, Desktop & Systems: Tauri · Win32 API · MSIX · ptrace / seccomp-bpf |
+| Tools & Deployment | Git / GitHub / GitHub Actions, Docker / Prometheus / SARIF, Playwright / Vitest, Supabase · Sanity CMS · Vercel · Render |
 
 ---
 

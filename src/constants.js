@@ -204,11 +204,11 @@ export function resolveCommand(lower) {
     case 'skills':
       return { out: [
         '  Languages:  TypeScript · JavaScript · Python · Rust · Java · SQL',
-        '  Backend:    Node.js · Express · NestJS',
+        '  Backend:    Node.js · Express · NestJS · HTTP/2 · WebSockets · Socket.io',
         '  Databases:  PostgreSQL · MySQL · SQLite · MongoDB · Prisma',
         '  Frontend:   React · Next.js · Tailwind CSS',
-        '  Tools:      Git · GitHub · Playwright · Supabase · Vercel · Render',
-        '  Desktop:    Tauri · Win32 API · MSIX packaging',
+        '  Tools:      Git · GitHub Actions · Docker · Prometheus · SARIF · Playwright · Vitest · Supabase · Sanity CMS · Vercel · Render',
+        '  Systems:    Tauri · Win32 API · MSIX · ptrace · seccomp-bpf',
       ].join('\n') };
 
     case 'education':

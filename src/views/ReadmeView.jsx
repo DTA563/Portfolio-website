@@ -127,7 +127,7 @@ const SKILLS = [
     Icon: Server,
     color: '#58a6ff',
     label: 'Backend & Infrastructure',
-    items: ['Node.js / Express', 'NestJS (modules, guards, DI)', 'REST APIs, JWT and role-based access'],
+    items: ['Node.js / Express', 'NestJS (modules, guards, DI)', 'REST APIs, JWT and role-based access', 'HTTP/2, WebSockets & Socket.io'],
   },
   {
     Icon: Database,
@@ -139,13 +139,13 @@ const SKILLS = [
     Icon: Code2,
     color: '#bc8cff',
     label: 'Languages & Frontend',
-    items: ['TypeScript / JavaScript', 'React / Next.js / Tailwind CSS', 'Rust · Python · Java · SQL', 'Desktop: Tauri / Win32 API / MSIX'],
+    items: ['TypeScript / JavaScript', 'React / Next.js / Tailwind CSS', 'Rust · Python · Java · SQL', 'Desktop & Systems: Tauri · Win32 API · MSIX · ptrace / seccomp-bpf'],
   },
   {
     Icon: Zap,
     color: '#3fb950',
     label: 'Tools & Deployment',
-    items: ['Git / GitHub', 'Playwright / Vitest', 'Supabase · Sanity CMS · Vercel · Render'],
+    items: ['Git / GitHub / GitHub Actions', 'Docker / Prometheus / SARIF', 'Playwright / Vitest', 'Supabase · Sanity CMS · Vercel · Render'],
   },
 ];
 
