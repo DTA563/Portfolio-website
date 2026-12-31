@@ -44,9 +44,10 @@ export default function LigatureView({ openTab }) {
       secondaryBadgeVariant="default"
       iconColorClass="text-[#ffa657]"
       summaryBorderClass="border-[#d29922]/40"
-      siteUrl={LINKS.ligatureStore}
-      siteLabel="Microsoft Store"
-      repoUrl={LINKS.ligatureRepo}
+      links={[
+        { label: 'Microsoft Store', href: LINKS.ligatureStore, icon: 'external' },
+        { label: 'View Repo', href: LINKS.ligatureRepo, icon: 'github' },
+      ]}
       summary="Ligature is an offline typing assistant for Windows. It fixes everyday typos, capitalises sentences and expands text snippets in any app, and it understands Nigerian English and Pidgin. Nothing you type is saved or sent anywhere. It's free on the Microsoft Store, and the code is open source."
       role="Role: Sole developer · Rust input engine, React UI and Store packaging"
       adr={ADR}

@@ -44,9 +44,10 @@ export default function TidemarkView({ openTab }) {
       secondaryBadgeVariant="default"
       iconColorClass="text-[#58a6ff]"
       summaryBorderClass="border-[#1f6feb]/40"
-      siteUrl={LINKS.tidemarkStore}
-      siteLabel="Microsoft Store"
-      repoUrl={LINKS.tidemarkRepo}
+      links={[
+        { label: 'Microsoft Store', href: LINKS.tidemarkStore, icon: 'external' },
+        { label: 'View Repo', href: LINKS.tidemarkRepo, icon: 'github' },
+      ]}
       summary="Tidemark is a small Windows tray app that watches memory over time and tells you, in one plain sentence, whether an app is slowly leaking memory and which one. It never closes anything for you and never changes anything without asking. It's free on the Microsoft Store, and the code is open source."
       role="Role: Sole developer · Rust backend, React UI and Store packaging"
       adr={ADR}
